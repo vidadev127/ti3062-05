@@ -1,0 +1,42 @@
+{
+  "schemaVersion": 1,
+  "exportedAt": null,
+  "project": {
+    "id": "ti3062-05",
+    "code": "TI3062-05",
+    "name": "Proyecto Integrador de Seguridad en Infraestructura Cloud y Redes",
+    "course": "TI3062 · Gestión de Seguridad de la Información",
+    "studentList": "05",
+    "solutionName": "HydroSense Lite",
+    "createdAt": "2026-11-30T00:00:00.000Z",
+    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "description": "",
+    "scope": "",
+    "objectives": []
+  },
+  "milestones": [],
+  "teamMembers": [],
+  "roles": [],
+  "tasks": [],
+  "problem": {
+    "context": "",
+    "actors": [],
+    "affectedProcesses": [],
+    "criticalNeeds": [],
+    "keyCharacteristics": [],
+    "functionalRequirements": [],
+    "nonFunctionalRequirements": [],
+    "dependencies": [],
+    "limitations": []
+  },
+  "cloud": { "alternatives": [], "comparisons": [] },
+  "nistControls": [],
+  "implementationLog": [],
+  "evidence": [],
+  "technicalTests": [],
+  "findings": [],
+  "ciaAnalysis": [],
+  "residualRisks": [],
+  "itGovernance": { "assessments": [], "notes": "" },
+  "improvementActions": []
+}
