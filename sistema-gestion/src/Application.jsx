@@ -6,7 +6,8 @@ import {
   ShieldCheck, X,
 } from 'lucide-react'
 import { getDashboardMetrics, makeExportSnapshot, parseProjectJson } from './data/projectModel.js'
-import { loadProject, replaceProject } from './data/projectStore.js'
+import { loadProject, replaceProject, saveProject } from './data/projectStore.js'
+import ProblemModule from './ProblemModule.jsx'
 
 const modules = [
   { path: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -64,6 +65,13 @@ function App() {
     setNotice('Exportación descargada.')
   }
 
+  async function handleProblemSave(problem) {
+    const saved = await saveProject({ ...project, problem })
+    setProject(saved)
+    setError('')
+    return saved
+  }
+
   return (
     <div className={`app-shell ${collapsed ? 'sidebar-collapsed' : ''}`}>
       {mobileOpen && <button className="mobile-scrim" aria-label="Cerrar menú" onClick={() => setMobileOpen(false)} />}
@@ -99,7 +107,8 @@ function App() {
           <h1 className="page-title">{current.label}</h1>
           {error && !project ? <div className="panel loading">No se pudo abrir el almacenamiento local.</div> : !project ? <div className="panel loading">Cargando proyecto…</div> : <Routes>
             <Route path="/" element={<Dashboard project={project} />} />
-            {modules.slice(1).map((module) => <Route key={module.path} path={module.path} element={<EmptyModule />} />)}
+            <Route path="/problematica-requerimientos" element={<ProblemModule project={project} onSave={handleProblemSave} />} />
+            {modules.slice(1).filter((module) => module.path !== '/problematica-requerimientos').map((module) => <Route key={module.path} path={module.path} element={<EmptyModule />} />)}
             <Route path="*" element={<Dashboard project={project} />} />
           </Routes>}
         </section>
