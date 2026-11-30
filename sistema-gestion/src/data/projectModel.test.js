@@ -1,0 +1,70 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFile } from 'node:fs/promises'
+import { createEmptyProject, createRecord, getDashboardMetrics, makeExportSnapshot, parseProjectJson } from './projectModel.js'
+
+test('el avance y los indicadores se derivan de los registros', () => {
+  const project = createEmptyProject()
+  project.tasks = [
+    createRecord({ title: 'Pendiente', status: 'pendiente' }),
+    createRecord({ title: 'En curso', status: 'en-progreso' }),
+    createRecord({ title: 'Bloqueada', status: 'bloqueada' }),
+    createRecord({ title: 'Terminada', status: 'completada' }),
+  ]
+  project.nistControls = [createRecord({ status: 'implementado' })]
+  project.technicalTests = [createRecord({ status: 'aprobada' }), createRecord({ status: 'fallida' })]
+  project.residualRisks = [createRecord({ title: 'Riesgo' })]
+
+  assert.deepEqual(getDashboardMetrics(project), {
+    progress: 25,
+    taskCounts: { pendiente: 1, 'en-progreso': 1, bloqueada: 1, completada: 1 },
+    implementedControls: 1,
+    passedTests: 1,
+    failedTests: 1,
+    residualRisks: 1,
+    pendingTasks: [project.tasks[0]],
+  })
+})
+
+test('un proyecto vacío presenta indicadores en cero', () => {
+  const metrics = getDashboardMetrics(createEmptyProject())
+  assert.equal(metrics.progress, 0)
+  assert.deepEqual(metrics.taskCounts, { pendiente: 0, 'en-progreso': 0, bloqueada: 0, completada: 0 })
+  assert.equal(metrics.implementedControls, 0)
+  assert.equal(metrics.passedTests, 0)
+  assert.equal(metrics.failedTests, 0)
+  assert.equal(metrics.residualRisks, 0)
+  assert.deepEqual(metrics.pendingTasks, [])
+})
+
+test('exportación e importación JSON conservan todas las secciones y archivos adjuntos', async () => {
+  const project = createEmptyProject()
+  project.evidence = [createRecord({ name: 'evidencia.txt', mediaType: 'text/plain', data: new Blob(['test'], { type: 'text/plain' }) })]
+  project.tasks = [createRecord({ title: 'Validar', status: 'pendiente', relationships: { evidenceIds: [project.evidence[0].id] } })]
+  const snapshot = await makeExportSnapshot(project)
+  const imported = parseProjectJson(JSON.stringify(snapshot))
+  assert.equal(imported.evidence[0].data instanceof Blob, true)
+  assert.equal(await imported.evidence[0].data.text(), 'test')
+  assert.equal(imported.tasks[0].relationships.evidenceIds[0], imported.evidence[0].id)
+})
+
+test('rechaza JSON inválido, versiones incompatibles y estructuras incompletas', () => {
+  assert.throws(() => parseProjectJson('{'), /JSON no es válido/)
+  assert.throws(() => parseProjectJson('{"schemaVersion":99}'), /Versión no compatible/)
+  assert.throws(() => parseProjectJson(JSON.stringify({ ...createEmptyProject(), tasks: {} })), /tasks.*lista/)
+})
+
+test('rechaza relaciones que apuntan a registros inexistentes', () => {
+  const project = createEmptyProject()
+  project.tasks = [createRecord({ title: 'Tarea', relationships: { evidenceIds: ['missing-evidence'] } })]
+  assert.throws(() => parseProjectJson(JSON.stringify(project)), /identificador inexistente/)
+})
+
+test('el archivo semilla del repositorio cumple el esquema y no contiene resultados', async () => {
+  const seed = parseProjectJson(await readFile(new URL('../../../data/proyecto-05.json', import.meta.url), 'utf8'))
+  assert.equal(seed.tasks.length, 0)
+  assert.equal(seed.nistControls.length, 0)
+  assert.equal(seed.technicalTests.length, 0)
+  assert.equal(seed.evidence.length, 0)
+  assert.equal(seed.residualRisks.length, 0)
+})
