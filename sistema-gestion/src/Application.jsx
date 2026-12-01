@@ -6,8 +6,9 @@ import {
   ShieldCheck, X,
 } from 'lucide-react'
 import { getDashboardMetrics, makeExportSnapshot, parseProjectJson } from './data/projectModel.js'
-import { loadProject, replaceProject, saveProblemDraft } from './data/projectStore.js'
+import { loadProject, replaceProject, saveCloudDraft, saveProblemDraft } from './data/projectStore.js'
 import ProblemModule from './ProblemModule.jsx'
+import CloudModule from './CloudModule.jsx'
 
 const modules = [
   { path: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -72,6 +73,13 @@ function App() {
     return saved
   }
 
+  async function handleCloudSave(cloud) {
+    const saved = await saveCloudDraft(cloud)
+    setProject(saved)
+    setError('')
+    return saved
+  }
+
   return (
     <div className={`app-shell ${collapsed ? 'sidebar-collapsed' : ''}`}>
       {mobileOpen && <button className="mobile-scrim" aria-label="Cerrar menú" onClick={() => setMobileOpen(false)} />}
@@ -108,7 +116,8 @@ function App() {
           {error && !project ? <div className="panel loading">No se pudo abrir el almacenamiento local.</div> : !project ? <div className="panel loading">Cargando proyecto…</div> : <Routes>
             <Route path="/" element={<Dashboard project={project} />} />
             <Route path="/problematica-requerimientos" element={<ProblemModule project={project} onSave={handleProblemSave} />} />
-            {modules.slice(1).filter((module) => module.path !== '/problematica-requerimientos').map((module) => <Route key={module.path} path={module.path} element={<EmptyModule />} />)}
+            <Route path="/analisis-cloud-multicloud" element={<CloudModule project={project} onSave={handleCloudSave} />} />
+            {modules.slice(1).filter((module) => !['/problematica-requerimientos', '/analisis-cloud-multicloud'].includes(module.path)).map((module) => <Route key={module.path} path={module.path} element={<EmptyModule />} />)}
             <Route path="*" element={<Dashboard project={project} />} />
           </Routes>}
         </section>

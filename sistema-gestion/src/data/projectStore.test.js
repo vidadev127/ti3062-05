@@ -4,7 +4,7 @@ import { IDBFactory } from 'fake-indexeddb'
 
 globalThis.indexedDB = new IDBFactory()
 
-const { loadProject, replaceProject, saveProblemDraft, saveProject } = await import('./projectStore.js')
+const { loadProject, replaceProject, saveCloudDraft, saveProblemDraft, saveProject } = await import('./projectStore.js')
 const { createEmptyProject, createRecord } = await import('./projectModel.js')
 
 async function clearDatabase() {
@@ -58,6 +58,45 @@ test('guarda la problemática dentro del modelo completo y conserva las demás s
     assert.deepEqual(saved[section], currentFromStorage[section], `${section} debe preservarse al guardar problemática`)
   }
   assert.deepEqual(saved, savedProblem)
+})
+
+test('guarda cloud desde IndexedDB y conserva problemática, teamMembers y el resto del proyecto', async () => {
+  const current = await loadProject()
+  const functionalRequirement = createRecord({ code: 'RF-01', title: 'Requerimiento funcional persistido' })
+  const nonFunctionalRequirement = createRecord({ code: 'RNF-01', title: 'Requerimiento no funcional persistido' })
+  current.teamMembers.push(createRecord({ name: 'Integrante que debe conservarse' }))
+  current.problem.context = 'Contexto existente que no debe sobrescribirse'
+  current.problem.functionalRequirements.push(functionalRequirement)
+  current.problem.nonFunctionalRequirements.push(nonFunctionalRequirement)
+  current.problem.actors.push(createRecord({ title: 'Actor existente' }))
+  current.tasks.push(createRecord({ title: 'Tarea existente', status: 'pendiente' }))
+  await saveProject(current)
+
+  const before = await loadProject()
+  const alternative = createRecord({
+    providerName: 'Proveedor capturado por el usuario',
+    serviceType: 'IaaS',
+    monthlyCost: '',
+    currency: '',
+  })
+  const cloudDraft = {
+    alternatives: [alternative],
+    comparisons: [],
+    decision: {
+      selectedAlternativeId: alternative.id,
+      justification: 'Justificación ingresada',
+      functionalRequirementIds: [functionalRequirement.id],
+      nonFunctionalRequirementIds: [nonFunctionalRequirement.id],
+    },
+  }
+  const saved = await saveCloudDraft(cloudDraft)
+  const reloaded = await loadProject()
+
+  assert.deepEqual(reloaded.cloud, cloudDraft)
+  assert.deepEqual(reloaded.problem, before.problem)
+  assert.deepEqual(reloaded.teamMembers, before.teamMembers)
+  assert.deepEqual(reloaded.tasks, before.tasks)
+  assert.deepEqual(reloaded, saved)
 })
 
 test('reemplaza el proyecto completo solo cuando el documento es válido', async () => {

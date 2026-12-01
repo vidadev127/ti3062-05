@@ -53,7 +53,11 @@ export function createEmptyProject() {
       dependencies: [],
       limitations: [],
     },
-    cloud: { alternatives: [], comparisons: [] },
+    cloud: {
+      alternatives: [],
+      comparisons: [],
+      decision: { selectedAlternativeId: '', justification: '', functionalRequirementIds: [], nonFunctionalRequirementIds: [] },
+    },
     nistControls: [],
     implementationLog: [],
     evidence: [],

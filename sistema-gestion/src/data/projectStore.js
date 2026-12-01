@@ -100,3 +100,34 @@ export async function saveProblemDraft(problem) {
     db.close()
   }
 }
+
+export async function saveCloudDraft(cloud) {
+  if (!cloud || typeof cloud !== 'object' || Array.isArray(cloud)) {
+    throw new Error('El análisis cloud debe tener una estructura válida.')
+  }
+  const db = await openDatabase()
+  try {
+    const defaults = createEmptyProject()
+    const current = await readProject(db) ?? defaults
+    const complete = {
+      ...defaults,
+      ...current,
+      project: { ...defaults.project, ...(current.project ?? {}) },
+      problem: { ...defaults.problem, ...(current.problem ?? {}) },
+      cloud: {
+        ...defaults.cloud,
+        ...(current.cloud ?? {}),
+        ...cloud,
+        decision: { ...defaults.cloud.decision, ...(current.cloud?.decision ?? {}), ...(cloud.decision ?? {}) },
+      },
+      itGovernance: { ...defaults.itGovernance, ...(current.itGovernance ?? {}) },
+    }
+    const error = validateProject(complete)
+    if (error) throw new Error(error)
+    const saved = { ...complete, project: { ...complete.project, updatedAt: new Date().toISOString() } }
+    await writeProject(db, saved)
+    return saved
+  } finally {
+    db.close()
+  }
+}
