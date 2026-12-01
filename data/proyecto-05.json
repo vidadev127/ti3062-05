@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "exportedAt": null,
+  "exportedAt": "2026-12-01T12:02:54.979Z",
   "project": {
     "id": "ti3062-05",
     "code": "TI3062-05",
@@ -8,8 +8,8 @@
     "course": "TI3062 · Gestión de Seguridad de la Información",
     "studentList": "05",
     "solutionName": "HydroSense Lite",
-    "createdAt": "2026-11-30T00:00:00.000Z",
-    "updatedAt": "2026-11-30T00:00:00.000Z",
+    "createdAt": "2026-11-30T22:15:01.567Z",
+    "updatedAt": "2026-12-01T12:02:34.815Z",
     "description": "",
     "scope": "",
     "objectives": []
@@ -19,17 +19,1058 @@
   "roles": [],
   "tasks": [],
   "problem": {
-    "context": "",
-    "actors": [],
-    "affectedProcesses": [],
-    "criticalNeeds": [],
-    "keyCharacteristics": [],
-    "functionalRequirements": [],
-    "nonFunctionalRequirements": [],
-    "dependencies": [],
-    "limitations": []
+    "context": "En la ciudad de La Serena existen edificios antiguos que cuentan con un único medidor general de agua, lo que dificulta el registro y seguimiento individual del consumo de sus unidades habitacionales. Esta situación limita la trazabilidad de la información y dificulta la gestión administrativa del recurso hídrico.\n\nActualmente, el uso de registros manuales y planillas de cálculo puede generar riesgos asociados a la pérdida de información, errores de registro, modificaciones no autorizadas y dificultades para consultar datos históricos.\n\nFrente a esta problemática, se propone desarrollar HydroSense Lite, una aplicación web que permita centralizar el registro y la consulta del consumo hídrico por departamento, mediante una infraestructura Cloud Computing que incorpore mecanismos de control de acceso, segmentación de red, protección de datos, auditoría y recuperación de la información.\n\nLa solución busca garantizar la confidencialidad, integridad y disponibilidad de los registros, mediante la implementación de controles de seguridad alineados con NIST SP 800-53 Rev. 5.",
+    "actors": [
+      {
+        "id": "cd95648b-7629-41ac-ad41-d3a8fd4d15bb",
+        "createdAt": "2026-12-01T11:43:49.893Z",
+        "title": "Administrador del edificio",
+        "detail": "Responsable de registrar, consultar y gestionar la información del consumo hídrico de los departamentos, utilizando los datos para apoyar la toma de decisiones administrativas.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "9b6290f7-8bce-4226-886f-79466ecee7df",
+        "createdAt": "2026-12-01T11:43:55.501Z",
+        "title": "Residentes",
+        "detail": "Beneficiarios indirectos de la solución, interesados en la transparencia, trazabilidad y correcta gestión de la información relacionada con el consumo de agua.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "5098c389-b71b-4fa3-81d8-094b4a9fd1b3",
+        "createdAt": "2026-12-01T11:44:19.698Z",
+        "title": "Administrador de infraestructura TI",
+        "detail": "Responsable de gestionar los servidores cloud, configurar los mecanismos de seguridad, administrar los accesos y garantizar la recuperación de la información.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "9920f579-7a8a-4362-9642-261bed565bf3",
+        "createdAt": "2026-12-01T11:44:29.630Z",
+        "title": "Desarrollador de software",
+        "detail": "Responsable del desarrollo y mantenimiento de la aplicación, asegurando su funcionamiento, la validación de los datos y la conexión segura con la base de datos.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "aa82e956-3f1b-422b-9dc3-d0cd41e38fed",
+        "createdAt": "2026-12-01T11:44:37.505Z",
+        "title": "Auditor TI",
+        "detail": "Responsable de verificar los controles de seguridad, revisar los registros de auditoría, identificar vulnerabilidades y evaluar el cumplimiento de los requerimientos establecidos.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      }
+    ],
+    "affectedProcesses": [
+      {
+        "id": "61f35b14-86b5-4ee7-b53e-004e676cb811",
+        "createdAt": "2026-12-01T11:44:50.813Z",
+        "title": "Registro del consumo hídrico",
+        "detail": "El uso de registros manuales y planillas de cálculo puede generar errores de digitación, duplicidad de información y dificultades para mantener los datos actualizados.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "0ad22459-edda-45f2-ab00-eebea3129309",
+        "createdAt": "2026-12-01T11:44:59.137Z",
+        "title": "Consulta de información histórica",
+        "detail": "La falta de un sistema centralizado dificulta la búsqueda, comparación y seguimiento de los registros de consumo por departamento y período.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "f2683631-68ab-4a4f-badd-f687a3d7f4f9",
+        "createdAt": "2026-12-01T11:45:06.839Z",
+        "title": "Gestión administrativa y toma de decisiones",
+        "detail": "La falta de información organizada y trazable dificulta el análisis del consumo hídrico y la identificación oportuna de variaciones en los registros.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "d9d318c2-e4a7-4e6b-b39f-2cfcc7171e18",
+        "createdAt": "2026-12-01T11:45:14.960Z",
+        "title": "Control de acceso a la información",
+        "detail": "La ausencia de mecanismos centralizados de autenticación y autorización puede permitir que personas no autorizadas consulten o modifiquen los registros.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "83a94f88-77d6-49c9-a0f2-69e9c217e04c",
+        "createdAt": "2026-12-01T11:45:23.797Z",
+        "title": "Respaldo y recuperación de información",
+        "detail": "La falta de procedimientos automatizados de respaldo puede aumentar el riesgo de pérdida de registros y afectar la continuidad de las actividades administrativas.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      }
+    ],
+    "criticalNeeds": [
+      {
+        "id": "a932f285-f053-4057-b01d-ccb08c5cf088",
+        "createdAt": "2026-12-01T11:45:41.136Z",
+        "title": "Centralización de la información",
+        "detail": "Disponer de una plataforma que permita almacenar y consultar de manera organizada los registros de consumo hídrico de los departamentos, reduciendo la dependencia de planillas y registros dispersos.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "cdff374b-38f3-49bf-b942-156b2977e328",
+        "createdAt": "2026-12-01T11:45:48.742Z",
+        "title": "Confidencialidad y control de acceso",
+        "detail": "Restringir el acceso a la información mediante mecanismos de autenticación y autorización, garantizando que cada usuario pueda realizar únicamente las operaciones correspondientes a su rol.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "9cfb05fe-ddc2-4512-9d21-7920789ba0ed",
+        "createdAt": "2026-12-01T11:45:56.788Z",
+        "title": "Integridad y trazabilidad de los datos",
+        "detail": "Proteger los registros frente a modificaciones no autorizadas, errores de ingreso y pérdida de consistencia, permitiendo identificar las operaciones realizadas sobre la información.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "a6f5634e-59b4-4931-8ede-7b73818bc010",
+        "createdAt": "2026-12-01T11:46:05.770Z",
+        "title": "Disponibilidad y continuidad operativa",
+        "detail": "Mantener el servicio accesible para los usuarios autorizados e implementar mecanismos de respaldo y recuperación que reduzcan el impacto de posibles fallas.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "4381731c-e432-4e7f-bf8c-6f0f210b4819",
+        "createdAt": "2026-12-01T11:46:13.108Z",
+        "title": "Protección de la infraestructura tecnológica",
+        "detail": "Disponer de una infraestructura cloud segmentada y protegida, evitando la exposición directa de la base de datos a Internet y limitando las conexiones a los servicios estrictamente necesarios.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      }
+    ],
+    "keyCharacteristics": [
+      {
+        "id": "26af14d3-ddc2-4a9c-87ce-24f5bd2bd0d2",
+        "createdAt": "2026-12-01T11:49:44.193Z",
+        "title": "Servicio de gestión de información hídrica",
+        "detail": "La problemática afecta el registro, almacenamiento y consulta de información sobre el consumo de agua de los departamentos. Se requiere una aplicación web centralizada, respaldada por una base de datos relacional que permita organizar y consultar los registros.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "542b5b08-49e8-4aa3-b984-838fb14a68ec",
+        "createdAt": "2026-12-01T11:49:50.820Z",
+        "title": "Limitaciones en el registro individual del consumo",
+        "detail": "La existencia de un único medidor general dificulta la obtención de información individualizada. HydroSense Lite permitirá registrar manualmente las mediciones individuales cuando estén disponibles, sin depender de sensores IoT ni de sistemas externos de adquisición de datos.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "b2f17c23-4d79-4275-82f2-ee6085571abd",
+        "createdAt": "2026-12-01T11:49:58.665Z",
+        "title": "Necesidad de acceso seguro y diferenciado",
+        "detail": "La información debe estar disponible únicamente para usuarios autorizados, considerando sus responsabilidades. El diseño deberá incorporar autenticación, autorización basada en roles y comunicaciones cifradas mediante HTTPS.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "e9e5e8da-7dd9-49f3-9afc-557036f9f15c",
+        "createdAt": "2026-12-01T11:50:06.545Z",
+        "title": "Exigencias de continuidad operativa",
+        "detail": "La pérdida de registros o la interrupción del servicio puede afectar la gestión administrativa. Se requiere implementar respaldos automatizados, almacenamiento cifrado y procedimientos de restauración que permitan recuperar la información ante fallas.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "591b946b-fdfc-47d3-a397-9b0566ee4cae",
+        "createdAt": "2026-12-01T11:50:14.152Z",
+        "title": "Protección y aislamiento de la información",
+        "detail": "La centralización de los datos requiere reducir los riesgos de exposición y acceso no autorizado. La arquitectura deberá separar el servidor web de la base de datos mediante subredes públicas y privadas, aplicando reglas de acceso bajo el principio de mínimo privilegio.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      }
+    ],
+    "functionalRequirements": [
+      {
+        "id": "07599428-2af0-4c71-afeb-98c11ab11972",
+        "createdAt": "2026-12-01T11:59:07.609Z",
+        "title": "Autenticación de usuarios",
+        "detail": "El sistema deberá permitir el inicio y cierre de sesión mediante credenciales individuales, validando la identidad del usuario antes de permitir el acceso a las funcionalidades de la aplicación.",
+        "code": "RF-01",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "7da0da5a-650e-406b-b3a7-4388171d8686",
+        "createdAt": "2026-12-01T11:59:17.080Z",
+        "title": "Autorización basada en roles",
+        "detail": "El sistema deberá restringir las funcionalidades disponibles según el rol asignado al usuario, diferenciando las operaciones administrativas de las operaciones de consulta.",
+        "code": "RF-02",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "ffce046f-969b-4e4d-858b-06fa36ca5fcc",
+        "createdAt": "2026-12-01T11:59:26.473Z",
+        "title": "Registro de departamentos",
+        "detail": "El sistema deberá permitir a los usuarios autorizados registrar departamentos mediante un identificador único, almacenando su información en la base de datos relacional.",
+        "code": "RF-03",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "1538c377-ea83-4570-b22f-8e0eca9bef37",
+        "createdAt": "2026-12-01T11:59:34.608Z",
+        "title": "Registro de consumo hídrico",
+        "detail": "El sistema deberá permitir ingresar manualmente mediciones de consumo de agua mediante un formulario, asociando cada registro a un departamento, una fecha y una cantidad de consumo.",
+        "code": "RF-04",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "71599fa6-3635-4f3a-8f36-35a466d7cd0f",
+        "createdAt": "2026-12-01T11:59:43.161Z",
+        "title": "Consulta del historial de consumo",
+        "detail": "El sistema deberá permitir consultar los registros almacenados en la base de datos, incorporando filtros por departamento y período de tiempo.",
+        "code": "RF-05",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "2cddd02d-874d-477e-9c87-80185a4474e7",
+        "createdAt": "2026-12-01T11:59:50.772Z",
+        "title": "Visualización del consumo hídrico",
+        "detail": "El sistema deberá presentar un resumen del consumo de agua registrado por departamento y período, calculado a partir de la información almacenada en la base de datos.",
+        "code": "RF-06",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      }
+    ],
+    "nonFunctionalRequirements": [
+      {
+        "id": "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce",
+        "createdAt": "2026-12-01T12:00:18.456Z",
+        "title": "Control de acceso y mínimo privilegio",
+        "detail": "La infraestructura deberá implementar usuarios, grupos funcionales y permisos restringidos, aplicando el principio de mínimo privilegio en los sistemas operativos, la aplicación y la base de datos.",
+        "code": "RNF-01",
+        "category": "seguridad",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "48400154-a1d4-42b0-b6dc-df1053571c04",
+        "createdAt": "2026-12-01T12:00:30.663Z",
+        "title": "Cifrado de las comunicaciones",
+        "detail": "El servidor de base de datos deberá permanecer en una subred privada, sin dirección IP pública ni ruta hacia Internet. Las conexiones al puerto MySQL deberán estar autorizadas únicamente desde el servidor web.",
+        "code": "RNF-02",
+        "category": "seguridad",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "35942149-cd7f-4dbe-a9f9-704e75cf85b4",
+        "createdAt": "2026-12-01T12:00:43.615Z",
+        "title": "Aislamiento de la base de datos",
+        "detail": "El servidor de base de datos deberá permanecer en una subred privada, sin dirección IP pública ni ruta hacia Internet. Las conexiones al puerto MySQL deberán estar autorizadas únicamente desde el servidor web.",
+        "code": "RNF-03",
+        "category": "seguridad",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "4c081228-234a-409a-9637-9f87f4c6fb8c",
+        "createdAt": "2026-12-01T12:00:55.196Z",
+        "title": "Protección de los accesos administrativos",
+        "detail": "El acceso SSH deberá utilizar llaves ED25519, deshabilitar la autenticación mediante contraseña y el acceso directo como root, e incorporar autenticación multifactor TOTP para los usuarios administradores.",
+        "code": "RNF-04",
+        "category": "seguridad",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "baaaaece-2d27-49a1-beab-9d842fb5c7fa",
+        "createdAt": "2026-12-01T12:01:04.888Z",
+        "title": "Protección de respaldos en reposo",
+        "detail": "Los respaldos de la base de datos deberán almacenarse en un volumen cifrado mediante LUKS, montado en el directorio /respaldos de la instancia bd-05.",
+        "code": "RNF-05",
+        "category": "seguridad",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "e0312434-3c59-429a-a9d5-8ae46f65f933",
+        "createdAt": "2026-12-01T12:01:14.637Z",
+        "title": "Auditoría y trazabilidad",
+        "detail": "Ambos servidores deberán registrar eventos de seguridad mediante auditd, incluyendo el uso de sudo, accesos SSH y modificaciones de archivos críticos de configuración.",
+        "code": "RNF-06",
+        "category": "seguridad",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9",
+        "createdAt": "2026-12-01T12:01:44.623Z",
+        "title": "Respaldo y recuperación de información",
+        "detail": "La solución deberá generar respaldos automatizados de la base de datos al menos una vez al día, disponer de snapshots de ambas instancias y demostrar la recuperación exitosa de un respaldo.",
+        "code": "RNF-07",
+        "category": "disponibilidad",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "623fee94-e3b8-4c18-b448-aff3e050bcd9",
+        "createdAt": "2026-12-01T12:02:09.274Z",
+        "title": "Tiempo de respuesta del servicio",
+        "detail": "Las operaciones habituales de registro y consulta de información deberán presentar un tiempo de respuesta igual o inferior a tres segundos en al menos el 95 % de las solicitudes, bajo una carga de cinco usuarios concurrentes en un entorno de prueba controlado.",
+        "code": "RNF-08",
+        "category": "rendimiento",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      }
+    ],
+    "dependencies": [
+      {
+        "id": "c33318c8-1721-48e1-9674-3c9e0d7b3125",
+        "createdAt": "2026-12-01T11:55:20.442Z",
+        "title": "Servidor web (EC2 web-05)",
+        "detail": "Componente responsable de alojar la aplicación web y procesar las solicitudes de los usuarios. Una falla en esta instancia impediría el acceso a HydroSense Lite y la ejecución de sus funcionalidades.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "8d1bd9f2-5ac9-4a56-a4be-6a3d5cad7320",
+        "createdAt": "2026-12-01T11:55:27.875Z",
+        "title": "Servidor de base de datos (EC2 bd-05)",
+        "detail": "Componente encargado de almacenar los registros de departamentos, consumos y usuarios mediante MySQL. Su indisponibilidad impediría registrar y consultar información, afectando directamente la operación del sistema.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "e8bd736d-a82d-4b46-a157-ab006c461bf4",
+        "createdAt": "2026-12-01T11:55:35.280Z",
+        "title": "Infraestructura de red y conectividad",
+        "detail": "La solución depende de una VPC, subredes públicas y privadas, tablas de rutas, Internet Gateway y Security Groups. Una configuración incorrecta podría interrumpir la comunicación entre servidores o exponer servicios que deben permanecer aislados.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "9967747b-54cb-4b8b-82e8-f59878db25b6",
+        "createdAt": "2026-12-01T11:55:41.816Z",
+        "title": "Autenticación y control de acceso",
+        "detail": "El sistema depende de mecanismos de autenticación, autorización basada en roles y permisos restringidos. Una falla en estos mecanismos podría permitir accesos no autorizados o impedir el ingreso de usuarios legítimos.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "4512a474-0315-465a-93e2-f1c3de5edd0f",
+        "createdAt": "2026-12-01T11:55:50.427Z",
+        "title": "Comunicaciones seguras mediante HTTPS",
+        "detail": "La aplicación depende de una configuración TLS válida para proteger la información transmitida entre los usuarios y el servidor web. Una configuración incorrecta podría comprometer la confidencialidad de las comunicaciones.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "c3cc4a13-4183-4474-9b86-7e4c93b86837",
+        "createdAt": "2026-12-01T11:55:59.516Z",
+        "title": "Almacenamiento y mecanismos de respaldo",
+        "detail": "La recuperación de información depende de los volúmenes EBS, los respaldos automatizados mediante cron, el volumen cifrado con LUKS y los snapshots. Una falla en estos mecanismos podría dificultar la recuperación de los datos ante incidentes.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "12932ab6-0ad1-4794-aa2b-f3a2f29f4643",
+        "createdAt": "2026-12-01T11:56:06.117Z",
+        "title": "Auditoría y registros de seguridad",
+        "detail": "La identificación de eventos de seguridad depende de auditd y de los registros de acceso y operación. Su indisponibilidad reduciría la capacidad de detectar, investigar y documentar actividades no autorizadas.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      }
+    ],
+    "limitations": [
+      {
+        "id": "1f5bf2b9-8a0b-49f5-8937-d83ef066c0b6",
+        "createdAt": "2026-12-01T11:57:01.433Z",
+        "title": "Presupuesto limitado de AWS Academy",
+        "detail": "La implementación dispone de un presupuesto académico inicial de 50 USD en créditos. Esta restricción condiciona la selección de instancias, almacenamiento y servicios adicionales, priorizando una infraestructura que satisfaga los requerimientos con un consumo controlado de recursos.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "7523d645-320b-4d47-8aba-c1f6875a01aa",
+        "createdAt": "2026-12-01T11:57:12.835Z",
+        "title": "Restricciones administrativas de AWS Academy",
+        "detail": "El entorno académico presenta restricciones para administrar IAM, CloudTrail y el cifrado de volúmenes EBS, según lo establecido en la pauta. Por ello, los controles de identidad, acceso, auditoría y cifrado se implementarán principalmente a nivel de sistema operativo.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "071e540c-42d1-465c-b6a7-c85dc190b46b",
+        "createdAt": "2026-12-01T11:57:20.914Z",
+        "title": "Topología de red obligatoria",
+        "detail": "La arquitectura debe ajustarse a dos instancias EC2 con Ubuntu Server, distribuidas en una subred pública y una privada dentro de la VPC 10.5.0.0/16. Esta condición determina la distribución de servicios y las reglas de comunicación entre componentes.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "64c89a9e-9dfc-4d49-be14-1f0a36a2e2cb",
+        "createdAt": "2026-12-01T11:57:30.560Z",
+        "title": "Ausencia de acceso a Internet en la base de datos",
+        "detail": "La instancia bd-05 deberá permanecer sin IP pública ni ruta hacia Internet en su configuración final. Esta restricción condiciona la instalación de paquetes, las actualizaciones y la administración remota del servidor.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "96b2f2c4-64db-46e3-b54d-3ec4d54fa297",
+        "createdAt": "2026-12-01T11:57:39.482Z",
+        "title": "Redundancia limitada de la infraestructura",
+        "detail": "La arquitectura contempla una instancia web y una instancia de base de datos, lo que genera puntos únicos de falla. Para reducir su impacto se implementarán respaldos automatizados, snapshots y procedimientos de recuperación, sin garantizar una disponibilidad ininterrumpida.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "ebd34b7d-8012-4724-ab11-32f80f68f154",
+        "createdAt": "2026-12-01T11:57:49.177Z",
+        "title": "Alineamiento con NIST SP 800-53 Rev. 5",
+        "detail": "El diseño deberá incorporar controles de seguridad pertinentes al escenario, justificando su selección, implementación y validación. El alcance académico considera controles específicos y no una certificación de cumplimiento integral del estándar.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "1ddbdbc7-e9d9-40cc-8b40-68c14b4ba53a",
+        "createdAt": "2026-12-01T11:57:57.496Z",
+        "title": "Registro manual del consumo hídrico",
+        "detail": "HydroSense Lite no contempla la integración de sensores IoT ni modelos de Machine Learning. La disponibilidad y precisión de los registros dependerán de las mediciones obtenidas y de la información ingresada por los usuarios autorizados.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      }
+    ]
   },
-  "cloud": { "alternatives": [], "comparisons": [] },
+  "cloud": {
+    "alternatives": [],
+    "comparisons": []
+  },
   "nistControls": [],
   "implementationLog": [],
   "evidence": [],
@@ -37,6 +1078,9 @@
   "findings": [],
   "ciaAnalysis": [],
   "residualRisks": [],
-  "itGovernance": { "assessments": [], "notes": "" },
+  "itGovernance": {
+    "assessments": [],
+    "notes": ""
+  },
   "improvementActions": []
 }
