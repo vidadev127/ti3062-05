@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Check, Pencil, Plus, Save, Trash2, X } from 'lucide-react'
 import { createRecord } from './data/projectModel.js'
+import { upsertCloudAlternative } from './data/cloudModel.js'
 
 const emptyCloud = () => ({
   alternatives: [],
@@ -36,11 +37,23 @@ export default function CloudModule({ project, onSave }) {
   const changed = JSON.stringify(cloud) !== JSON.stringify(persisted)
 
   function change(next) { setCloud(next); setMessage('') }
-  async function save() {
+  async function persist(nextCloud, successMessage = 'Cambios guardados.') {
     setSaving(true); setMessage('')
-    try { await onSave(cloud); setMessage('Cambios guardados.') }
+    try {
+      const saved = await onSave(nextCloud)
+      setCloud(normalizeCloud(saved.cloud))
+      setMessage(successMessage)
+      return true
+    }
     catch (error) { setMessage(`No se pudieron guardar los cambios. ${error.message}`) }
     finally { setSaving(false) }
+    return false
+  }
+  async function save() { await persist(cloud) }
+  async function saveAlternative(alternative) {
+    const nextCloud = upsertCloudAlternative(cloud, alternative)
+    change(nextCloud)
+    return persist(nextCloud, 'Alternativa guardada.')
   }
 
   function deleteAlternative(id) {
@@ -60,7 +73,7 @@ export default function CloudModule({ project, onSave }) {
 
     <section className="panel cloud-section">
       <div className="cloud-heading"><h2>Alternativas cloud</h2><button className="btn btn-outline-secondary btn-sm cloud-add" onClick={() => change({ ...cloud, alternatives: [...cloud.alternatives, createRecord(emptyAlternative())] })}><Plus size={14} />Agregar alternativa</button></div>
-      {cloud.alternatives.length === 0 ? <p className="empty-message">Sin alternativas registradas.</p> : <div className="cloud-alternatives">{cloud.alternatives.map((alternative) => <AlternativeEditor key={alternative.id} alternative={alternative} onChange={(next) => change({ ...cloud, alternatives: cloud.alternatives.map((item) => item.id === next.id ? next : item) })} onDelete={() => deleteAlternative(alternative.id)} />)}</div>}
+      {cloud.alternatives.length === 0 ? <p className="empty-message">Sin alternativas registradas.</p> : <div className="cloud-alternatives">{cloud.alternatives.map((alternative) => <AlternativeEditor key={alternative.id} alternative={alternative} disabled={saving} onChange={saveAlternative} onDelete={() => deleteAlternative(alternative.id)} />)}</div>}
     </section>
 
     <section className="panel cloud-section">
@@ -100,16 +113,16 @@ function formatCost(amount, currency) {
   return `${amount}${currency ? ` ${currency}` : ''}`
 }
 
-function AlternativeEditor({ alternative, onChange, onDelete }) {
+function AlternativeEditor({ alternative, onChange, onDelete, disabled }) {
   const [editing, setEditing] = useState(() => !alternative.providerName && !alternative.serviceType)
   const [form, setForm] = useState(alternative)
   useEffect(() => { setForm(alternative) }, [alternative])
   function updateField(key, value) { setForm((current) => ({ ...current, [key]: value })) }
-  function commit(event) {
+  async function commit(event) {
     event.preventDefault()
     if (!form.providerName.trim() || !form.serviceType.trim()) return
-    onChange({ ...form, monthlyCost: form.monthlyCost === '' ? '' : Number(form.monthlyCost) })
-    setEditing(false)
+    const saved = await onChange({ ...form, monthlyCost: form.monthlyCost === '' ? '' : Number(form.monthlyCost) })
+    if (saved) setEditing(false)
   }
   if (!editing) return <article className="cloud-alternative">
     <div className="cloud-alternative-title"><div><strong>{alternative.providerName || 'Alternativa sin nombre'}</strong><span>{alternative.serviceType || 'Tipo de servicio sin indicar'}</span></div><div className="cloud-actions"><button className="icon-button" aria-label={`Editar ${alternative.providerName || 'alternativa'}`} onClick={() => setEditing(true)}><Pencil size={14} /></button><button className="icon-button danger" aria-label={`Eliminar ${alternative.providerName || 'alternativa'}`} onClick={onDelete}><Trash2 size={14} /></button></div></div>
@@ -117,7 +130,7 @@ function AlternativeEditor({ alternative, onChange, onDelete }) {
   </article>
   return <form className="cloud-alternative-form" onSubmit={commit}>
     <div className="cloud-form-grid">{fields.map((field) => <label className={`cloud-field ${field.multiline ? 'wide' : ''}`} key={field.key}>{field.label}{field.multiline ? <textarea className="form-control form-control-sm" rows={2} value={form[field.key] ?? ''} onChange={(event) => updateField(field.key, event.target.value)} /> : <input className="form-control form-control-sm" type={field.type ?? 'text'} min={field.type === 'number' ? '0' : undefined} step={field.type === 'number' ? '0.01' : undefined} required={field.required} placeholder={field.placeholder} value={form[field.key] ?? ''} onChange={(event) => updateField(field.key, event.target.value)} />}</label>)}</div>
-    <div className="cloud-form-actions"><button type="submit" className="btn btn-primary btn-sm"><Check size={13} />Guardar alternativa</button><button type="button" className="btn btn-outline-secondary btn-sm" onClick={() => { setForm(alternative); setEditing(false) }}><X size={13} />Cancelar</button></div>
+    <div className="cloud-form-actions"><button type="submit" className="btn btn-primary btn-sm" disabled={disabled}><Check size={13} />Guardar alternativa</button><button type="button" className="btn btn-outline-secondary btn-sm" disabled={disabled} onClick={() => { setForm(alternative); setEditing(false) }}><X size={13} />Cancelar</button></div>
   </form>
 }
 

@@ -6,6 +6,7 @@ globalThis.indexedDB = new IDBFactory()
 
 const { loadProject, replaceProject, saveCloudDraft, saveProblemDraft, saveProject } = await import('./projectStore.js')
 const { createEmptyProject, createRecord } = await import('./projectModel.js')
+const { upsertCloudAlternative } = await import('./cloudModel.js')
 
 async function clearDatabase() {
   await new Promise((resolve, reject) => {
@@ -97,6 +98,28 @@ test('guarda cloud desde IndexedDB y conserva problemática, teamMembers y el re
   assert.deepEqual(reloaded.teamMembers, before.teamMembers)
   assert.deepEqual(reloaded.tasks, before.tasks)
   assert.deepEqual(reloaded, saved)
+})
+
+test('registra dos proveedores consecutivamente y mantiene ambos tras recargar IndexedDB', async () => {
+  const project = await loadProject()
+  project.problem.context = 'Problemática que debe permanecer intacta'
+  project.problem.functionalRequirements.push(createRecord({ code: 'RF-01', title: 'RF existente' }))
+  project.problem.nonFunctionalRequirements.push(createRecord({ code: 'RNF-01', title: 'RNF existente' }))
+  await saveProject(project)
+  const problemBefore = (await loadProject()).problem
+
+  const aws = createRecord({ providerName: 'AWS', serviceType: 'IaaS', monthlyCost: '', currency: '' })
+  let latest = await loadProject()
+  await saveCloudDraft(upsertCloudAlternative(latest.cloud, aws))
+  latest = await loadProject()
+  assert.deepEqual(latest.cloud.alternatives.map((item) => item.providerName), ['AWS'])
+
+  const googleCloud = createRecord({ providerName: 'Google Cloud', serviceType: 'PaaS', monthlyCost: '', currency: '' })
+  await saveCloudDraft(upsertCloudAlternative(latest.cloud, googleCloud))
+  const afterReload = await loadProject()
+
+  assert.deepEqual(afterReload.cloud.alternatives.map((item) => item.providerName), ['AWS', 'Google Cloud'])
+  assert.deepEqual(afterReload.problem, problemBefore)
 })
 
 test('reemplaza el proyecto completo solo cuando el documento es válido', async () => {
