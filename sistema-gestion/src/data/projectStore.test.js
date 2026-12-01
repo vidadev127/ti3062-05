@@ -4,7 +4,7 @@ import { IDBFactory } from 'fake-indexeddb'
 
 globalThis.indexedDB = new IDBFactory()
 
-const { loadProject, replaceProject, saveProject } = await import('./projectStore.js')
+const { loadProject, replaceProject, saveProblemDraft, saveProject } = await import('./projectStore.js')
 const { createEmptyProject, createRecord } = await import('./projectModel.js')
 
 async function clearDatabase() {
@@ -25,6 +25,39 @@ test('inicializa y mantiene datos entre lecturas de IndexedDB', async () => {
   await saveProject(initial)
   const afterReload = await loadProject()
   assert.equal(afterReload.tasks[0].title, 'Tarea persistida')
+})
+
+test('guarda la problemática dentro del modelo completo y conserva las demás secciones', async () => {
+  const current = await loadProject()
+  current.teamMembers.push(createRecord({ name: 'Integrante conservado' }))
+  current.roles.push(createRecord({ name: 'Rol conservado' }))
+  current.milestones.push(createRecord({ title: 'Hito conservado' }))
+  current.tasks.push(createRecord({ title: 'Tarea conservada', status: 'pendiente' }))
+  current.cloud.alternatives.push(createRecord({ name: 'Alternativa conservada' }))
+  current.nistControls.push(createRecord({ code: 'AC-1' }))
+  current.implementationLog.push(createRecord({ note: 'Bitácora conservada' }))
+  current.evidence.push(createRecord({ name: 'Evidencia conservada' }))
+  current.technicalTests.push(createRecord({ name: 'Prueba conservada' }))
+  current.findings.push(createRecord({ name: 'Hallazgo conservado' }))
+  current.ciaAnalysis.push(createRecord({ name: 'Análisis conservado' }))
+  current.residualRisks.push(createRecord({ name: 'Riesgo conservado' }))
+  current.itGovernance.assessments.push(createRecord({ name: 'Evaluación conservada' }))
+  current.improvementActions.push(createRecord({ name: 'Acción conservada' }))
+  await saveProject(current)
+
+  const currentFromStorage = await loadProject()
+  const incompleteState = { ...currentFromStorage }
+  delete incompleteState.teamMembers
+  await assert.rejects(saveProject(incompleteState), /teamMembers.*lista/)
+  const problemDraft = { ...currentFromStorage.problem, context: 'Contexto ingresado en el formulario' }
+  const savedProblem = await saveProblemDraft(problemDraft)
+
+  const saved = await loadProject()
+  assert.equal(saved.problem.context, 'Contexto ingresado en el formulario')
+  for (const section of ['milestones', 'teamMembers', 'roles', 'tasks', 'cloud', 'nistControls', 'implementationLog', 'evidence', 'technicalTests', 'findings', 'ciaAnalysis', 'residualRisks', 'itGovernance', 'improvementActions']) {
+    assert.deepEqual(saved[section], currentFromStorage[section], `${section} debe preservarse al guardar problemática`)
+  }
+  assert.deepEqual(saved, savedProblem)
 })
 
 test('reemplaza el proyecto completo solo cuando el documento es válido', async () => {

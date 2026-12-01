@@ -23,3 +23,4 @@ test('el proyecto vacío informa criterios pendientes sin insertar contenido', (
   assert.ok(issues.some((issue) => issue.includes('al menos 4')))
   assert.ok(issues.some((issue) => issue.includes('seguridad')))
 })
+

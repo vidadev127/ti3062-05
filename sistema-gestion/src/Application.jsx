@@ -6,7 +6,7 @@ import {
   ShieldCheck, X,
 } from 'lucide-react'
 import { getDashboardMetrics, makeExportSnapshot, parseProjectJson } from './data/projectModel.js'
-import { loadProject, replaceProject, saveProject } from './data/projectStore.js'
+import { loadProject, replaceProject, saveProblemDraft } from './data/projectStore.js'
 import ProblemModule from './ProblemModule.jsx'
 
 const modules = [
@@ -66,7 +66,7 @@ function App() {
   }
 
   async function handleProblemSave(problem) {
-    const saved = await saveProject({ ...project, problem })
+    const saved = await saveProblemDraft(problem)
     setProject(saved)
     setError('')
     return saved
