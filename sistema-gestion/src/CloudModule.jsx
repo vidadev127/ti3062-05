@@ -78,7 +78,18 @@ export default function CloudModule({ project, onSave }) {
 
     <section className="panel cloud-section">
       <h2>Comparación de alternativas</h2>
-      {cloud.alternatives.length === 0 ? <p className="empty-message">Agrega alternativas para generar la comparación.</p> : <div className="cloud-table-wrap"><table className="table table-sm cloud-table"><thead><tr><th>Proveedor</th><th>Servicio</th><th>Compatibilidad</th><th>Seguridad</th><th>Disponibilidad</th><th>Costo mensual</th><th>Calculadora</th></tr></thead><tbody>{cloud.alternatives.map((item) => <tr key={item.id}><td>{item.providerName || '—'}</td><td>{item.serviceType || '—'}</td><td>{item.solutionCompatibility || '—'}</td><td>{item.securityControls || '—'}</td><td>{item.availabilityRedundancy || '—'}</td><td>{formatCost(item.monthlyCost, item.currency)}</td><td>{item.calculatorUrl ? <a href={item.calculatorUrl} target="_blank" rel="noreferrer">Abrir</a> : '—'}</td></tr>)}</tbody></table></div>}
+      {cloud.alternatives.length === 0 ? <p className="empty-message">Agrega alternativas para generar la comparación.</p> : <div className="cloud-table-wrap"><table className="table table-sm cloud-table"><thead><tr><th scope="col">Criterio</th>{cloud.alternatives.map((item) => <th scope="col" key={item.id}>{item.providerName || 'Proveedor sin nombre'}</th>)}</tr></thead><tbody>
+        <tr><th scope="row">Tipo de servicio cloud</th>{cloud.alternatives.map((item) => <td key={item.id}>{item.serviceType || '—'}</td>)}</tr>
+        <tr><th scope="row">Servicios relevantes y componentes equivalentes</th>{cloud.alternatives.map((item) => <td key={item.id}>{item.relevantServices || '—'}</td>)}</tr>
+        <tr><th scope="row">Compatibilidad</th>{cloud.alternatives.map((item) => <td key={item.id}>{item.solutionCompatibility || '—'}</td>)}</tr>
+        <tr><th scope="row">Seguridad</th>{cloud.alternatives.map((item) => <td key={item.id}>{item.securityControls || '—'}</td>)}</tr>
+        <tr><th scope="row">Disponibilidad y redundancia</th>{cloud.alternatives.map((item) => <td key={item.id}>{item.availabilityRedundancy || '—'}</td>)}</tr>
+        <tr><th scope="row">Costo mensual estimado</th>{cloud.alternatives.map((item) => <td key={item.id}>{formatCost(item.monthlyCost, item.currency)}</td>)}</tr>
+        <tr><th scope="row">Fuente y supuestos de la estimación</th>{cloud.alternatives.map((item) => <td key={item.id}>{item.calculatorUrl && <a href={item.calculatorUrl} target="_blank" rel="noreferrer">Calculadora oficial</a>}{item.estimateDate && <div>Fecha: {item.estimateDate}</div>}{item.estimateAssumptions && <div>{item.estimateAssumptions}</div>}{!item.calculatorUrl && !item.estimateDate && !item.estimateAssumptions && '—'}</td>)}</tr>
+        <tr><th scope="row">Beneficios</th>{cloud.alternatives.map((item) => <td key={item.id}>{item.benefits || '—'}</td>)}</tr>
+        <tr><th scope="row">Limitaciones</th>{cloud.alternatives.map((item) => <td key={item.id}>{item.limitations || '—'}</td>)}</tr>
+        <tr><th scope="row">Riesgos</th>{cloud.alternatives.map((item) => <td key={item.id}>{item.risks || '—'}</td>)}</tr>
+      </tbody></table></div>}
     </section>
 
     <section className="panel cloud-section">
