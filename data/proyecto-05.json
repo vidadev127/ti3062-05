@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "exportedAt": "2026-12-01T12:02:54.979Z",
+  "exportedAt": "2026-12-01T13:36:38.767Z",
   "project": {
     "id": "ti3062-05",
     "code": "TI3062-05",
@@ -9,7 +9,7 @@
     "studentList": "05",
     "solutionName": "HydroSense Lite",
     "createdAt": "2026-11-30T22:15:01.567Z",
-    "updatedAt": "2026-12-01T12:02:34.815Z",
+    "updatedAt": "2026-12-01T13:36:30.253Z",
     "description": "",
     "scope": "",
     "objectives": []
@@ -1068,8 +1068,97 @@
     ]
   },
   "cloud": {
-    "alternatives": [],
-    "comparisons": []
+    "alternatives": [
+      {
+        "id": "a906d2f3-e3a9-4b34-b1fa-ee00ed39ebcf",
+        "createdAt": "2026-12-01T13:26:01.648Z",
+        "providerName": "Amazon Web Services (AWS)",
+        "serviceType": "Infraestructura como Servicio (IaaS)",
+        "relevantServices": "Amazon EC2 para servidores virtuales, Amazon VPC para segmentación de red, Security Groups para control de tráfico, Internet Gateway para conectividad pública, Amazon EBS para almacenamiento y EBS Snapshots para respaldo y recuperación de volúmenes.",
+        "solutionCompatibility": "Permite desplegar HydroSense Lite utilizando Ubuntu Server, Node.js, Express, React y MySQL. Admite una arquitectura de dos servidores independientes, separando la aplicación web de la base de datos mediante subredes públicas y privadas.",
+        "securityControls": "Ofrece segmentación de red, Security Groups, IAM, cifrado EBS y CloudTrail. Debido a las restricciones de AWS Academy, los controles de identidad, autenticación multifactor, cifrado de respaldos y auditoría se implementarán principalmente mediante mecanismos del sistema operativo, complementados con HTTPS y firewall UFW.",
+        "availabilityRedundancy": "Dispone de múltiples regiones y zonas de disponibilidad, snapshots de volúmenes y opciones de balanceo de carga y redundancia. Para el alcance académico se utilizarán respaldos diarios, restauración comprobada y snapshots, reconociendo las limitaciones de una arquitectura sin servidores redundantes.",
+        "monthlyCost": 41.29,
+        "currency": "USD",
+        "calculatorUrl": "https://calculator.aws/#/estimate?id=cba8325035694bc0255cb1c0a91ede150831c5a1",
+        "estimateDate": "2026-12-01",
+        "estimateAssumptions": "Infraestructura ubicada en US East (N. Virginia), compuesta por dos instancias EC2 t3.small con 2 vCPU y 2 GiB de RAM cada una, sistema operativo Ubuntu Server y modalidad On-Demand, con funcionamiento de 730 horas mensuales. Se consideran dos volúmenes EBS gp3 de 20 GB y un volumen adicional de 10 GB destinado a respaldos cifrados mediante LUKS, con 3000 IOPS y 125 MB/s de rendimiento por volumen. Se incluyen snapshots mensuales, estimando 5 GB de cambios por cada volumen principal y 3 GB para el volumen de respaldos, una dirección IPv4 pública y 5 GB mensuales de transferencia saliente. Ambos servidores estarán ubicados en la misma zona de disponibilidad. La estimación no incluye impuestos, descuentos académicos ni recursos temporales de instalación.",
+        "benefits": "Compatibilidad con las tecnologías seleccionadas, flexibilidad para configurar servidores y redes, experiencia previa en AWS Academy, disponibilidad de herramientas de respaldo y recuperación, y control detallado de la infraestructura.",
+        "limitations": "Restricciones administrativas propias de AWS Academy, presupuesto limitado de créditos y responsabilidad del estudiante sobre la configuración, mantenimiento y seguridad de los sistemas operativos y la base de datos.",
+        "risks": "Posibles errores de configuración de red y permisos, consumo inesperado de créditos, interrupción del servicio ante fallas de las instancias y dependencia de un único proveedor cloud.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      },
+      {
+        "id": "7cfb4710-6201-45dc-a3f9-3b088e981252",
+        "createdAt": "2026-12-01T13:32:10.483Z",
+        "providerName": "Google Cloud Platform (GCP)",
+        "serviceType": "Infraestructura como Servicio (IaaS)",
+        "relevantServices": "Compute Engine para servidores virtuales, Virtual Private Cloud (VPC) para segmentación de red, VPC Firewall Rules para control de tráfico, Persistent Disk para almacenamiento, Disk Snapshots para respaldo de volúmenes y direcciones IPv4 externas para la publicación de servicios.",
+        "solutionCompatibility": "Permite desplegar HydroSense Lite utilizando servidores virtuales con Ubuntu Server, Node.js, Express, React y MySQL. Admite una arquitectura de dos instancias independientes, con acceso público para el servidor web y acceso exclusivamente privado para la base de datos.",
+        "securityControls": "Ofrece gestión de identidades mediante IAM, reglas de firewall, cifrado de discos, registros de auditoría mediante Cloud Audit Logs y mecanismos de protección de acceso. También permite implementar controles de seguridad a nivel de sistema operativo, como UFW, MFA mediante TOTP, LUKS y auditd.",
+        "availabilityRedundancy": "Dispone de múltiples regiones y zonas de disponibilidad, snapshots de discos, balanceadores de carga y grupos de instancias administrados. Para mantener una comparación equivalente con AWS, se considera una arquitectura de dos servidores sin redundancia activa, complementada con mecanismos de respaldo y recuperación.",
+        "monthlyCost": 34.52,
+        "currency": "USD",
+        "calculatorUrl": "https://cloud.google.com/products/calculator?dl=CjhDaVEzTURRMVpUVmxNQzFrWXpJNExUUXpZakl0T0Rsa015MWhNVEppTXpZeU1XSTBNR1FRQVE9PRAOGiRGMjJFRTAxNy1EQTlDLTQyNTItOEUxQS05OTQwQjNDMEQ0MUE",
+        "estimateDate": "2026-12-01",
+        "estimateAssumptions": "Infraestructura ubicada en South Carolina (us-east1), compuesta por dos instancias Compute Engine e2-small con 2 vCPU compartidas y 2 GiB de RAM cada una, sistema operativo Ubuntu Server y modalidad Regular, sin compromisos de contratación. Se consideran 730 horas mensuales por instancia, dos discos Balanced Persistent Disk de 20 GiB y un disco adicional zonal de 10 GiB destinado a respaldos cifrados mediante LUKS. Se estiman 13 GiB de almacenamiento de snapshots y 5 GiB mensuales de transferencia saliente hacia Sudamérica mediante Premium Tier. Ambas instancias estarán ubicadas en la misma zona de disponibilidad. La calculadora oficial entrega un costo mensual de USD 30,87. Debido a que muestra un costo de USD 0,00 para la IPv4 pública configurada, se incorporan USD 3,65 adicionales según la tarifa oficial de USD 0,005 por hora durante 730 horas, sin descuentos. Fuente complementaria: https://cloud.google.com/vpc/network-pricing. El costo mensual ajustado corresponde a USD 34,52, sin impuestos ni descuentos académicos.",
+        "benefits": "Compatibilidad con las tecnologías de HydroSense Lite, infraestructura flexible, disponibilidad de instancias de bajo costo, cifrado de almacenamiento y herramientas integradas de seguridad, monitoreo y recuperación.",
+        "limitations": "Menor experiencia previa en la administración del proveedor, necesidad de adaptar las configuraciones de red y seguridad, diferencias en el rendimiento de las instancias y ausencia de los créditos específicos de AWS Academy utilizados para esta evaluación.",
+        "risks": "Posibles errores de configuración durante la adaptación de la infraestructura, costos variables según el consumo de recursos, dependencia del proveedor y puntos únicos de falla en una arquitectura sin redundancia activa.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        }
+      }
+    ],
+    "comparisons": [],
+    "decision": {
+      "selectedAlternativeId": "a906d2f3-e3a9-4b34-b1fa-ee00ed39ebcf",
+      "justification": "Se selecciona Amazon Web Services (AWS) como proveedor cloud para la implementación de HydroSense Lite, considerando su compatibilidad con las tecnologías seleccionadas, sus capacidades de seguridad y su pertinencia respecto a los requerimientos del proyecto.\n\nAunque Google Cloud presenta un costo mensual estimado ajustado de USD 34,52, frente a los USD 41,29 de AWS, la selección no se fundamenta exclusivamente en el costo económico. AWS Academy proporciona créditos académicos que permiten implementar la infraestructura requerida sin realizar una inversión inicial directa, además de contar con experiencia previa en la administración de sus servicios.\n\nDesde el punto de vista funcional, Amazon EC2 permite desplegar la aplicación web y la base de datos MySQL en servidores independientes, facilitando la autenticación de usuarios, el registro de departamentos y consumos, y la consulta y visualización de información histórica.\n\nRespecto a los requerimientos no funcionales, Amazon VPC y Security Groups permiten segmentar la infraestructura y restringir el acceso a la base de datos. Los controles de seguridad se complementarán mediante HTTPS, autenticación multifactor, permisos restringidos, firewall, cifrado LUKS y auditoría a nivel de sistema operativo. Asimismo, los volúmenes EBS, snapshots y respaldos automatizados contribuirán a la recuperación de la información y continuidad operativa.\n\nEn relación con Gobierno TI, la alternativa seleccionada permite establecer responsabilidades diferenciadas de administración, desarrollo y auditoría, aplicar el principio de mínimo privilegio, mantener la trazabilidad de las configuraciones y gestionar los riesgos tecnológicos mediante controles alineados con NIST SP 800-53 Rev. 5.\n\nPor lo tanto, AWS constituye la alternativa más pertinente para el alcance académico del proyecto, considerando la disponibilidad de recursos, los requerimientos técnicos, la gestión de seguridad y la arquitectura establecida por el docente. Se reconoce como riesgo residual la existencia de puntos únicos de falla debido a la ausencia de redundancia activa.",
+      "functionalRequirementIds": [
+        "07599428-2af0-4c71-afeb-98c11ab11972",
+        "7da0da5a-650e-406b-b3a7-4388171d8686",
+        "ffce046f-969b-4e4d-858b-06fa36ca5fcc",
+        "1538c377-ea83-4570-b22f-8e0eca9bef37",
+        "71599fa6-3635-4f3a-8f36-35a466d7cd0f",
+        "2cddd02d-874d-477e-9c87-80185a4474e7"
+      ],
+      "nonFunctionalRequirementIds": [
+        "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce",
+        "48400154-a1d4-42b0-b6dc-df1053571c04",
+        "35942149-cd7f-4dbe-a9f9-704e75cf85b4",
+        "4c081228-234a-409a-9637-9f87f4c6fb8c",
+        "baaaaece-2d27-49a1-beab-9d842fb5c7fa",
+        "e0312434-3c59-429a-a9d5-8ae46f65f933",
+        "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9",
+        "623fee94-e3b8-4c18-b448-aff3e050bcd9"
+      ]
+    }
   },
   "nistControls": [],
   "implementationLog": [],
