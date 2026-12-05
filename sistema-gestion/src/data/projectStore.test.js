@@ -4,7 +4,7 @@ import { IDBFactory } from 'fake-indexeddb'
 
 globalThis.indexedDB = new IDBFactory()
 
-const { loadProject, replaceProject, saveCloudDraft, saveProblemDraft, saveProject } = await import('./projectStore.js')
+const { loadProject, replaceProject, saveCloudDraft, savePlanningDraft, saveProblemDraft, saveProject } = await import('./projectStore.js')
 const { createEmptyProject, createRecord } = await import('./projectModel.js')
 const { upsertCloudAlternative } = await import('./cloudModel.js')
 
@@ -26,6 +26,27 @@ test('inicializa y mantiene datos entre lecturas de IndexedDB', async () => {
   await saveProject(initial)
   const afterReload = await loadProject()
   assert.equal(afterReload.tasks[0].title, 'Tarea persistida')
+})
+
+test('persiste cada actualización de planificación y conserva las otras secciones', async () => {
+  const initial = await loadProject()
+  initial.problem.context = 'Contexto existente'
+  initial.cloud.alternatives.push(createRecord({ providerName: 'AWS' }))
+  await saveProject(initial)
+  const milestone = createRecord({ name: 'Entrega', description: 'Primera entrega', startDate: '2026-05-01', endDate: '2026-05-30' })
+  const responsible = createRecord({ name: 'Alex', role: 'administración' })
+  const task = createRecord({ code: 'T-01', description: 'Planificar', milestoneId: milestone.id, responsibleId: responsible.id, role: 'administración', status: 'pendiente', startDate: '2026-05-02', endDate: '2026-05-10', dependencyIds: [] })
+  await savePlanningDraft({ milestones: [milestone], teamMembers: [responsible], tasks: [task] })
+  const loaded = await loadProject()
+  assert.equal(loaded.tasks[0].id, task.id)
+  assert.equal(loaded.teamMembers[0].role, 'administración')
+  assert.equal(loaded.problem.context, 'Contexto existente')
+  assert.equal(loaded.cloud.alternatives[0].providerName, 'AWS')
+})
+
+test('rechaza guardar planificación con fechas invertidas', async () => {
+  const milestone = createRecord({ name: 'Hito', startDate: '2026-05-20', endDate: '2026-05-01' })
+  await assert.rejects(savePlanningDraft({ milestones: [milestone], teamMembers: [], tasks: [] }), /término/)
 })
 
 test('guarda la problemática dentro del modelo completo y conserva las demás secciones', async () => {

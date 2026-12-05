@@ -1,5 +1,7 @@
 export const PROJECT_ID = 'ti3062-05'
 export const PROJECT_SCHEMA_VERSION = 1
+export const PLANNING_ROLES = ['administración', 'desarrollo', 'auditoría']
+export const TASK_STATUSES = ['pendiente', 'en progreso', 'bloqueada', 'completada']
 
 export function createId() {
   return globalThis.crypto?.randomUUID?.() ?? `id-${Date.now()}-${Math.random().toString(16).slice(2)}`
@@ -98,6 +100,48 @@ export function validateProject(value) {
     if (!value[path] || typeof value[path] !== 'object' || Array.isArray(value[path])) return `La estructura del archivo no es válida: falta «${path}».`
   }
   if (value.project.code !== 'TI3062-05' || value.project.solutionName !== 'HydroSense Lite' || value.project.studentList !== '05') return 'La información general no corresponde al proyecto TI3062-05.'
+  const milestones = value.milestones
+  const members = value.teamMembers
+  const tasks = value.tasks
+  const validDate = (date) => !date || (typeof date === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(date) && !Number.isNaN(Date.parse(`${date}T00:00:00Z`)) && new Date(`${date}T00:00:00Z`).toISOString().slice(0, 10) === date)
+  for (const milestone of milestones) {
+    if (!milestone.name && !milestone.title) continue
+    if (!(milestone.name ?? milestone.title).trim()) return `El hito «${milestone.id}» debe tener nombre.`
+    if (!validDate(milestone.startDate) || !validDate(milestone.endDate ?? milestone.dueDate)) return `Las fechas del hito «${milestone.id}» no son válidas.`
+    if (milestone.startDate && (milestone.endDate ?? milestone.dueDate) && milestone.startDate > (milestone.endDate ?? milestone.dueDate)) return `La fecha de término del hito «${milestone.id}» debe ser posterior o igual a la de inicio.`
+  }
+  const memberIds = new Set(members.map((member) => member.id))
+  const milestoneIds = new Set(milestones.map((milestone) => milestone.id))
+  const taskIds = new Set(tasks.map((task) => task.id))
+  for (const member of members) {
+    if (!member.name) continue
+    if (!member.name.trim()) return `El responsable «${member.id}» debe tener nombre.`
+    if (member.role && !PLANNING_ROLES.includes(member.role)) return `El rol del responsable «${member.id}» no es válido.`
+  }
+  const edges = new Map()
+  for (const task of tasks) {
+    const hasPlanningFields = Boolean(task.status || task.milestoneId || task.responsibleId || task.role || task.startDate || task.endDate || task.dueDate || task.dependencyIds)
+    if (!hasPlanningFields) continue
+    if (!task.title?.trim() && !task.description?.trim()) return `La tarea «${task.id}» debe tener descripción.`
+    if (!TASK_STATUSES.includes(task.status) && task.status !== 'en-progreso') return `El estado de la tarea «${task.id}» no es válido.`
+    if (!validDate(task.startDate) || !validDate(task.endDate ?? task.dueDate)) return `Las fechas de la tarea «${task.id}» no son válidas.`
+    if (task.startDate && (task.endDate ?? task.dueDate) && task.startDate > (task.endDate ?? task.dueDate)) return `La fecha de término de la tarea «${task.id}» debe ser posterior o igual a la de inicio.`
+    if (task.milestoneId && !milestoneIds.has(task.milestoneId)) return `La tarea «${task.id}» apunta a un hito inexistente.`
+    if (task.responsibleId && !memberIds.has(task.responsibleId)) return `La tarea «${task.id}» apunta a un responsable inexistente.`
+    if (task.role && !PLANNING_ROLES.includes(task.role)) return `El rol de la tarea «${task.id}» no es válido.`
+    const dependencies = task.dependencyIds ?? task.relationships?.dependencyIds ?? []
+    if (!Array.isArray(dependencies) || dependencies.some((id) => !taskIds.has(id) || id === task.id)) return `Las dependencias de la tarea «${task.id}» no son válidas.`
+    edges.set(task.id, dependencies)
+  }
+  const visiting = new Set(); const visited = new Set()
+  const hasCycle = (id) => {
+    if (visiting.has(id)) return true
+    if (visited.has(id)) return false
+    visiting.add(id)
+    if ((edges.get(id) ?? []).some(hasCycle)) return true
+    visiting.delete(id); visited.add(id); return false
+  }
+  if ([...edges.keys()].some(hasCycle)) return 'Las dependencias de tareas no pueden formar ciclos.'
   const serialized = new Set()
   for (const path of arrayPaths) {
     for (const item of getPath(value, path)) {
@@ -176,7 +220,7 @@ export function getDashboardMetrics(project) {
     progress: tasks.length ? Math.round((completed / tasks.length) * 100) : 0,
     taskCounts: {
       pendiente: countStatus('pendiente'),
-      'en-progreso': countStatus('en-progreso'),
+      'en progreso': countStatus('en progreso') + countStatus('en-progreso'),
       bloqueada: countStatus('bloqueada'),
       completada: completed,
     },
@@ -185,5 +229,12 @@ export function getDashboardMetrics(project) {
     failedTests: tests.filter((test) => test.status === 'fallida').length,
     residualRisks: (project.residualRisks ?? []).length,
     pendingTasks: tasks.filter((task) => task.status === 'pendiente'),
+    milestoneProgress: (project.milestones ?? []).map((milestone) => calculateMilestoneProgress(milestone, tasks)),
   }
+}
+
+export function calculateMilestoneProgress(milestone, tasks = []) {
+  const linked = tasks.filter((task) => task.milestoneId === milestone.id)
+  const completedTasks = linked.filter((task) => task.status === 'completada').length
+  return { milestoneId: milestone.id, name: milestone.name ?? milestone.title ?? '', progress: linked.length ? Math.round(completedTasks / linked.length * 100) : 0, taskCount: linked.length, completedTasks }
 }

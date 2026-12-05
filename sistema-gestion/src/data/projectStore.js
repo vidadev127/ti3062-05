@@ -131,3 +131,27 @@ export async function saveCloudDraft(cloud) {
     db.close()
   }
 }
+
+export async function savePlanningDraft(planning) {
+  if (!planning || typeof planning !== 'object' || !Array.isArray(planning.milestones) || !Array.isArray(planning.teamMembers) || !Array.isArray(planning.tasks)) {
+    throw new Error('Los datos de planificación deben contener listas válidas de hitos, responsables y tareas.')
+  }
+  const db = await openDatabase()
+  try {
+    const defaults = createEmptyProject()
+    const current = await readProject(db) ?? defaults
+    const complete = { ...defaults, ...current, ...planning,
+      project: { ...defaults.project, ...(current.project ?? {}) },
+      problem: { ...defaults.problem, ...(current.problem ?? {}) },
+      cloud: { ...defaults.cloud, ...(current.cloud ?? {}) },
+      itGovernance: { ...defaults.itGovernance, ...(current.itGovernance ?? {}) },
+    }
+    const error = validateProject(complete)
+    if (error) throw new Error(error)
+    const saved = { ...complete, project: { ...complete.project, updatedAt: new Date().toISOString() } }
+    await writeProject(db, saved)
+    return saved
+  } finally {
+    db.close()
+  }
+}

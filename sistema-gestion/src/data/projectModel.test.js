@@ -1,7 +1,7 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readFile } from 'node:fs/promises'
-import { createEmptyProject, createRecord, getDashboardMetrics, makeExportSnapshot, parseProjectJson } from './projectModel.js'
+import { calculateMilestoneProgress, createEmptyProject, createRecord, getDashboardMetrics, makeExportSnapshot, parseProjectJson, validateProject } from './projectModel.js'
 
 test('el avance y los indicadores se derivan de los registros', () => {
   const project = createEmptyProject()
@@ -17,24 +17,45 @@ test('el avance y los indicadores se derivan de los registros', () => {
 
   assert.deepEqual(getDashboardMetrics(project), {
     progress: 25,
-    taskCounts: { pendiente: 1, 'en-progreso': 1, bloqueada: 1, completada: 1 },
+    taskCounts: { pendiente: 1, 'en progreso': 1, bloqueada: 1, completada: 1 },
     implementedControls: 1,
     passedTests: 1,
     failedTests: 1,
     residualRisks: 1,
     pendingTasks: [project.tasks[0]],
+    milestoneProgress: [],
   })
 })
 
 test('un proyecto vacío presenta indicadores en cero', () => {
   const metrics = getDashboardMetrics(createEmptyProject())
   assert.equal(metrics.progress, 0)
-  assert.deepEqual(metrics.taskCounts, { pendiente: 0, 'en-progreso': 0, bloqueada: 0, completada: 0 })
+  assert.deepEqual(metrics.taskCounts, { pendiente: 0, 'en progreso': 0, bloqueada: 0, completada: 0 })
   assert.equal(metrics.implementedControls, 0)
   assert.equal(metrics.passedTests, 0)
   assert.equal(metrics.failedTests, 0)
   assert.equal(metrics.residualRisks, 0)
   assert.deepEqual(metrics.pendingTasks, [])
+  assert.deepEqual(metrics.milestoneProgress, [])
+})
+
+test('valida relaciones, fechas, estados y dependencias circulares de planificación', () => {
+  const project = createEmptyProject()
+  const milestone = createRecord({ name: 'Entrega', startDate: '2026-05-01', endDate: '2026-05-31' })
+  const person = createRecord({ name: 'Responsable', role: 'desarrollo' })
+  const first = createRecord({ description: 'Diseñar', milestoneId: milestone.id, responsibleId: person.id, role: 'desarrollo', status: 'pendiente', startDate: '2026-05-01', endDate: '2026-05-05', dependencyIds: [] })
+  const second = createRecord({ description: 'Implementar', milestoneId: milestone.id, responsibleId: person.id, role: 'desarrollo', status: 'en progreso', startDate: '2026-05-06', endDate: '2026-05-20', dependencyIds: [first.id] })
+  project.milestones = [milestone]; project.teamMembers = [person]; project.tasks = [first, second]
+  assert.equal(validateProject(project), null)
+  assert.match(validateProject({ ...project, tasks: [{ ...second, dependencyIds: [first.id] }, { ...first, dependencyIds: [second.id] }] }), /ciclos/)
+  assert.match(validateProject({ ...project, tasks: [{ ...first, startDate: '2026-05-10', endDate: '2026-05-01' }, second] }), /término/)
+  assert.match(validateProject({ ...project, tasks: [{ ...first, milestoneId: 'no-existe' }, second] }), /hito inexistente/)
+})
+
+test('calcula el avance de un hito a partir de sus tareas completadas', () => {
+  const milestone = { id: 'h1', name: 'Entrega' }
+  const tasks = [{ milestoneId: 'h1', status: 'completada' }, { milestoneId: 'h1', status: 'pendiente' }, { milestoneId: 'h2', status: 'completada' }]
+  assert.deepEqual(calculateMilestoneProgress(milestone, tasks), { milestoneId: 'h1', name: 'Entrega', progress: 50, taskCount: 2, completedTasks: 1 })
 })
 
 test('exportación e importación JSON conservan todas las secciones y archivos adjuntos', async () => {

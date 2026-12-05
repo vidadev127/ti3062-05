@@ -6,9 +6,10 @@ import {
   ShieldCheck, X,
 } from 'lucide-react'
 import { getDashboardMetrics, makeExportSnapshot, parseProjectJson } from './data/projectModel.js'
-import { loadProject, replaceProject, saveCloudDraft, saveProblemDraft } from './data/projectStore.js'
+import { loadProject, replaceProject, saveCloudDraft, savePlanningDraft, saveProblemDraft } from './data/projectStore.js'
 import ProblemModule from './ProblemModule.jsx'
 import CloudModule from './CloudModule.jsx'
+import PlanningModule from './PlanningModule.jsx'
 
 const modules = [
   { path: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -80,6 +81,13 @@ function App() {
     return saved
   }
 
+  async function handlePlanningSave(planning) {
+    const saved = await savePlanningDraft(planning)
+    setProject(saved)
+    setError('')
+    return saved
+  }
+
   return (
     <div className={`app-shell ${collapsed ? 'sidebar-collapsed' : ''}`}>
       {mobileOpen && <button className="mobile-scrim" aria-label="Cerrar menú" onClick={() => setMobileOpen(false)} />}
@@ -115,9 +123,10 @@ function App() {
           <h1 className="page-title">{current.label}</h1>
           {error && !project ? <div className="panel loading">No se pudo abrir el almacenamiento local.</div> : !project ? <div className="panel loading">Cargando proyecto…</div> : <Routes>
             <Route path="/" element={<Dashboard project={project} />} />
+            <Route path="/gestion-planificacion" element={<PlanningModule project={project} onSave={handlePlanningSave} />} />
             <Route path="/problematica-requerimientos" element={<ProblemModule project={project} onSave={handleProblemSave} />} />
             <Route path="/analisis-cloud-multicloud" element={<CloudModule project={project} onSave={handleCloudSave} />} />
-            {modules.slice(1).filter((module) => !['/problematica-requerimientos', '/analisis-cloud-multicloud'].includes(module.path)).map((module) => <Route key={module.path} path={module.path} element={<EmptyModule />} />)}
+            {modules.slice(1).filter((module) => !['/gestion-planificacion', '/problematica-requerimientos', '/analisis-cloud-multicloud'].includes(module.path)).map((module) => <Route key={module.path} path={module.path} element={<EmptyModule />} />)}
             <Route path="*" element={<Dashboard project={project} />} />
           </Routes>}
         </section>
@@ -130,7 +139,7 @@ function Dashboard({ project }) {
   const metrics = getDashboardMetrics(project)
   const states = [
     ['Pendientes', metrics.taskCounts.pendiente],
-    ['En progreso', metrics.taskCounts['en-progreso']],
+    ['En progreso', metrics.taskCounts['en progreso']],
     ['Bloqueadas', metrics.taskCounts.bloqueada],
     ['Completadas', metrics.taskCounts.completada],
   ]
@@ -146,6 +155,7 @@ function Dashboard({ project }) {
       <h2>Tareas pendientes</h2>
       {metrics.pendingTasks.length === 0 ? <p className="empty-message">Sin tareas pendientes registradas.</p> : <ul className="pending-list">{metrics.pendingTasks.map((task) => <li key={task.id}><span>{task.title || task.name || 'Tarea sin título'}</span>{task.dueDate && <time dateTime={task.dueDate}>{task.dueDate}</time>}</li>)}</ul>}
     </section>
+    {metrics.milestoneProgress.length > 0 && <section className="panel pending-panel"><h2>Avance de hitos</h2><ul className="pending-list">{metrics.milestoneProgress.map((milestone) => <li key={milestone.milestoneId}><span>{milestone.name || 'Hito sin nombre'} · {milestone.completedTasks}/{milestone.taskCount} tareas</span><strong>{milestone.progress}%</strong></li>)}</ul></section>}
   </div>
 }
 
