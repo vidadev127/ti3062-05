@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "exportedAt": "2026-12-01T13:36:38.767Z",
+  "exportedAt": "2026-12-05T02:28:14.552Z",
   "project": {
     "id": "ti3062-05",
     "code": "TI3062-05",
@@ -9,15 +9,825 @@
     "studentList": "05",
     "solutionName": "HydroSense Lite",
     "createdAt": "2026-11-30T22:15:01.567Z",
-    "updatedAt": "2026-12-01T13:36:30.253Z",
+    "updatedAt": "2026-12-05T02:26:29.793Z",
     "description": "",
     "scope": "",
     "objectives": []
   },
-  "milestones": [],
-  "teamMembers": [],
-  "roles": [],
-  "tasks": [],
+  "milestones": [
+    {
+      "id": "464995f8-72b2-49e4-be1c-350a7794022e",
+      "createdAt": "2026-12-05T01:35:10.915Z",
+      "name": "Análisis y diseño de la solución",
+      "description": "Identificar la problemática, definir los requerimientos funcionales y no funcionales, evaluar alternativas cloud y seleccionar la infraestructura tecnológica.",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-02",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "1136df1b-0526-4765-b712-ed2c529c689a",
+      "createdAt": "2026-12-05T02:25:22.380Z",
+      "name": "Desarrollo de sistemas web",
+      "description": "Desarrollar el sistema web de gestión del proyecto y la aplicación HydroSense Lite, incorporando persistencia, funcionalidades y generación automatizada de documentación.",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-06",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "1b115e0a-c332-4bb6-a9d8-3e0f3d0423a5",
+      "createdAt": "2026-12-05T02:25:55.704Z",
+      "name": "Implementación y seguridad cloud",
+      "description": "Implementar la infraestructura AWS, configurar la segmentación de redes y aplicar los controles de seguridad definidos para proteger los servicios y la información.",
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-08",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "1b054761-7699-4d42-a8cc-e89384b6c1f4",
+      "createdAt": "2026-12-05T02:26:29.783Z",
+      "name": "Validación y entrega final",
+      "description": "Ejecutar pruebas técnicas y de seguridad, verificar los controles implementados, analizar riesgos residuales y consolidar las evidencias y documentación final.",
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-10",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    }
+  ],
+  "teamMembers": [
+    {
+      "id": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "createdAt": "2026-12-06T00:44:32.800Z",
+      "name": "Vida Garnica",
+      "role": "administración",
+      "roles": [
+        "administración",
+        "desarrollo",
+        "auditoría"
+      ],
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [
+          "2033f647-6b1b-425d-9554-03452879ea3c",
+          "692f9590-3b19-4406-9d08-2db6c29a5e81",
+          "5c613fcd-3781-48a2-8339-312e72273564"
+        ],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    }
+  ],
+  "roles": [
+    {
+      "id": "2033f647-6b1b-425d-9554-03452879ea3c",
+      "createdAt": "2026-12-06T00:44:32.799Z",
+      "name": "administración",
+      "title": "administración",
+      "role": "administración",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "692f9590-3b19-4406-9d08-2db6c29a5e81",
+      "createdAt": "2026-12-06T00:44:32.800Z",
+      "name": "desarrollo",
+      "title": "desarrollo",
+      "role": "desarrollo",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "5c613fcd-3781-48a2-8339-312e72273564",
+      "createdAt": "2026-12-06T00:44:32.800Z",
+      "name": "auditoría",
+      "title": "auditoría",
+      "role": "auditoría",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    }
+  ],
+  "tasks": [
+    {
+      "id": "T01",
+      "code": "T01",
+      "title": "Análisis de la problemática",
+      "description": "Análisis de la problemática",
+      "milestoneId": "464995f8-72b2-49e4-be1c-350a7794022e",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "administración",
+      "startDate": "2026-11-30",
+      "endDate": "2026-11-30",
+      "dependencyIds": [],
+      "status": "completada",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T02",
+      "code": "T02",
+      "title": "Definición de requerimientos",
+      "description": "Definición de requerimientos",
+      "milestoneId": "464995f8-72b2-49e4-be1c-350a7794022e",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "administración",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-01",
+      "dependencyIds": [
+        "T01"
+      ],
+      "status": "completada",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T03",
+      "code": "T03",
+      "title": "Análisis de dependencias y limitaciones",
+      "description": "Análisis de dependencias y limitaciones",
+      "milestoneId": "464995f8-72b2-49e4-be1c-350a7794022e",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "administración",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-01",
+      "dependencyIds": [
+        "T02"
+      ],
+      "status": "completada",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T04",
+      "code": "T04",
+      "title": "Evaluación y selección cloud",
+      "description": "Evaluación y selección cloud",
+      "milestoneId": "464995f8-72b2-49e4-be1c-350a7794022e",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "administración",
+      "startDate": "2026-12-01",
+      "endDate": "2026-12-02",
+      "dependencyIds": [
+        "T03"
+      ],
+      "status": "completada",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T05",
+      "code": "T05",
+      "title": "Estructura y Dashboard",
+      "description": "Estructura y Dashboard",
+      "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "desarrollo",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-01",
+      "dependencyIds": [],
+      "status": "completada",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T06",
+      "code": "T06",
+      "title": "Persistencia y gestión JSON",
+      "description": "Persistencia y gestión JSON",
+      "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "desarrollo",
+      "startDate": "2026-11-30",
+      "endDate": "2026-12-01",
+      "dependencyIds": [
+        "T05"
+      ],
+      "status": "completada",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T07",
+      "code": "T07",
+      "title": "Módulo de planificación",
+      "description": "Módulo de planificación",
+      "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "desarrollo",
+      "startDate": "2026-12-04",
+      "endDate": "2026-12-04",
+      "dependencyIds": [
+        "T06"
+      ],
+      "status": "completada",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T08",
+      "code": "T08",
+      "title": "Módulo de controles NIST",
+      "description": "Módulo de controles NIST",
+      "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "desarrollo",
+      "startDate": "2026-12-04",
+      "endDate": "2026-12-05",
+      "dependencyIds": [
+        "T07"
+      ],
+      "status": "pendiente",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T09",
+      "code": "T09",
+      "title": "Módulo de bitácora",
+      "description": "Módulo de bitácora",
+      "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "desarrollo",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-05",
+      "dependencyIds": [
+        "T08"
+      ],
+      "status": "pendiente",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T10",
+      "code": "T10",
+      "title": "Módulo de validación y cierre",
+      "description": "Módulo de validación y cierre",
+      "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "desarrollo",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-05",
+      "dependencyIds": [
+        "T09"
+      ],
+      "status": "pendiente",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T11",
+      "code": "T11",
+      "title": "Generación dinámica de PDF",
+      "description": "Generación dinámica de PDF",
+      "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "desarrollo",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-06",
+      "dependencyIds": [
+        "T10"
+      ],
+      "status": "pendiente",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T12",
+      "code": "T12",
+      "title": "Publicación en Cloudflare",
+      "description": "Publicación en Cloudflare",
+      "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "desarrollo",
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-06",
+      "dependencyIds": [
+        "T11"
+      ],
+      "status": "pendiente",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T13",
+      "code": "T13",
+      "title": "Desarrollo de HydroSense Lite",
+      "description": "Desarrollo de HydroSense Lite",
+      "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "desarrollo",
+      "startDate": "2026-12-05",
+      "endDate": "2026-12-06",
+      "dependencyIds": [
+        "T02"
+      ],
+      "status": "pendiente",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T14",
+      "code": "T14",
+      "title": "Configuración de VPC, subredes y SG",
+      "description": "Configuración de VPC, subredes y SG",
+      "milestoneId": "1b115e0a-c332-4bb6-a9d8-3e0f3d0423a5",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "administración",
+      "startDate": "2026-12-06",
+      "endDate": "2026-12-07",
+      "dependencyIds": [
+        "T04"
+      ],
+      "status": "pendiente",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T15",
+      "code": "T15",
+      "title": "Despliegue de aplicación y BD",
+      "description": "Despliegue de aplicación y BD",
+      "milestoneId": "1b115e0a-c332-4bb6-a9d8-3e0f3d0423a5",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "desarrollo",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-07",
+      "dependencyIds": [
+        "T13",
+        "T14"
+      ],
+      "status": "pendiente",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T16",
+      "code": "T16",
+      "title": "Endurecimiento de Ubuntu",
+      "description": "Endurecimiento de Ubuntu",
+      "milestoneId": "1b115e0a-c332-4bb6-a9d8-3e0f3d0423a5",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "administración",
+      "startDate": "2026-12-07",
+      "endDate": "2026-12-08",
+      "dependencyIds": [
+        "T15"
+      ],
+      "status": "pendiente",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T17",
+      "code": "T17",
+      "title": "Respaldos cifrados y snapshots",
+      "description": "Respaldos cifrados y snapshots",
+      "milestoneId": "1b115e0a-c332-4bb6-a9d8-3e0f3d0423a5",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "administración",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-08",
+      "dependencyIds": [
+        "T16"
+      ],
+      "status": "pendiente",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T18",
+      "code": "T18",
+      "title": "Pruebas técnicas y de seguridad",
+      "description": "Pruebas técnicas y de seguridad",
+      "milestoneId": "1b054761-7699-4d42-a8cc-e89384b6c1f4",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "auditoría",
+      "startDate": "2026-12-08",
+      "endDate": "2026-12-09",
+      "dependencyIds": [
+        "T17"
+      ],
+      "status": "pendiente",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T19",
+      "code": "T19",
+      "title": "Riesgos residuales y Gobierno TI",
+      "description": "Riesgos residuales y Gobierno TI",
+      "milestoneId": "1b054761-7699-4d42-a8cc-e89384b6c1f4",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "auditoría",
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-09",
+      "dependencyIds": [
+        "T18"
+      ],
+      "status": "pendiente",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "T20",
+      "code": "T20",
+      "title": "Consolidación de evidencias y entrega",
+      "description": "Consolidación de evidencias y entrega",
+      "milestoneId": "1b054761-7699-4d42-a8cc-e89384b6c1f4",
+      "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
+      "role": "administración",
+      "startDate": "2026-12-09",
+      "endDate": "2026-12-10",
+      "dependencyIds": [
+        "T12",
+        "T19"
+      ],
+      "status": "pendiente",
+      "createdAt": "2026-12-06T00:44:32.948Z",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    }
+  ],
   "problem": {
     "context": "En la ciudad de La Serena existen edificios antiguos que cuentan con un único medidor general de agua, lo que dificulta el registro y seguimiento individual del consumo de sus unidades habitacionales. Esta situación limita la trazabilidad de la información y dificulta la gestión administrativa del recurso hídrico.\n\nActualmente, el uso de registros manuales y planillas de cálculo puede generar riesgos asociados a la pérdida de información, errores de registro, modificaciones no autorizadas y dificultades para consultar datos históricos.\n\nFrente a esta problemática, se propone desarrollar HydroSense Lite, una aplicación web que permita centralizar el registro y la consulta del consumo hídrico por departamento, mediante una infraestructura Cloud Computing que incorpore mecanismos de control de acceso, segmentación de red, protección de datos, auditoría y recuperación de la información.\n\nLa solución busca garantizar la confidencialidad, integridad y disponibilidad de los registros, mediante la implementación de controles de seguridad alineados con NIST SP 800-53 Rev. 5.",
     "actors": [
