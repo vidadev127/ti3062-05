@@ -81,11 +81,24 @@ test('rechaza relaciones que apuntan a registros inexistentes', () => {
   assert.throws(() => parseProjectJson(JSON.stringify(project)), /identificador inexistente/)
 })
 
-test('el archivo semilla del repositorio cumple el esquema y no contiene resultados', async () => {
-  const seed = parseProjectJson(await readFile(new URL('../../../data/proyecto-05.json', import.meta.url), 'utf8'))
-  assert.equal(seed.tasks.length, 0)
-  assert.equal(seed.nistControls.length, 0)
-  assert.equal(seed.technicalTests.length, 0)
-  assert.equal(seed.evidence.length, 0)
-  assert.equal(seed.residualRisks.length, 0)
+test('un fixture vacío cumple el esquema y no contiene resultados', () => {
+  const emptyFixture = createEmptyProject()
+  const project = parseProjectJson(JSON.stringify(emptyFixture))
+  assert.equal(validateProject(project), null)
+  assert.equal(project.tasks.length, 0)
+  assert.equal(project.nistControls.length, 0)
+  assert.equal(project.technicalTests.length, 0)
+  assert.equal(project.evidence.length, 0)
+  assert.equal(project.residualRisks.length, 0)
+})
+
+test('el JSON real del proyecto cumple el esquema y conserva su planificación', async () => {
+  const project = parseProjectJson(await readFile(new URL('../../../data/proyecto-05.json', import.meta.url), 'utf8'))
+  assert.equal(validateProject(project), null)
+  assert.equal(project.milestones.length, 4)
+  assert.equal(project.teamMembers.length, 1)
+  assert.equal(project.roles.length, 3)
+  assert.equal(project.tasks.length, 20)
+  assert.equal(project.problem.context.length > 0, true)
+  assert.equal(project.cloud.alternatives.length > 0, true)
 })
