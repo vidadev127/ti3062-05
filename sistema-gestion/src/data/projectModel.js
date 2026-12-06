@@ -2,6 +2,8 @@ export const PROJECT_ID = 'ti3062-05'
 export const PROJECT_SCHEMA_VERSION = 1
 export const PLANNING_ROLES = ['administración', 'desarrollo', 'auditoría']
 export const TASK_STATUSES = ['pendiente', 'en progreso', 'bloqueada', 'completada']
+export const NIST_CONTROL_STATUSES = ['pendiente', 'en implementación', 'implementado', 'verificado']
+export const NIST_LAYERS = ['aplicación', 'sistema operativo', 'red', 'base de datos', 'infraestructura']
 
 export function createId() {
   return globalThis.crypto?.randomUUID?.() ?? `id-${Date.now()}-${Math.random().toString(16).slice(2)}`
@@ -113,6 +115,17 @@ export function validateProject(value) {
   const memberIds = new Set(members.map((member) => member.id))
   const milestoneIds = new Set(milestones.map((milestone) => milestone.id))
   const taskIds = new Set(tasks.map((task) => task.id))
+  const functionalRequirementIds = new Set((value.problem.functionalRequirements ?? []).map((item) => item.id))
+  const nonFunctionalRequirementIds = new Set((value.problem.nonFunctionalRequirements ?? []).map((item) => item.id))
+  for (const control of value.nistControls) {
+    for (const field of ['functionalRequirementIds', 'nonFunctionalRequirementIds']) {
+      if (control[field] !== undefined && (!Array.isArray(control[field]) || control[field].some((id) => typeof id !== 'string'))) return `Las relaciones de requerimientos del control «${control.id}» no son válidas.`
+    }
+    if (control.status && !NIST_CONTROL_STATUSES.includes(control.status)) return `El estado del control «${control.id}» no es válido.`
+    if (control.technologyLayer && !NIST_LAYERS.includes(control.technologyLayer)) return `La capa tecnológica del control «${control.id}» no es válida.`
+    if ((control.functionalRequirementIds ?? []).some((id) => !functionalRequirementIds.has(id))) return `El control «${control.id}» apunta a un requerimiento funcional inexistente.`
+    if ((control.nonFunctionalRequirementIds ?? []).some((id) => !nonFunctionalRequirementIds.has(id))) return `El control «${control.id}» apunta a un requerimiento no funcional inexistente.`
+  }
   for (const member of members) {
     if (!member.name) continue
     if (!member.name.trim()) return `El responsable «${member.id}» debe tener nombre.`
@@ -224,7 +237,7 @@ export function getDashboardMetrics(project) {
       bloqueada: countStatus('bloqueada'),
       completada: completed,
     },
-    implementedControls: (project.nistControls ?? []).filter((control) => control.status === 'implementado').length,
+    implementedControls: (project.nistControls ?? []).filter((control) => ['implementado', 'verificado'].includes(control.status)).length,
     passedTests: tests.filter((test) => test.status === 'aprobada').length,
     failedTests: tests.filter((test) => test.status === 'fallida').length,
     residualRisks: (project.residualRisks ?? []).length,

@@ -155,3 +155,28 @@ export async function savePlanningDraft(planning) {
     db.close()
   }
 }
+
+export async function saveNistDraft(nistControls) {
+  if (!Array.isArray(nistControls)) throw new Error('Los controles NIST deben ser una lista válida.')
+  const db = await openDatabase()
+  try {
+    const defaults = createEmptyProject()
+    const current = await readProject(db) ?? defaults
+    const complete = {
+      ...defaults,
+      ...current,
+      nistControls,
+      project: { ...defaults.project, ...(current.project ?? {}) },
+      problem: { ...defaults.problem, ...(current.problem ?? {}) },
+      cloud: { ...defaults.cloud, ...(current.cloud ?? {}) },
+      itGovernance: { ...defaults.itGovernance, ...(current.itGovernance ?? {}) },
+    }
+    const error = validateProject(complete)
+    if (error) throw new Error(error)
+    const saved = { ...complete, project: { ...complete.project, updatedAt: new Date().toISOString() } }
+    await writeProject(db, saved)
+    return saved
+  } finally {
+    db.close()
+  }
+}

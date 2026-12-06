@@ -58,6 +58,19 @@ test('calcula el avance de un hito a partir de sus tareas completadas', () => {
   assert.deepEqual(calculateMilestoneProgress(milestone, tasks), { milestoneId: 'h1', name: 'Entrega', progress: 50, taskCount: 2, completedTasks: 1 })
 })
 
+test('valida controles NIST, estados, capas y relaciones con requerimientos', () => {
+  const project = createEmptyProject()
+  const functional = createRecord({ code: 'RF-01', title: 'Registro seguro' })
+  const nonFunctional = createRecord({ code: 'RNF-01', title: 'Trazabilidad' })
+  project.problem.functionalRequirements = [functional]
+  project.problem.nonFunctionalRequirements = [nonFunctional]
+  project.nistControls = [createRecord({ code: 'AC-2', name: 'Gestión de cuentas', status: 'implementado', technologyLayer: 'aplicación', functionalRequirementIds: [functional.id], nonFunctionalRequirementIds: [nonFunctional.id] })]
+  assert.equal(validateProject(project), null)
+  assert.equal(getDashboardMetrics({ ...project, nistControls: [...project.nistControls, createRecord({ status: 'verificado' })] }).implementedControls, 2)
+  assert.match(validateProject({ ...project, nistControls: [{ ...project.nistControls[0], functionalRequirementIds: ['missing'] }] }), /requerimiento funcional inexistente/)
+  assert.match(validateProject({ ...project, nistControls: [{ ...project.nistControls[0], status: 'invalid' }] }), /estado.*no es válido/)
+})
+
 test('exportación e importación JSON conservan todas las secciones y archivos adjuntos', async () => {
   const project = createEmptyProject()
   project.evidence = [createRecord({ name: 'evidencia.txt', mediaType: 'text/plain', data: new Blob(['test'], { type: 'text/plain' }) })]

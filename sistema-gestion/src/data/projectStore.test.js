@@ -4,7 +4,7 @@ import { IDBFactory } from 'fake-indexeddb'
 
 globalThis.indexedDB = new IDBFactory()
 
-const { loadProject, replaceProject, saveCloudDraft, savePlanningDraft, saveProblemDraft, saveProject } = await import('./projectStore.js')
+const { loadProject, replaceProject, saveCloudDraft, saveNistDraft, savePlanningDraft, saveProblemDraft, saveProject } = await import('./projectStore.js')
 const { createEmptyProject, createRecord } = await import('./projectModel.js')
 const { upsertCloudAlternative } = await import('./cloudModel.js')
 
@@ -47,6 +47,28 @@ test('persiste cada actualización de planificación y conserva las otras seccio
 test('rechaza guardar planificación con fechas invertidas', async () => {
   const milestone = createRecord({ name: 'Hito', startDate: '2026-05-20', endDate: '2026-05-01' })
   await assert.rejects(savePlanningDraft({ milestones: [milestone], teamMembers: [], tasks: [] }), /término/)
+})
+
+test('persiste controles NIST y relaciones con requerimientos en IndexedDB', async () => {
+  const project = await loadProject()
+  const functional = createRecord({ code: 'RF-01', title: 'Registro seguro' })
+  const nonFunctional = createRecord({ code: 'RNF-01', title: 'Trazabilidad' })
+  project.problem.functionalRequirements.push(functional)
+  project.problem.nonFunctionalRequirements.push(nonFunctional)
+  await saveProject(project)
+  const control = createRecord({ code: 'AC-2', name: 'Gestión de cuentas', description: 'Control de cuentas', status: 'pendiente', technologyLayer: 'aplicación', functionalRequirementIds: [functional.id], nonFunctionalRequirementIds: [nonFunctional.id] })
+  await saveNistDraft([control])
+  const loaded = await loadProject()
+  assert.equal(loaded.nistControls[0].code, 'AC-2')
+  assert.deepEqual(loaded.nistControls[0].functionalRequirementIds, [functional.id])
+  assert.deepEqual(loaded.nistControls[0].nonFunctionalRequirementIds, [nonFunctional.id])
+  assert.equal(loaded.problem.functionalRequirements[0].id, functional.id)
+})
+
+test('rechaza controles NIST con requerimientos inexistentes', async () => {
+  await loadProject()
+  const control = createRecord({ code: 'AC-2', name: 'Gestión de cuentas', status: 'pendiente', technologyLayer: 'red', functionalRequirementIds: ['missing'] })
+  await assert.rejects(saveNistDraft([control]), /requerimiento funcional inexistente/)
 })
 
 test('guarda la problemática dentro del modelo completo y conserva las demás secciones', async () => {
