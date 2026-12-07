@@ -6,11 +6,14 @@ import {
   ShieldCheck, X,
 } from 'lucide-react'
 import { getDashboardMetrics, makeExportSnapshot, parseProjectJson } from './data/projectModel.js'
-import { loadProject, replaceProject, saveCloudDraft, saveNistDraft, savePlanningDraft, saveProblemDraft } from './data/projectStore.js'
+import { loadProject, replaceProject, saveCloudDraft, saveNistDraft, savePlanningDraft, saveProblemDraft, saveImplementationDraft, saveValidationDraft, saveReportMetadata } from './data/projectStore.js'
 import ProblemModule from './ProblemModule.jsx'
 import CloudModule from './CloudModule.jsx'
 import PlanningModule from './PlanningModule.jsx'
 import NistModule from './NistModule.jsx'
+import ImplementationModule from './ImplementationModule.jsx'
+import ValidationModule from './ValidationModule.jsx'
+import ReportModule from './ReportModule.jsx'
 
 const modules = [
   { path: '/', label: 'Dashboard', icon: LayoutDashboard },
@@ -96,6 +99,27 @@ function App() {
     return saved
   }
 
+  async function handleImplementationSave(draft) {
+    const saved = await saveImplementationDraft(draft)
+    setProject(saved)
+    setError('')
+    return saved
+  }
+
+  async function handleValidationSave(draft) {
+    const saved = await saveValidationDraft(draft)
+    setProject(saved)
+    setError('')
+    return saved
+  }
+
+  async function handleReportSave(metadata) {
+    const saved = await saveReportMetadata(metadata)
+    setProject(saved)
+    setError('')
+    return saved
+  }
+
   return (
     <div className={`app-shell ${collapsed ? 'sidebar-collapsed' : ''}`}>
       {mobileOpen && <button className="mobile-scrim" aria-label="Cerrar menú" onClick={() => setMobileOpen(false)} />}
@@ -135,7 +159,9 @@ function App() {
             <Route path="/controles-nist" element={<NistModule project={project} onSave={handleNistSave} />} />
             <Route path="/problematica-requerimientos" element={<ProblemModule project={project} onSave={handleProblemSave} />} />
             <Route path="/analisis-cloud-multicloud" element={<CloudModule project={project} onSave={handleCloudSave} />} />
-            {modules.slice(1).filter((module) => !['/gestion-planificacion', '/controles-nist', '/problematica-requerimientos', '/analisis-cloud-multicloud'].includes(module.path)).map((module) => <Route key={module.path} path={module.path} element={<EmptyModule />} />)}
+            <Route path="/bitacora-implementacion" element={<ImplementationModule project={project} onSave={handleImplementationSave} />} />
+            <Route path="/validacion-cierre" element={<ValidationModule project={project} onSave={handleValidationSave} />} />
+            <Route path="/documento-tecnico" element={<ReportModule project={project} onSave={handleReportSave} />} />
             <Route path="*" element={<Dashboard project={project} />} />
           </Routes>}
         </section>
@@ -172,8 +198,5 @@ function Metric({ label, value, detail }) {
   return <section className="panel metric-card"><span className="metric-label">{label}</span><strong className="metric-value">{value}</strong>{detail && <span className="metric-detail">{detail}</span>}</section>
 }
 
-function EmptyModule() {
-  return <section className="panel module-workspace"><p className="empty-message">Sin registros.</p></section>
-}
 
 export default App

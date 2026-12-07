@@ -180,3 +180,72 @@ export async function saveNistDraft(nistControls) {
     db.close()
   }
 }
+
+// Read and write in one transaction so these editors do not overwrite other sections.
+async function updateCurrentProject(transform) {
+  const db = await openDatabase()
+  try {
+    return await new Promise((resolve, reject) => {
+      const transaction = db.transaction(STORE_NAME, 'readwrite')
+      const store = transaction.objectStore(STORE_NAME)
+      let saved
+      let validationError
+      transaction.oncomplete = () => resolve(saved)
+      transaction.onabort = transaction.onerror = () => reject(validationError ?? transaction.error ?? new Error('No se pudo guardar el proyecto.'))
+      const request = store.get(PROJECT_ID)
+      request.onsuccess = () => {
+        try {
+          const current = request.result ?? createEmptyProject()
+          const updated = transform(current)
+          saved = { ...updated, project: { ...updated.project, updatedAt: new Date().toISOString() } }
+          const error = validateProject(saved)
+          if (error) throw new Error(error)
+          store.put(saved)
+        } catch (error) {
+          validationError = error
+          transaction.abort()
+        }
+      }
+    })
+  } finally {
+    db.close()
+  }
+}
+
+export async function saveImplementationDraft(draft) {
+  const { implementationLog, evidence } = draft ?? {}
+  if (!Array.isArray(implementationLog) || !Array.isArray(evidence)) {
+    throw new Error('La bitácora y las evidencias deben tener listas válidas.')
+  }
+  return updateCurrentProject(current => ({ ...current, implementationLog, evidence }))
+}
+
+export async function saveValidationDraft(draft) {
+  const { technicalTests, findings, ciaAnalysis, residualRisks, itGovernance, improvementActions } = draft ?? {}
+  if (![technicalTests, findings, ciaAnalysis, residualRisks, improvementActions, itGovernance?.assessments].every(Array.isArray)
+      || !itGovernance || typeof itGovernance.notes !== 'string') {
+    throw new Error('Los registros de validación y cierre no tienen una estructura válida.')
+  }
+  return updateCurrentProject(current => ({
+    ...current, technicalTests, findings, ciaAnalysis, residualRisks, itGovernance, improvementActions,
+  }))
+}
+
+export async function saveReportMetadata(draft) {
+  const { author, siteUrl, repositoryUrl } = draft ?? {}
+  if ([author, siteUrl, repositoryUrl].some(value => typeof value !== 'string') ||
+      author.length > 140 || siteUrl.length > 300 || repositoryUrl.length > 300) {
+    throw new Error('Comprueba los campos de portada.')
+  }
+  for (const value of [siteUrl, repositoryUrl]) {
+    if (!value) continue
+    let url
+    try { url = new URL(value) } catch { throw new Error('Los enlaces de portada deben ser URLs HTTPS válidas.') }
+    if (url.protocol !== 'https:' || !url.hostname || url.username || url.password) {
+      throw new Error('Los enlaces de portada deben ser HTTPS y no incluir credenciales.')
+    }
+  }
+  return updateCurrentProject(current => ({
+    ...current, project: { ...current.project, reportMetadata: { author, siteUrl, repositoryUrl } },
+  }))
+}
