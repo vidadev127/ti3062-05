@@ -1,0 +1,30 @@
+CREATE DATABASE IF NOT EXISTS ti3062_05 CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci;
+USE ti3062_05;
+
+CREATE TABLE IF NOT EXISTS app_users (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  username VARCHAR(40) NOT NULL UNIQUE,
+  password_hash VARCHAR(200) NOT NULL,
+  role ENUM('admin','consulta') NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS departments (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  code VARCHAR(24) NOT NULL UNIQUE,
+  name VARCHAR(80) NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+) ENGINE=InnoDB;
+
+CREATE TABLE IF NOT EXISTS readings (
+  id INT UNSIGNED NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  department_id INT UNSIGNED NOT NULL,
+  measured_on DATE NOT NULL,
+  liters DECIMAL(10,2) UNSIGNED NOT NULL,
+  created_by INT UNSIGNED NOT NULL,
+  created_at TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+  CONSTRAINT fk_readings_department FOREIGN KEY (department_id) REFERENCES departments(id),
+  CONSTRAINT fk_readings_user FOREIGN KEY (created_by) REFERENCES app_users(id),
+  INDEX ix_readings_department_date (department_id, measured_on),
+  INDEX ix_readings_date (measured_on)
+) ENGINE=InnoDB;
