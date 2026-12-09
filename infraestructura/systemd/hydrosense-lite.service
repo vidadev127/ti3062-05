@@ -1,0 +1,26 @@
+[Unit]
+Description=HydroSense Lite
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=hydrosense
+Group=hydrosense
+WorkingDirectory=/opt/hydrosense-lite
+EnvironmentFile=/etc/hydrosense-lite.env
+ExecStart=/usr/bin/node /opt/hydrosense-lite/src/server.js
+Restart=on-failure
+RestartSec=5s
+KillSignal=SIGTERM
+TimeoutStopSec=20s
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/opt/hydrosense-lite
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+UMask=027
+
+[Install]
+WantedBy=multi-user.target
