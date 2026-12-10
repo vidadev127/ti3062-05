@@ -1,0 +1,31 @@
+﻿archivo;original;indicadores;pruebas_controles;observacion
+CIERRE_01_BD_MySQL_activo.png;image(20261209-141931).png;G13;P3;MySQL activo y hostname bd-05
+CIERRE_02_WEB_HTTPS_200_cabeceras.png;image(20261209-141938).png;G13 G14;P1 SC-8;"HTTPS 200 desde WEB, cookie ocultada; IP histórica"
+CIERRE_03_Cloudflare_publicacion_exitosa.png;image(20261209-142847).png;G13 G16;;Publicación inicial exitosa
+CIERRE_04_Hallazgo_BD_UFW_inactivo_sin_reglas.png;image(20261209-143047).png;G19;SC-7 AU-12;Estado inicial anterior a corrección
+CIERRE_05_Hallazgo_WEB_UFW_inactivo_sin_reglas.png;image(20261209-143053).png;G19;SC-7 AU-12;Estado inicial anterior a corrección
+CIERRE_06_WEB_UFW_activo.png;image(20261209-143202).png;G14 G16;SC-7;"SSH restringido a origen administrativo ocultado; HTTP HTTPS públicos"
+CIERRE_07_BD_UFW_activo.png;image(20261209-143532).png;G14 G16;SC-7 P4;"Deniega entrada y salida por defecto; SSH y MySQL desde WEB"
+CIERRE_08_WEB_auditd_seis_reglas.png;image(20261209-144112).png;G14 G16;AU-12;Seis reglas activas listadas
+CIERRE_09_BD_auditd_seis_reglas.png;image(20261209-144119).png;G14 G16;AU-12;Seis reglas activas listadas
+CIERRE_10_BD_LUKS_configuracion_montaje.png;image(20261209-144734).png;G14 G15 G16;SC-28;"Volumen cifrado y montaje; advertencia memoria"
+CIERRE_11_BD_cron_y_respaldo.png;image(20261209-145027).png;G15 G16;CP-9;"Cron activo y archivo de respaldo existente; no prueba ejecución programada"
+CIERRE_12_BD_restauracion_conteos.png;image(20261209-145136).png;G15 G16;CP-10;"Original y restauración: 2 usuarios, 2 departamentos, 3 lecturas; comparación de conteos"
+CIERRE_13_BD_LUKS_reapertura.png;image(20261209-145348).png;G15 G16;P8 SC-28;Reapertura y archivo de respaldo accesible
+CIERRE_14_P8_LUKS_cerrado.png;image(20261209-145517).png;G17 G18;P8 SC-28;Mapper inactivo y montaje directo fallido
+CIERRE_15_Ruta_privada_solo_local_edicion.png;image(20261209-150310).png;G14 G16;P2 P4 SC-7;"Pantalla de edición muestra ruta local; no demuestra NAT eliminado ni guardado por sí sola"
+CIERRE_16_P4_BD_timeout_DNS.png;image(20261209-151256).png;G17 G18;P4 SC-7;Resolución DNS agota tiempo
+CIERRE_17_P4_WEB_MySQL_HTTPS_operativos.png;image(20261209-151317).png;G17 G18;P3 P4 SC-7 SC-8;"TCP MySQL exitoso y HTTPS 200; IP histórica"
+CIERRE_18_P4_BD_timeout_IP_directa.png;image(20261209-151441).png;G17 G18;P4 SC-7;Timeout TCP 443 a 1.1.1.1
+CIERRE_19_Hallazgo_WEB_SSH_previo.png;image(20261209-151640).png;G19;IA-2 IA-2(1);"Configuración previa no endurecida; no estado final"
+CIERRE_20_Hallazgo_BD_SSH_previo.png;image(20261209-151653).png;G19;IA-2 IA-2(1);"TOTP pendiente y configuración previa; no estado final"
+CIERRE_21_P6_WEB_clave_sin_TOTP_rechazada.png;image(20261209-153154).png;G17 G18;P6 IA-2(1);"Clave sola rechazada; IP histórica"
+CIERRE_22_P6_BD_clave_sin_TOTP_rechazada.png;image(20261209-153322).png;G17 G18;P6 IA-2(1);Clave sola rechazada mediante bastión histórico
+CIERRE_23_P5_WEB_root_password_rechazados.png;image(20261209-153416).png;G17 G18;P5 IA-2;Root y contraseña rechazados en WEB
+CIERRE_24_P7_WEB_sudo_denegado_journal.png;image(20261209-153701).png;G17 G18;P7 AC-6 AU-12;Sudo denegado y journal registra command not allowed
+CIERRE_25_P7_BD_sudo_denegado_audit.png;image(20261209-154000).png;G17 G18;P7 AC-6 AU-12;Sudo denegado, journal y registros auditd
+CIERRE_26_BD_admin_sudo_autorizado.png;image(20261209-154614).png;G18;AC-6;admin05 obtiene root mediante sudo
+CIERRE_27_WEB_SSH_configuracion_efectiva.png;image(20261209-154758).png;G14 G18;P5 P6 IA-2 IA-2(1);Configuración efectiva final
+CIERRE_28_BD_SSH_configuracion_efectiva.png;image(20261209-154836).png;G14 G18;P5 P6 IA-2 IA-2(1);Configuración efectiva final
+CIERRE_29_P1_registros_consumo.png;image(20261209-160458).png;G17;P1;Tabla de consumos visibles
+CIERRE_30_P1_smoke_integracion_exitoso.png;image(20261209-160623).png;G17 G18;P1 AC-6;Smoke confirma persistencia, filtros, totales y consulta sin escritura
