@@ -8,25 +8,34 @@ import { buildReportContent, generateTechnicalPdf, reportChecklist, reportMetada
 
 const realProject = async () => parseProjectJson(await readFile(new URL('../../../data/proyecto-05.json', import.meta.url), 'utf8'))
 
-test('una nueva consulta cambia la tabla y el total del PDF sin alterar las demás secciones', async () => {
+test('el PDF refleja altas y bajas de usuarios, grupos y reglas UFW, sin imprimir filas vencidas', async () => {
   const base = await realProject()
-  const before = {
-    capturedAt: '2026-12-10T15:00:00.000Z',
-    departments: [{ code: 'TEST-1', name: 'Departamento de prueba' }],
-  }
-  const after = { capturedAt: '2026-12-10T15:01:00.000Z',
-    departments: [...before.departments, { code: 'TEST-2', name: 'Nuevo departamento sin lecturas' }] }
+  const inventory = (added, failed = false) => ({
+    requestedAt: '2026-12-10T15:00:00.000Z',
+    sources: [{ source: 'WEB-05', state: failed ? 'unavailable' : 'current', sections: [
+      { title: 'Usuarios del sistema', columns: ['Usuario', 'Grupos'], rows: added ? [['demo-test', 'demo-grupo']] : [],
+        lastValidAt: '2026-12-10T15:00:01.000Z', error: failed ? 'No llegó un snapshot reciente.' : null },
+      { title: 'Grupos del sistema', columns: ['Grupo', 'GID', 'Miembros'], rows: added ? [['demo-grupo', 62000, 'demo-test']] : [] },
+      { title: 'UFW: reglas y políticas de entrada y salida', columns: ['Clase', 'Estado / regla'],
+        rows: added ? [['UFW efectivo', '65000/tcp DENY IN 192.0.2.254']] : [] },
+    ] }],
+  })
   const generatedAt = new Date('2026-12-10T15:02:00.000Z')
-  const first = buildReportContent(base, { generatedAt, departmentSnapshot: before })
-  const second = buildReportContent(base, { generatedAt, departmentSnapshot: after })
-  const section = report => report[5].items.find(item => item.heading === 'Estado actual de la base de datos')
-  assert.deepEqual(section(first).table.rows, [['TEST-1', 'Departamento de prueba']])
-  assert.deepEqual(section(second).table.rows[1], ['TEST-2', 'Nuevo departamento sin lecturas'])
-  assert.deepEqual(section(second).pairs[0], ['Total de departamentos registrados', '2'])
-  assert.notEqual(section(first).pairs[1][1], section(second).pairs[1][1])
+  const first = buildReportContent(base, { generatedAt, securityInventory: inventory(true) })
+  const second = buildReportContent(base, { generatedAt, securityInventory: inventory(false) })
+  const failed = buildReportContent(base, { generatedAt, securityInventory: inventory(true, true) })
+  const section = report => report[5].items.find(item => item.heading === 'Usuarios del sistema')
+  assert.deepEqual(section(first).table.rows, [['demo-test', 'demo-grupo']])
+  assert.equal(section(second).table, undefined)
+  assert.equal(section(failed).table, undefined)
+  assert.deepEqual(first[5].items.find(item => item.heading === 'Grupos del sistema').table.rows, [['demo-grupo', '62000', 'demo-test']])
+  assert.match(JSON.stringify(first[5]), /65000\/tcp DENY IN 192\.0\.2\.254/)
+  assert.doesNotMatch(JSON.stringify(second[5]), /demo-test|demo-grupo|65000\/tcp DENY IN/)
+  assert.doesNotMatch(JSON.stringify(failed[5]), /demo-test|demo-grupo|65000\/tcp DENY IN/)
+  assert.deepEqual(section(failed).pairs.at(-2), ['Última consulta válida', '2026-12-10 15:00:01.000 UTC'])
   for (const index of [0, 1, 2, 3, 4, 6, 7]) assert.deepEqual(first[index], second[index])
-  const a = await generateTechnicalPdf(base, { generatedAt, departmentSnapshot: before })
-  const b = await generateTechnicalPdf(base, { generatedAt, departmentSnapshot: after })
+  const a = await generateTechnicalPdf(base, { generatedAt, securityInventory: inventory(true) })
+  const b = await generateTechnicalPdf(base, { generatedAt, securityInventory: inventory(false) })
   assert.notDeepEqual(Buffer.from(a.bytes), Buffer.from(b.bytes))
 })
 

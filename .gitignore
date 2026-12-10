@@ -7,11 +7,15 @@ dist/
 build/
 coverage/
 .vite/
+.wrangler/
+__pycache__/
 
 # Environment files and secrets
 .env
 .env.*
 !.env.example
+.dev.vars
+.dev.vars.*
 *.pem
 *.key
 *.p12

@@ -1,0 +1,10 @@
+[Unit]
+Description=Recoger el estado local de seguridad cada seis segundos
+
+[Timer]
+OnBootSec=2s
+OnUnitInactiveSec=6s
+AccuracySec=250ms
+
+[Install]
+WantedBy=timers.target

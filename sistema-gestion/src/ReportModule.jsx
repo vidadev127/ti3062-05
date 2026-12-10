@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Download, Save } from 'lucide-react'
 import { downloadTechnicalPdf, generateTechnicalPdf, REPORT_SECTIONS, reportChecklist, reportMetadata, validReportUrl } from './reportPdf.js'
+import { loadSecurityInventory, securityLoginUrl } from './data/securityInventory.js'
 
 export default function ReportModule({ project, onSave }) {
   const { author, siteUrl, repositoryUrl } = reportMetadata(project)
@@ -23,13 +24,22 @@ export default function ReportModule({ project, onSave }) {
     }
     setBusy(true)
     try {
-      const latest = await onSave(metadata)
       if (download) {
-        const pdf = await generateTechnicalPdf(latest)
+        setNotice('Consultando la seguridad de WEB-05, BD-05 y AWS…')
+        const [latest, securityInventory] = await Promise.all([onSave(metadata), loadSecurityInventory()])
+        const pdf = await generateTechnicalPdf(latest, { securityInventory })
         downloadTechnicalPdf(pdf)
-        setNotice((pdf.ready ? 'Documento' : 'Borrador') + ' descargado desde los datos guardados (' + pdf.pages + ' páginas).')
-      } else setNotice('Portada guardada.')
+        const name = pdf.ready ? 'Documento' : 'Borrador'
+        if (securityInventory.sources.some(source => source.state !== 'current')) {
+          setNotice('')
+          setError(`${name} descargado con fuentes de seguridad no actualizadas. ${securityInventory.error || 'Consulta el detalle y las fechas en el PDF.'}`)
+        } else setNotice(`${name} descargado con la consulta de seguridad actualizada (${pdf.pages} páginas).`)
+      } else {
+        await onSave(metadata)
+        setNotice('Portada guardada.')
+      }
     } catch (reason) {
+      setNotice('')
       setError(reason.message || 'No se pudo generar el documento.')
     } finally { setBusy(false) }
   }
@@ -53,6 +63,7 @@ export default function ReportModule({ project, onSave }) {
         <div className="d-flex gap-2 flex-wrap mt-3">
           <button type="submit" className="btn btn-outline-secondary btn-sm d-inline-flex align-items-center gap-2" disabled={busy}><Save size={15}/>Guardar portada</button>
           <button type="button" className="btn btn-primary btn-sm d-inline-flex align-items-center gap-2" disabled={busy} onClick={() => void saveAndMaybeDownload(true)}><Download size={15}/>{busy ? 'Procesando…' : 'Generar PDF'}</button>
+          <a className="btn btn-outline-secondary btn-sm" href={securityLoginUrl} target="_blank" rel="noopener noreferrer">Autenticar consulta de seguridad</a>
         </div>
       </form>
       {error && <p className="text-danger mt-3 mb-0" role="alert">{error}</p>}

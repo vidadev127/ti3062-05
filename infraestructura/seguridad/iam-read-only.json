@@ -1,0 +1,9 @@
+{
+  "Version": "2012-10-17",
+  "Statement": [{
+    "Effect": "Allow",
+    "Action": ["ec2:DescribeInstances", "ec2:DescribeSecurityGroupRules"],
+    "Resource": "*",
+    "Condition": { "StringEquals": { "aws:RequestedRegion": "us-east-1" } }
+  }]
+}

@@ -71,7 +71,7 @@ const subsetEvidence = (evidence) => evidence.map((item, index) => ({
   item, code: 'E' + String(index + 1).padStart(2, '0'),
 }))
 
-export function buildReportContent(project, { metadata = reportMetadata(project), generatedAt = new Date(), departmentSnapshot } = {}) {
+export function buildReportContent(project, { metadata = reportMetadata(project), generatedAt = new Date(), securityInventory } = {}) {
   const p = project.problem ?? {}, c = project.cloud ?? {}, decision = c.decision ?? {}
   const metrics = getDashboardMetrics(project)
   const evidence = subsetEvidence(list(project.evidence))
@@ -180,20 +180,39 @@ export function buildReportContent(project, { metadata = reportMetadata(project)
       pair('Estado', a.status), ...relations(a),
     ],
   }))
-  if (departmentSnapshot) {
-    const { departments, capturedAt } = departmentSnapshot
-    const updated = new Intl.DateTimeFormat('es-CL', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'America/Santiago' })
-      .format(new Date(capturedAt))
-    put(5, 'Estado actual de la base de datos', [
-      pair('Total de departamentos registrados', departments.length),
-      pair('Fecha y hora de actualización de los datos (Chile)', updated),
-      pair('Origen', 'Consulta HTTPS al historial autenticado de HydroSense Lite (AWS) al generar este PDF.'),
-    ], { level: 'group', table: {
-      headers: ['Código del departamento', 'Nombre del departamento'],
-      rows: departments.map(({ code, name }) => [code, name]),
-    } })
+  if (securityInventory) {
+    const utc = value => value ? `${value.replace('T', ' ').replace(/Z$/, '')} UTC` : 'No disponible'
+    const departments = securityInventory.departments
+    const departmentRows = list(departments?.rows)
+    put(5, 'Estado actual de la base de datos', departments?.capturedAt ? [
+      pair('Total de departamentos registrados', departmentRows.length),
+      pair('Fecha y hora de actualización', utc(departments.capturedAt)),
+      pair('Origen', 'Consulta de solo lectura a HydroSense Lite en BD-05.'),
+    ] : [pair('Estado', 'No actualizado'), pair('Error', departments?.error || securityInventory.error)], departmentRows.length ? {
+      level: 'group', table: { headers: ['Código del departamento', 'Nombre del departamento'], rows: departmentRows.map(row => [row.code, row.name]) },
+    } : { level: 'group' })
+    put(5, 'Estado actual de la seguridad de la infraestructura', [
+      pair('Solicitud', utc(securityInventory.requestedAt)),
+      pair('Actualización', 'Consulta HTTPS autenticada al generar el PDF; no se publican filas históricas.'),
+      pair('Error', securityInventory.error),
+    ], { level: 'group' })
+    const state = { current: 'Actualizado', partial: 'Parcial', unavailable: 'No actualizado' }
+    for (const source of securityInventory.sources) {
+      put(5, source.source, [pair('Estado', state[source.state]), pair('Host recolector', source.host),
+        pair('Captura posterior a (reloj de origen)', source.freshAfter ? utc(source.freshAfter) : ''),
+        pair('Captura iniciada', utc(source.startedAt)), pair('Captura finalizada', utc(source.finishedAt)),
+        pair('Última consulta válida de algún control de esta fuente', utc(source.lastValidAt)), pair('Error', source.error)], { level: 'group' })
+      for (const section of source.sections) {
+        const isCurrent = (source.state === 'current' || source.state === 'partial') && !section.error
+        const rows = isCurrent ? list(section.rows) : []
+        put(5, section.title, [pair('Estado', isCurrent ? 'Actualizado' : 'No actualizado'),
+          pair('Última consulta válida', utc(section.lastValidAt)), pair('Error', section.error),
+          pair('Resultado', isCurrent && !rows.length ? 'Sin registros en la consulta actual.' : '')],
+        rows.length ? { table: { headers: section.columns, rows: rows.map(row => row.map(plain)) } } : {})
+      }
+    }
   }
-  const log = list(project.implementationLog).filter(a => !departmentSnapshot || a.id !== 'hydrosense-estado-operativo')
+  const log = list(project.implementationLog)
   group(5, 'Bitácora: topología, reglas, endurecimiento y disponibilidad', [...log].sort((a,b) => join(a.date,a.time).localeCompare(join(b.date,b.time))), a => ({
     title: join(displayDate(a.date), a.time, label(a)), pairs: [
       pair('Responsable', related(refIds(a, 'responsibleIds')) || a.responsible),
@@ -272,11 +291,11 @@ async function localImage(record) {
   return null
 }
 
-export async function generateTechnicalPdf(project, { metadata = reportMetadata(project), generatedAt = new Date(), departmentSnapshot } = {}) {
+export async function generateTechnicalPdf(project, { metadata = reportMetadata(project), generatedAt = new Date(), securityInventory } = {}) {
   const validationError = validateProject(project)
   if (validationError) throw new Error(validationError)
   if (![metadata.siteUrl, metadata.repositoryUrl].every(validReportUrl)) throw new Error('Usa URLs HTTPS válidas en la portada.')
-  const content = buildReportContent(project, { metadata, generatedAt, departmentSnapshot })
+  const content = buildReportContent(project, { metadata, generatedAt, securityInventory })
   const ready = reportChecklist(project, metadata).every((item) => item.ready)
   const { jsPDF } = await import('jspdf')
   const doc = new jsPDF({ format:'a4', unit:'mm', compress:true })
@@ -388,7 +407,7 @@ export async function generateTechnicalPdf(project, { metadata = reportMetadata(
       })
       return
     }
-    const widths = [36, ...Array(cols - 1).fill((bodyW - 36) / (cols - 1))]
+    const widths = cols === 1 ? [bodyW] : [36, ...Array(cols - 1).fill((bodyW - 36) / (cols - 1))]
     const lineH = 4.1
     function drawRow(row, heading = false, alternate = false) {
       const matrix = row.map((value, col) => wrap(value || 'Sin registro', widths[col] - 4, 8.5, heading ? 'bold' : 'normal'))

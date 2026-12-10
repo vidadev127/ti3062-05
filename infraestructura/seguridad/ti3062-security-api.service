@@ -1,0 +1,24 @@
+[Unit]
+Description=API de solo lectura de seguridad TI3062-05
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+User=ti3062-report
+Group=ti3062-report
+EnvironmentFile=/etc/ti3062-security-api.env
+ExecStart=/usr/bin/node /opt/ti3062-security/api.mjs
+Restart=on-failure
+RestartSec=3s
+NoNewPrivileges=yes
+ProtectSystem=strict
+ProtectHome=yes
+PrivateTmp=yes
+PrivateDevices=yes
+RestrictAddressFamilies=AF_UNIX AF_INET AF_INET6
+StateDirectory=ti3062-security-api
+StateDirectoryMode=0700
+UMask=0077
+
+[Install]
+WantedBy=multi-user.target
