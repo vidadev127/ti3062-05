@@ -8,6 +8,28 @@ import { buildReportContent, generateTechnicalPdf, reportChecklist, reportMetada
 
 const realProject = async () => parseProjectJson(await readFile(new URL('../../../data/proyecto-05.json', import.meta.url), 'utf8'))
 
+test('una nueva consulta cambia la tabla y el total del PDF sin alterar las demás secciones', async () => {
+  const base = await realProject()
+  const before = {
+    capturedAt: '2026-12-10T15:00:00.000Z',
+    departments: [{ code: 'TEST-1', name: 'Departamento de prueba' }],
+  }
+  const after = { capturedAt: '2026-12-10T15:01:00.000Z',
+    departments: [...before.departments, { code: 'TEST-2', name: 'Nuevo departamento sin lecturas' }] }
+  const generatedAt = new Date('2026-12-10T15:02:00.000Z')
+  const first = buildReportContent(base, { generatedAt, departmentSnapshot: before })
+  const second = buildReportContent(base, { generatedAt, departmentSnapshot: after })
+  const section = report => report[5].items.find(item => item.heading === 'Estado actual de la base de datos')
+  assert.deepEqual(section(first).table.rows, [['TEST-1', 'Departamento de prueba']])
+  assert.deepEqual(section(second).table.rows[1], ['TEST-2', 'Nuevo departamento sin lecturas'])
+  assert.deepEqual(section(second).pairs[0], ['Total de departamentos registrados', '2'])
+  assert.notEqual(section(first).pairs[1][1], section(second).pairs[1][1])
+  for (const index of [0, 1, 2, 3, 4, 6, 7]) assert.deepEqual(first[index], second[index])
+  const a = await generateTechnicalPdf(base, { generatedAt, departmentSnapshot: before })
+  const b = await generateTechnicalPdf(base, { generatedAt, departmentSnapshot: after })
+  assert.notDeepEqual(Buffer.from(a.bytes), Buffer.from(b.bytes))
+})
+
 test('el PDF tiene ocho secciones, dice borrador y refleja una edición del JSON', async () => {
   const before = await realProject()
   const date = new Date('2026-12-06T15:00:00Z')

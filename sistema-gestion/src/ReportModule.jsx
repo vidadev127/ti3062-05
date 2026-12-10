@@ -1,13 +1,14 @@
 import { useEffect, useState } from 'react'
 import { Download, Save } from 'lucide-react'
-import { generateTechnicalPdf, REPORT_SECTIONS, reportChecklist, reportMetadata, validReportUrl } from './reportPdf.js'
+import { downloadTechnicalPdf, generateTechnicalPdf, REPORT_SECTIONS, reportChecklist, reportMetadata, validReportUrl } from './reportPdf.js'
 
 export default function ReportModule({ project, onSave }) {
-  const [draft, setDraft] = useState(() => reportMetadata(project))
+  const { author, siteUrl, repositoryUrl } = reportMetadata(project)
+  const [draft, setDraft] = useState(() => ({ author, siteUrl, repositoryUrl }))
   const [notice, setNotice] = useState('')
   const [error, setError] = useState('')
   const [busy, setBusy] = useState(false)
-  useEffect(() => { setDraft(reportMetadata(project)) }, [project])
+  useEffect(() => { setDraft({ author, siteUrl, repositoryUrl }) }, [author, siteUrl, repositoryUrl])
   const check = reportChecklist(project, draft)
   const ready = check.every((row) => row.ready)
   const change = (event) => { const { name, value } = event.target; setDraft((last) => ({ ...last, [name]: value })); setNotice(''); setError('') }
@@ -24,15 +25,8 @@ export default function ReportModule({ project, onSave }) {
     try {
       const latest = await onSave(metadata)
       if (download) {
-        const pdf = await generateTechnicalPdf(latest, { metadata })
-        const url = URL.createObjectURL(new Blob([pdf.bytes], { type: 'application/pdf' }))
-        const link = document.createElement('a')
-        link.href = url
-        link.download = pdf.filename
-        document.body.append(link)
-        link.click()
-        link.remove()
-        window.setTimeout(() => URL.revokeObjectURL(url), 1000)
+        const pdf = await generateTechnicalPdf(latest)
+        downloadTechnicalPdf(pdf)
         setNotice((pdf.ready ? 'Documento' : 'Borrador') + ' descargado desde los datos guardados (' + pdf.pages + ' páginas).')
       } else setNotice('Portada guardada.')
     } catch (reason) {

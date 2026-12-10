@@ -36,6 +36,16 @@ La aplicación permite importar y exportar [`data/proyecto-05.json`](./data/proy
 
 Para generar el informe: importar el JSON, abrir **Informe PDF**, revisar el checklist de las ocho secciones y descargar el PDF. La generación usa [`sistema-gestion/src/reportPdf.js`](./sistema-gestion/src/reportPdf.js); un informe queda como borrador si alguna condición académica del checklist no está respaldada.
 
+### Defensa: estado actual de la base de datos en el PDF
+
+**Una sola vez:** compila con `npm run build:extension` desde [`sistema-gestion/`](./sistema-gestion/) si todavía no tienes el bundle. En `edge://extensions` o `chrome://extensions`, activa **Modo de desarrollador**, elige **Cargar desempaquetada** y selecciona [`sistema-gestion/extension-hydrosense/`](./sistema-gestion/extension-hydrosense/). Recarga [Documento técnico](https://ti3062-05.pages.dev/documento-tecnico) en ese mismo perfil.
+
+1. Inicia sesión normalmente en [HydroSense Lite](https://32.193.192.115/) y registra el departamento.
+2. En el sistema de gestión de Pages, pulsa **Generar PDF**. El aviso **Consultando los departamentos de HydroSense Lite…** confirma que la extensión está activa.
+3. En **Implementación y evidencias** busca **Estado actual de la base de datos**: tabla de código y nombre, total y fecha/hora de consulta en Chile. Si quieres comparar el antes y el después, descarga un PDF antes y otro después de registrar el departamento.
+
+La consulta es automática **cada vez que pulsas Generar PDF**, no en segundo plano ni mediante archivos JSON. El backend desplegado no ofrece un endpoint JSON autenticado para Pages: el `GET /` existente llama a `listDepartments()` y muestra el resultado en el selector de **Historial**. La extensión lo carga por HTTPS en una pestaña temporal del mismo perfil y lee solo códigos y nombres, sin copiar la sesión ni enviar los datos a Pages. Si la consulta falla, no genera un PDF con datos antiguos; vuelve a iniciar sesión o comprueba la conectividad. No se requieren cambios en AWS ni un redespliegue de Pages.
+
 ## HydroSense Lite
 
 Las pruebas de la aplicación se ejecutan desde `hydrosense-lite/`:

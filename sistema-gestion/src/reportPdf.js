@@ -71,7 +71,7 @@ const subsetEvidence = (evidence) => evidence.map((item, index) => ({
   item, code: 'E' + String(index + 1).padStart(2, '0'),
 }))
 
-export function buildReportContent(project, { metadata = reportMetadata(project), generatedAt = new Date() } = {}) {
+export function buildReportContent(project, { metadata = reportMetadata(project), generatedAt = new Date(), departmentSnapshot } = {}) {
   const p = project.problem ?? {}, c = project.cloud ?? {}, decision = c.decision ?? {}
   const metrics = getDashboardMetrics(project)
   const evidence = subsetEvidence(list(project.evidence))
@@ -180,7 +180,20 @@ export function buildReportContent(project, { metadata = reportMetadata(project)
       pair('Estado', a.status), ...relations(a),
     ],
   }))
-  const log = list(project.implementationLog)
+  if (departmentSnapshot) {
+    const { departments, capturedAt } = departmentSnapshot
+    const updated = new Intl.DateTimeFormat('es-CL', { dateStyle: 'medium', timeStyle: 'medium', timeZone: 'America/Santiago' })
+      .format(new Date(capturedAt))
+    put(5, 'Estado actual de la base de datos', [
+      pair('Total de departamentos registrados', departments.length),
+      pair('Fecha y hora de actualización de los datos (Chile)', updated),
+      pair('Origen', 'Consulta HTTPS al historial autenticado de HydroSense Lite (AWS) al generar este PDF.'),
+    ], { level: 'group', table: {
+      headers: ['Código del departamento', 'Nombre del departamento'],
+      rows: departments.map(({ code, name }) => [code, name]),
+    } })
+  }
+  const log = list(project.implementationLog).filter(a => !departmentSnapshot || a.id !== 'hydrosense-estado-operativo')
   group(5, 'Bitácora: topología, reglas, endurecimiento y disponibilidad', [...log].sort((a,b) => join(a.date,a.time).localeCompare(join(b.date,b.time))), a => ({
     title: join(displayDate(a.date), a.time, label(a)), pairs: [
       pair('Responsable', related(refIds(a, 'responsibleIds')) || a.responsible),
@@ -259,11 +272,11 @@ async function localImage(record) {
   return null
 }
 
-export async function generateTechnicalPdf(project, { metadata = reportMetadata(project), generatedAt = new Date() } = {}) {
+export async function generateTechnicalPdf(project, { metadata = reportMetadata(project), generatedAt = new Date(), departmentSnapshot } = {}) {
   const validationError = validateProject(project)
   if (validationError) throw new Error(validationError)
   if (![metadata.siteUrl, metadata.repositoryUrl].every(validReportUrl)) throw new Error('Usa URLs HTTPS válidas en la portada.')
-  const content = buildReportContent(project, { metadata, generatedAt })
+  const content = buildReportContent(project, { metadata, generatedAt, departmentSnapshot })
   const ready = reportChecklist(project, metadata).every((item) => item.ready)
   const { jsPDF } = await import('jspdf')
   const doc = new jsPDF({ format:'a4', unit:'mm', compress:true })
@@ -464,4 +477,15 @@ export async function generateTechnicalPdf(project, { metadata = reportMetadata(
     bytes: doc.output('arraybuffer'), ready, pages,
     filename: 'TI3062-05_Documento_Tecnico' + (ready ? '' : '_BORRADOR') + '.pdf',
   }
+}
+
+export function downloadTechnicalPdf({ bytes, filename }) {
+  const url = URL.createObjectURL(new Blob([bytes], { type: 'application/pdf' }))
+  const link = document.createElement('a')
+  link.href = url
+  link.download = filename
+  document.body.append(link)
+  link.click()
+  link.remove()
+  window.setTimeout(() => URL.revokeObjectURL(url), 1000)
 }
