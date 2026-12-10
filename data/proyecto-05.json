@@ -2469,7 +2469,8 @@
       "relationships": {
         "milestoneIds": [],
         "taskIds": [
-          "T16"
+          "T16",
+          "T17"
         ],
         "requirementIds": [
           "baaaaece-2d27-49a1-beab-9d842fb5c7fa"
@@ -2558,7 +2559,8 @@
       "relationships": {
         "milestoneIds": [],
         "taskIds": [
-          "T16"
+          "T16",
+          "T17"
         ],
         "requirementIds": [
           "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
@@ -4887,10 +4889,10 @@
       "title": "Acceso exterior a HydroSense Lite",
       "date": "",
       "status": "aprobada",
-      "objective": "Comprobar smoke test HTTP + MySQL real: administrador registra departamento y lecturas; usuario consulta recupera datos y no puede escribir.",
-      "command": "HTTPS a https://32.193.192.115; flujo de login, registro, consulta/filtros/totales y solicitud de escritura desde consulta.",
+      "objective": "Documentar por separado el smoke test histórico de integración y la validación HTTPS posterior en la Elastic IP vigente.",
+      "command": "Smoke test histórico: flujo HTTP + MySQL con registro, consulta, filtros, totales y autorización; validación posterior: Windows ejecutó HTTPS HEAD contra https://32.193.192.115/login con TLS activo y HTTP 200.",
       "expectedResult": "Datos persistidos, filtros y totales correctos; intento de escritura devuelve HTTP 403.",
-      "actualResult": "P1 exitosa: flujo administrativo y consulta recuperaron datos persistidos; filtros y totales funcionaron y la escritura desde consulta devolvió HTTP 403.",
+      "actualResult": "El smoke test histórico respaldado por EVID-44 y EVID-45 confirmó persistencia, filtros, totales y autorización. Posteriormente EVID-53 confirmó únicamente HTTPS/TLS y HTTP 200 en la Elastic IP 32.193.192.115. No se afirma que todo el smoke test se haya repetido en la IP nueva.",
       "relationships": {
         "milestoneIds": [],
         "taskIds": [
@@ -5146,7 +5148,7 @@
       "objective": "Verificar mínimo privilegio y trazabilidad.",
       "command": "Como dev05: sudo /usr/bin/id; revisar journalctl y auditd.",
       "expectedResult": "Rechazo de sudo y evento registrado.",
-      "actualResult": "P7 exitosa: dev05 fue rechazado en ambos servidores; los eventos quedaron registrados en journalctl y auditd según las evidencias disponibles, sin captura específica anexada.",
+      "actualResult": "P7 exitosa: dev05 fue rechazado en ambos servidores y los eventos quedaron registrados en journalctl y auditd. EVID-39 y EVID-40 respaldan respectivamente el rechazo y registro en WEB-05 y BD-05.",
       "relationships": {
         "milestoneIds": [],
         "taskIds": [
@@ -5284,7 +5286,10 @@
         "roleIds": [],
         "dependencyIds": [],
         "linkedRecordIds": []
-      }
+      },
+      "observedBehavior": "La documentación inicial no reunía capturas para todos los controles operativos, aunque existían resultados declarados.",
+      "verifiedCause": "La recuperación documental se realizó incorporando archivos físicos y relaciones, no por ausencia comprobada de las configuraciones.",
+      "resultAfter": "EVID-01 a EVID-53 y sus relaciones cubren los registros físicamente existentes; RNF-08 continúa pendiente por falta de métricas reales."
     },
     {
       "id": "F-02",
@@ -5322,7 +5327,10 @@
         "roleIds": [],
         "dependencyIds": [],
         "linkedRecordIds": []
-      }
+      },
+      "observedBehavior": "Después de reinicios, /respaldos requiere desbloqueo y montaje manual antes de ejecutar o consultar respaldos.",
+      "verifiedCause": "LUKS protege el volumen y no existe automatización validada de desbloqueo.",
+      "resultAfter": "P8 comprobó cierre y reapertura; la recuperación restauró el volumen y generó el respaldo, pero la dependencia manual sigue siendo residual."
     },
     {
       "id": "F-03",
@@ -5363,7 +5371,10 @@
         "roleIds": [],
         "dependencyIds": [],
         "linkedRecordIds": []
-      }
+      },
+      "observedBehavior": "Nmap externo contra WEB-05 observó 22, 80 y 443 abiertos y 3306 filtrado.",
+      "verifiedCause": "BD-05 no tiene IP pública; su aislamiento se acredita por configuración privada, Security Group y ruta local.",
+      "resultAfter": "P2 quedó aprobada con alcance explícito: Nmap para WEB-05 y evidencias de aislamiento para BD-05."
     },
     {
       "id": "F-04",
@@ -5613,7 +5624,10 @@
         "roleIds": [],
         "dependencyIds": [],
         "linkedRecordIds": []
-      }
+      },
+      "observedBehavior": "Las capturas históricas muestran UFW inactivo y SSH/TOTP incompleto antes del endurecimiento.",
+      "verifiedCause": "Corresponden a una configuración previa, no a la configuración definitiva recuperada.",
+      "resultAfter": "EVID-06, EVID-07, EVID-27, EVID-28, EVID-39 y EVID-40 documentan estados corregidos; las históricas se conservan para explicar la corrección."
     },
     {
       "id": "F-12",
@@ -5626,36 +5640,24 @@
       "relationships": {
         "milestoneIds": [],
         "taskIds": [
-          "T14",
-          "T17",
-          "T18",
-          "T20"
+          "T18"
         ],
         "requirementIds": [
-          "35942149-cd7f-4dbe-a9f9-704e75cf85b4",
-          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+          "623fee94-e3b8-4c18-b448-aff3e050bcd9"
         ],
-        "controlIds": [
-          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
-          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08"
-        ],
-        "testIds": [
-          "TEST-P2"
-        ],
-        "evidenceIds": [
-          "EVID-30",
-          "EVID-31",
-          "EVID-33",
-          "EVID-25",
-          "EVID-26"
-        ],
+        "controlIds": [],
+        "testIds": [],
+        "evidenceIds": [],
         "riskIds": [],
         "improvementActionIds": [],
         "responsibleIds": [],
         "roleIds": [],
         "dependencyIds": [],
         "linkedRecordIds": []
-      }
+      },
+      "observedBehavior": "La primera ejecución de rendimiento recibió HTTP 429 durante la autenticación de una sesión virtual.",
+      "verifiedCause": "El limitador rechazó la ráfaga de autenticación; no se atribuye causa definitiva sin revisar su configuración efectiva.",
+      "resultAfter": "El script usa autenticación secuencial, Retry-After o espera de 900 segundos y mantiene cinco sesiones y 100 operaciones; RNF-08 sigue no verificado."
     }
   ],
   "ciaAnalysis": [
@@ -5779,7 +5781,7 @@
       "createdAt": "2026-12-09T00:00:00.000Z",
       "title": "Dependencia de una zona de disponibilidad",
       "description": "web-05 y bd-05 dependen de us-east-1a sin redundancia multi-AZ.",
-      "impact": "Una falla zonal puede interrumpir aplicación y BD.",
+      "impact": "Una falla en us-east-1a puede dejar fuera de servicio aplicación y BD; recuperar en otra capacidad puede extender el RTO.",
       "mitigation": "Mantener respaldos y documentar una futura estrategia multi-AZ cuando el entorno académico lo permita.",
       "relationships": {
         "milestoneIds": [],
@@ -5798,14 +5800,17 @@
         "roleIds": [],
         "dependencyIds": [],
         "linkedRecordIds": []
-      }
+      },
+      "indicatorCodes": [
+        "G22"
+      ]
     },
     {
       "id": "R-02",
       "createdAt": "2026-12-09T00:00:00.000Z",
       "title": "Elastic IP y expiración del certificado",
       "description": "La Elastic IP 32.193.192.115 mitiga la rotación de IP mientras se conserve asignada. Persisten la expiración del certificado Let’s Encrypt el 2026-12-16 y la renovación operativa.",
-      "impact": "La URL puede cambiar y el certificado requiere renovación operativa.",
+      "impact": "La Elastic IP evita rotación mientras permanezca asignada, pero la expiración del certificado puede producir advertencias o rechazo HTTPS si no se renueva antes de 2026-12-16.",
       "mitigation": "Conservar la Elastic IP y monitorear/renovar el certificado antes de su vencimiento.",
       "relationships": {
         "milestoneIds": [],
@@ -5830,6 +5835,9 @@
         "EVID-32",
         "EVID-52",
         "EVID-53"
+      ],
+      "indicatorCodes": [
+        "G22"
       ]
     },
     {
@@ -5837,7 +5845,7 @@
       "createdAt": "2026-12-09T00:00:00.000Z",
       "title": "Desbloqueo manual y respaldo condicionado al montaje",
       "description": "LUKS fue recuperado y montado tras el reinicio y se generó un respaldo nuevo; permanece la dependencia de desbloqueo/montaje manual.",
-      "impact": "Puede producir una ventana sin respaldo y retrasar recuperación.",
+      "impact": "Si LUKS no se desbloquea y monta después de un reinicio, cron puede no escribir respaldos; aumenta la pérdida potencial de datos y retrasa la recuperación.",
       "mitigation": "Procedimiento operativo, comprobación de montaje y alertas de fallo; automatización adicional queda pendiente.",
       "relationships": {
         "milestoneIds": [],
@@ -5867,6 +5875,9 @@
         "EVID-27",
         "EVID-28",
         "EVID-29"
+      ],
+      "indicatorCodes": [
+        "G22"
       ]
     },
     {
@@ -5874,8 +5885,8 @@
       "createdAt": "2026-12-09T00:00:00.000Z",
       "title": "Limitaciones de AWS Academy y evidencia documental",
       "description": "La Elastic IP reduce la rotación del endpoint, pero persisten la detención del laboratorio AWS Academy, el certificado de ciclo corto y la ausencia de redundancia multi-AZ.",
-      "impact": "La solución académica no equivale a una arquitectura productiva y ciertas verificaciones requieren repetición.",
-      "mitigation": "Keep academic scope explicit, renew the certificate, preserve backups, and plan multi-AZ outside the academic environment.",
+      "impact": "La detención de AWS Academy interrumpe disponibilidad y obliga a repetir validaciones; la ausencia de multi-AZ mantiene un punto único de falla.",
+      "mitigation": "Mantener explícito el alcance académico, renovar el certificado, conservar respaldos y planificar multi-AZ fuera del entorno académico.",
       "relationships": {
         "milestoneIds": [],
         "taskIds": [],
@@ -5901,6 +5912,9 @@
         "EVID-33",
         "EVID-52",
         "EVID-53"
+      ],
+      "indicatorCodes": [
+        "G22"
       ]
     },
     {
@@ -5908,7 +5922,7 @@
       "createdAt": "2026-12-09T00:00:00.000Z",
       "title": "RNF-08 no verificado",
       "description": "La medición p95 con cinco usuarios aún no está disponible. HTTP 429 bloqueó inicialmente la autenticación; el script ahora respeta 900 segundos.",
-      "impact": "No se asegura capacidad ni latencia bajo la carga definida.",
+      "impact": "Sin p95 real no se demuestra RNF-08; bajo carga podrían aparecer colas, lentitud, timeouts o fallas de autenticación y operaciones.",
       "mitigation": "Ejecutar prueba de carga controlada y medir p95 antes de declarar cumplimiento.",
       "relationships": {
         "requirementIds": [
@@ -5917,7 +5931,10 @@
         "controlIds": [
           "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
         ]
-      }
+      },
+      "indicatorCodes": [
+        "G22"
+      ]
     }
   ],
   "itGovernance": {
@@ -6121,8 +6138,12 @@
       },
       "problem": "Agregar salidas sanitizadas de rutas/NAT final, revocación SQL temporal, UFW, auditd, Certbot, cron/LUKS y snapshots.",
       "proposal": "Agregar salidas sanitizadas de rutas/NAT final, revocación SQL temporal, UFW, auditd, Certbot, cron/LUKS y snapshots.",
-      "justification": "Alineada con NIST SP 800-53 Rev. 5, buenas prácticas cloud y Gobierno TI.",
-      "expectedBenefit": "Eleva auditabilidad y cobertura del informe."
+      "justification": "Se completó la consolidación documental: UFW/auditd se vinculan con SC-7 y AU-12 mediante EVID-39/EVID-40; rutas, snapshots, Nmap y SQL con SC-7, CP-9 y P2 mediante EVID-46 a EVID-51.",
+      "expectedBenefit": "Eleva auditabilidad y cobertura del informe.",
+      "status": "ejecutada",
+      "indicatorCodes": [
+        "G24"
+      ]
     },
     {
       "id": "IMP-02",
@@ -6150,8 +6171,13 @@
       },
       "problem": "Incorporar alerta por volumen /respaldos no montado y prueba periódica de restauración.",
       "proposal": "Incorporar alerta por volumen /respaldos no montado y prueba periódica de restauración.",
-      "justification": "Alineada con NIST SP 800-53 Rev. 5, buenas prácticas cloud y Gobierno TI.",
-      "expectedBenefit": "Reduce riesgo de respaldos omitidos y mejora CP-9/CP-10."
+      "justification": "Se propone alertar el montaje de /respaldos y ejecutar restauraciones periódicas porque CP-9 y CP-10 dependen de LUKS disponible; EVID-25 a EVID-30 demuestran el estado actual, no automatización futura.",
+      "expectedBenefit": "Reduce riesgo de respaldos omitidos y mejora CP-9/CP-10.",
+      "status": "propuesta futura",
+      "indicatorCodes": [
+        "G22",
+        "G24"
+      ]
     },
     {
       "id": "IMP-03",
@@ -6180,8 +6206,13 @@
       },
       "problem": "En un entorno no académico, adoptar DNS, dirección estable, renovación automatizada y redundancia multi-AZ.",
       "proposal": "En un entorno no académico, adoptar DNS, dirección estable, renovación automatizada y redundancia multi-AZ.",
-      "justification": "Alineada con NIST SP 800-53 Rev. 5, buenas prácticas cloud y Gobierno TI.",
-      "expectedBenefit": "Mejora continuidad y disponibilidad."
+      "justification": "Se propone DNS, renovación automatizada y multi-AZ porque SC-7/SC-8 y CP-10 requieren reducir dependencia del endpoint y una zona; EVID-52/EVID-53 solo acreditan la mitigación ejecutada de rotación de IP.",
+      "expectedBenefit": "Mejora continuidad y disponibilidad.",
+      "status": "propuesta futura",
+      "indicatorCodes": [
+        "G22",
+        "G24"
+      ]
     },
     {
       "id": "IMP-04",
@@ -6190,7 +6221,7 @@
       "description": "Asignar y conservar una Elastic IP para WEB-05, actualizar HTTPS y validar el acceso externo.",
       "problem": "La IP pública dinámica rotaba el endpoint y obligaba a actualizar referencias y certificado.",
       "proposal": "Asignar la Elastic IP 32.193.192.115 y actualizar HTTPS.",
-      "justification": "Mejora la continuidad y la trazabilidad del endpoint sin debilitar TLS ni los controles de seguridad.",
+      "justification": "Se asignó 32.193.192.115 y se actualizó HTTPS; EVID-52 acredita Certbot/Nginx y EVID-53 acredita HTTP 200 desde Windows con TLS activo.",
       "expectedBenefit": "Reduce la rotación de IP mientras se conserve asignada; persisten la detención de AWS Academy, la expiración del certificado y la ausencia de multi-AZ.",
       "impact": "Mitiga el riesgo de cambio del endpoint público.",
       "indicatorCodes": [
@@ -6199,7 +6230,7 @@
         "G23",
         "G24"
       ],
-      "status": "executed",
+      "status": "ejecutada",
       "evidenceRefs": [
         "EVID-52",
         "EVID-53"
@@ -6248,7 +6279,10 @@
         "AC-6"
       ],
       "endpoint": "",
-      "evidenceRefs": ["EVID-52", "EVID-53"],
+      "evidenceRefs": [
+        "EVID-52",
+        "EVID-53"
+      ],
       "relationships": {
         "controlIds": [
           "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
