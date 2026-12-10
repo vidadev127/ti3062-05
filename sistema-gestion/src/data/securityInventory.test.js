@@ -1,12 +1,20 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { once } from 'node:events'
+import { createHmac } from 'node:crypto'
 import { createInventoryServer, sourceResult } from '../../../infraestructura/seguridad/api.mjs'
 import { onRequest } from '../../functions/api/seguridad.js'
+import { loadSecurityInventory } from './securityInventory.js'
 
 const time = '2026-12-10T20:00:00.000Z'
 const token = 'a'.repeat(64)
 const secret = 'b'.repeat(64)
+const pages = 'https://ti3062-05.pages.dev'
+const env = { INFRA_VIEW_SECRET: secret, INFRA_ORIGIN_TOKEN: token }
+const auth = 'Basic ' + btoa('informe:' + secret)
+const issue = (origin = pages, authorization = auth) => onRequest({ request: new Request(pages + '/api/seguridad', {
+  method: 'POST', headers: { Origin: origin, Authorization: authorization },
+}), env })
 const makeSnapshot = (source, startedAt) => ({ source, startedAt, finishedAt: startedAt, sections: [
   { id: 'users', title: 'Usuarios', columns: ['Usuario'], rows: [['fixture']], error: null, lastValidAt: startedAt },
 ] })
@@ -65,72 +73,91 @@ test('servidor local: solo GET autorizado y una consulta nueva por cada solicitu
   assert.equal(bdReads, 4)
 })
 
-test('Pages bloquea sin autenticación y separa las credenciales del navegador y del origen', async () => {
-  const env = { INFRA_VIEW_SECRET: secret, INFRA_ORIGIN_TOKEN: token, INFRA_ORIGIN: 'https://origin.example' }
-  const login = 'https://test.pages.dev/api/seguridad?login=1'
-  const auth = 'Basic ' + btoa('informe:' + secret)
+test('Pages autentica y firma un permiso temporal sin conectarse al origen', async t => {
+  const login = pages + '/api/seguridad?login=1'
   assert.equal((await onRequest({ request: new Request(login), env })).status, 401)
   assert.equal((await onRequest({ request: new Request(login, { headers: { Authorization: auth } }), env })).status, 200)
   assert.equal((await onRequest({ request: new Request(login.replace('https:', 'http:'), { headers: { Authorization: auth } }), env })).status, 403)
-  const originalFetch = globalThis.fetch
-  const upstream = { requestedAt: time, sources: [] }
-  globalThis.fetch = async (url, options) => {
-    assert.equal(String(url), 'https://origin.example/internal/infra-status')
-    assert.equal(options.headers['X-Infra-Token'], token)
-    assert.equal(options.headers.Authorization, undefined)
-    assert.equal(options.redirect, 'manual')
-    assert.equal(options.cf.cacheTtl, 0)
-    return Response.json(upstream)
-  }
-  try {
-    const url = 'https://test.pages.dev/api/seguridad'
-    assert.equal((await onRequest({ request: new Request(url), env })).status, 401)
-    const originAsBasic = 'Basic ' + btoa('informe:' + token)
-    assert.equal((await onRequest({ request: new Request(url, { headers: { Authorization: originAsBasic } }), env })).status, 401)
-    assert.equal((await onRequest({ request: new Request(url, { headers: { Authorization: auth } }),
-      env: { ...env, INFRA_ORIGIN_TOKEN: secret } })).status, 503)
-    const result = await onRequest({ request: new Request(url, { headers: { Authorization: auth, 'Sec-Fetch-Site': 'same-origin' } }), env })
-    assert.deepEqual(await result.json(), upstream)
-    const diagUrl = url + '?diagnostico=1'
-    assert.equal((await onRequest({ request: new Request(diagUrl), env })).status, 401)
-    const diag = await (await onRequest({ request: new Request(diagUrl, { headers: { Authorization: auth } }), env })).json()
-    assert.equal(diag.code, 'ORIGIN_OK')
-    assert.equal(diag.upstreamStatus, 200)
-    assert.equal(diag.sources, undefined)
-    assert.equal((await onRequest({ request: new Request(url, { headers: { Authorization: auth, 'Sec-Fetch-Site': 'cross-site' } }), env })).status, 403)
-  } finally { globalThis.fetch = originalFetch }
+  const fetch = t.mock.method(globalThis, 'fetch', async () => { throw new Error('Pages no debe consultar WEB-05.') })
+  assert.equal((await issue('https://outside.example')).status, 403)
+  assert.equal((await issue(pages, '')).status, 401)
+  assert.equal((await issue(pages, 'Basic ' + btoa('informe:' + token))).status, 401)
+  const response = await issue()
+  assert.equal(response.headers.get('Cache-Control'), 'no-store, private')
+  const result = await response.json()
+  assert.deepEqual(Object.keys(result), ['permit'])
+  assert.match(result.permit, /^v1\.\d{10}\.[0-9a-f-]{36}\.[0-9a-f]{64}$/)
+  const [, expiry] = result.permit.split('.')
+  const secondsLeft = Number(expiry) - Math.floor(Date.now() / 1000)
+  assert.ok(secondsLeft > 0 && secondsLeft <= 60)
+  assert.equal(fetch.mock.callCount(), 0)
 })
 
-test('Pages detecta los orígenes IP y diferencia redirección, rechazo, TLS y error de transporte', async t => {
-  const env = { INFRA_VIEW_SECRET: secret, INFRA_ORIGIN_TOKEN: token, INFRA_ORIGIN: 'https://origin.example' }
-  const invoke = (bindings = env) => onRequest({ request: new Request('https://test.pages.dev/api/seguridad?diagnostico=1', {
-    headers: { Authorization: 'Basic ' + btoa('informe:' + secret) },
-  }), env: bindings })
-  const marker = 'dato interno que no debe publicarse'
-  let requestCount = 0
-  let reply
-  t.mock.method(globalThis, 'fetch', async () => {
-    requestCount++
-    if (reply instanceof Error) throw reply
-    return reply
+test('la API acepta CORS y permisos de Pages, no el secreto de origen desde el navegador', async t => {
+  let collected = 0
+  const current = source => makeSnapshot(source, new Date(Date.now() + 20).toISOString())
+  const server = createInventoryServer({ token, readWeb: async () => ({ snapshot: current('WEB-05') }),
+    readBd: async () => ({ snapshot: current('BD-05') }),
+    readAws: async requestedAt => { collected++; return sourceResult('AWS EC2', current('AWS EC2'), requestedAt) },
+    readDepartments: async () => ({ rows: [] }),
   })
-  for (const INFRA_ORIGIN of ['https://192.0.2.42', 'https://0xc000022a', 'https://[2001:db8::7]']) {
-    const response = await invoke({ ...env, INFRA_ORIGIN })
-    assert.equal(response.status, 503)
-    assert.equal((await response.json()).code, 'ORIGIN_IP_LITERAL')
+  server.listen(0, '127.0.0.1')
+  await once(server, 'listening')
+  t.after(() => server.close())
+  const url = `http://127.0.0.1:${server.address().port}/internal/infra-status`
+  const preflight = { Origin: pages, 'Access-Control-Request-Method': 'GET', 'Access-Control-Request-Headers': 'authorization' }
+  const allowed = await fetch(url, { method: 'OPTIONS', headers: preflight })
+  assert.equal(allowed.status, 204)
+  assert.equal(allowed.headers.get('Access-Control-Allow-Origin'), pages)
+  assert.equal(allowed.headers.get('Access-Control-Allow-Headers'), 'Authorization')
+  assert.equal(allowed.headers.get('Access-Control-Allow-Credentials'), null)
+  for (const headers of [{ ...preflight, Origin: 'https://outside.example' }, { ...preflight, 'Access-Control-Request-Headers': 'x-infra-token' }]) {
+    assert.equal((await fetch(url, { method: 'OPTIONS', headers })).status, 403)
   }
-  assert.equal(requestCount, 0)
-  for (const [status, code] of [[302, 'ORIGIN_REDIRECT'], [401, 'ORIGIN_UNAUTHORIZED'], [404, 'ORIGIN_ROUTE_MISSING'],
-    [525, 'ORIGIN_TLS_HANDSHAKE'], [526, 'ORIGIN_TLS_CERTIFICATE'], [200, 'ORIGIN_NOT_JSON']]) {
-    reply = new Response(marker, { status, headers: { Location: 'https://redirect.example/' + marker } })
-    const result = await invoke()
-    const body = await result.text()
-    assert.deepEqual([result.status, JSON.parse(body).code, JSON.parse(body).upstreamStatus], [502, code, status])
-    assert.ok(!body.includes(marker) && !body.includes('redirect.example'))
-  }
-  assert.equal(requestCount, 6)
-  reply = new TypeError(marker)
-  const body = await (await invoke()).text()
-  assert.equal(JSON.parse(body).code, 'ORIGIN_FETCH_FAILED')
-  assert.ok(!body.includes(marker))
+  const { permit } = await (await issue()).json()
+  const request = (Authorization, Origin = pages) => fetch(url, { headers: { Authorization, Origin } })
+  const disallowed = await request(`Bearer ${permit}`, 'https://outside.example')
+  assert.equal(disallowed.status, 403)
+  assert.equal(disallowed.headers.get('Access-Control-Allow-Origin'), null)
+  assert.equal((await fetch(url, { headers: { Origin: pages, 'X-Infra-Token': token } })).status, 401)
+  assert.equal((await fetch(url, { headers: { Authorization: `Bearer ${permit}` } })).status, 401)
+  const expired = `v1.${Math.floor(Date.now() / 1000) - 1}.${crypto.randomUUID()}`
+  const signature = createHmac('sha256', token).update(`ti3062-inventory:GET:/internal/infra-status\n${pages}\n${expired}`).digest('hex')
+  assert.equal((await request(`Bearer ${expired}.${signature}`)).status, 401)
+  assert.equal((await request(`Bearer ${permit.slice(0, -1)}${permit.endsWith('0') ? '1' : '0'}`)).status, 401)
+  assert.equal(collected, 0)
+  const inventory = await request(`Bearer ${permit}`)
+  assert.equal(inventory.status, 200)
+  assert.equal(inventory.headers.get('Access-Control-Allow-Origin'), pages)
+  assert.equal(inventory.headers.get('Cache-Control'), 'no-store, private')
+  assert.equal((await inventory.json()).sources.length, 3)
+  assert.equal(collected, 1)
+})
+
+test('el navegador pide un permiso y luego consulta directamente WEB-05, sin cookies ni persistencia del permiso', async t => {
+  const calls = []
+  const settings = {}
+  const originalStorage = Object.getOwnPropertyDescriptor(globalThis, 'sessionStorage')
+  Object.defineProperty(globalThis, 'sessionStorage', { configurable: true, value: {
+    getItem: key => settings[key] ?? null,
+    setItem: (key, value) => { settings[key] = value },
+  } })
+  t.after(() => {
+    if (originalStorage) Object.defineProperty(globalThis, 'sessionStorage', originalStorage)
+    else delete globalThis.sessionStorage
+  })
+  t.mock.method(globalThis, 'fetch', async (url, options) => {
+    calls.push([url, options])
+    return url === '/api/seguridad' ? Response.json({ permit: 'temporary-not-to-store' }) : Response.json({
+      requestedAt: time,
+      sources: ['WEB-05', 'BD-05', 'AWS EC2'].map(source => ({ source, sections: [], lastValidAt: time })),
+    })
+  })
+  assert.equal((await loadSecurityInventory()).sources.length, 3)
+  assert.deepEqual(calls.map(([url, options]) => [url, options.method ?? 'GET', options.credentials]), [
+    ['/api/seguridad', 'POST', 'same-origin'], ['https://32.193.192.115/internal/infra-status', 'GET', 'omit'],
+  ])
+  assert.equal(calls[1][1].headers.Authorization, 'Bearer temporary-not-to-store')
+  assert.equal(calls[1][1].redirect, 'error')
+  assert.doesNotMatch(JSON.stringify(settings), /temporary-not-to-store/)
 })

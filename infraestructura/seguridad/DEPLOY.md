@@ -2,6 +2,8 @@
 
 Esta integración está preparada y probada localmente, no desplegada ni validada contra AWS. Recupera primero el acceso administrativo autorizado a las dos instancias. No desactives UFW, restricciones de SSH, MFA ni validación TLS.
 
+**Si los recolectores y la API ya están instalados**, usa solo la [actualización de la consulta directa](#actualización-de-web-05-para-la-consulta-directa). No repitas los pasos de instalación.
+
 ## Inventario documentado y límites de la revisión
 
 | Componente | Documentado en el repositorio | Confirmar antes de instalar |
@@ -15,7 +17,7 @@ Si cambió una IP, para: el instalador rechaza una topología distinta. No ejecu
 
 ## Cómo se actualiza
 
-`Generar PDF` → `/api/seguridad` en Pages → HTTPS a Nginx en WEB-05 → API Node en `127.0.0.1:3040`. La Function autentica al lector, usa un secreto diferente para hablar con WEB-05 y no reenvía la credencial del lector al origen. Node lee los snapshots de ambas máquinas y consulta AWS en paralelo. **WEB-05 y BD-05 solo se marcan actualizadas si la recolección comenzó al recibir la solicitud o después de ella.** Para BD-05, se mide a partir de la primera lectura en el reloj de MySQL de esa misma instancia. Los recolectores vuelven a programarse seis segundos después de terminar; la consulta de OS espera unos 17 segundos. Si no llega un resultado nuevo, el PDF omite filas históricas e indica la última consulta válida conocida. Sin API, también se genera el informe, pero las fuentes quedan como no actualizadas. Solo se guardan fechas en la sesión del navegador, nunca el inventario en el JSON del proyecto.
+`Generar PDF` → la Function de Pages autentica al lector y firma un permiso de 60 segundos → **el navegador** consulta la API de WEB-05 en `https://32.193.192.115/internal/infra-status`. Pages no hace `fetch()` a la IP ni recibe el inventario. El secreto compartido permanece en Pages y WEB-05; el navegador solo recibe el permiso en memoria. Nginx entrega la consulta a Node en `127.0.0.1:3040`. Node lee los snapshots de ambas máquinas y consulta AWS en paralelo. **WEB-05 y BD-05 solo se marcan actualizadas si la recolección comenzó después de la solicitud.** Para BD-05 se mide desde la primera lectura en el reloj de MySQL de esa instancia. Los recolectores se vuelven a programar seis segundos después de terminar. Si no llega una captura nueva, el PDF indica el error y la fecha de la última consulta válida conocida, sin publicar filas históricas. Solo se guardan fechas en la sesión del navegador, no el inventario ni el permiso.
 
 BD-05 escribe el snapshot en una tabla separada por el socket local MySQL; WEB-05 solo tiene `SELECT` de esa fila y de `code,name` del catálogo de HydroSense. Usa el mismo canal privado TCP 3306, con TLS y verificación de identidad. Node no es root. El script fijo, propiedad de root, hace las consultas locales privilegiadas (`sshd -T`, `ufw`, `auditctl`, estado de cuentas y MySQL local por socket). No recibe comandos ni argumentos del navegador. No publica hashes, variables de entorno, consultas SQL en curso, argumentos de procesos, configuración de autenticación privada ni contenido de respaldos.
 
@@ -168,12 +170,13 @@ En WEB-05, comprueba la ruta con `aws --version`; instala [AWS CLI v2](https://d
 
    | Nombre | Tipo | Valor |
    | --- | --- | --- |
-   | `INFRA_ORIGIN` | Variable | Origen HTTPS de WEB-05 **por nombre DNS**, sin ruta. Workers no admite direcciones IP literales en `fetch()`, aunque el certificado de la IP sea válido. Véase [configurar el origen DNS](#origen-https-por-dns-y-diagnóstico). |
    | `INFRA_ORIGIN_TOKEN` | Secreto cifrado | `$originSecret`, idéntico al configurado en WEB-05. |
    | `INFRA_VIEW_SECRET` | Secreto cifrado | `$viewerSecret`, distinto del secreto de origen. |
 
+   La consulta directa no usa `INFRA_ORIGIN`; no es necesario cambiarla ni eliminarla para el despliegue.
+
 3. Si el proyecto tiene integración Git, publica el commit en la rama de producción y revisa el despliegue de Pages. Si el proyecto usa **Direct Upload**, desde `sistema-gestion` corre `npm ci`, `npm run build` y, usando tu sesión CLI de Cloudflare, `npx wrangler pages deploy dist --project-name ti3062-05 --branch main`. Ejecutarlo desde ese directorio permite que Wrangler encuentre `functions/`. Usa la rama de producción configurada si no se llama `main`.
-4. Desde Windows, `curl.exe -sS -o NUL -w '%{http_code}' https://ti3062-05.pages.dev/api/seguridad` sin credenciales debe dar **401**. Un 503 indica falta de configuración; un 200 anónimo no es aceptable. **Desactiva la extensión 1.0.1 anterior** si sigue instalada; interceptaba el botón. Recarga Documento técnico. Pulsa **Autenticar consulta de seguridad**, ingresa usuario `informe` y el secreto de lector en el cuadro HTTPS. Tras ver la confirmación, cierra esa pestaña y pulsa **Generar PDF**. No se envían ni guardan secretos en el código JavaScript. El MFA y las restricciones SSH no cambian.
+4. Desde Windows, `curl.exe -sS -o NUL -w '%{http_code}' 'https://ti3062-05.pages.dev/api/seguridad?login=1'` sin credenciales debe dar **401**. Un 503 indica falta de configuración; un 200 anónimo no es aceptable. **Desactiva la extensión 1.0.1 anterior** si sigue instalada; interceptaba el botón. Recarga Documento técnico. Si el navegador no conserva la autenticación del informe, pulsa **Autenticar consulta de seguridad** e ingresa usuario `informe` y el secreto de lector en el cuadro HTTPS. Después basta con pulsar **Generar PDF**. El MFA y las restricciones SSH no cambian.
 
 ## 5. Prueba real para la defensa
 
@@ -219,31 +222,39 @@ sudo systemctl disable --now ti3062-security-api.service ti3062-security-collect
 
 En BD-05, `sudo systemctl disable --now ti3062-security-collect.timer` detiene nuevas capturas. No reinicies MySQL ni HydroSense. Deja la tabla y la cuenta dedicadas intactas hasta decidir su retirada; no borres la base `ti3062_05` ni modifiques `hydrosense_app`. En Pages puedes revertir al despliegue anterior desde su historial. Verifica de nuevo el `200` de `/login` y la operación normal de HydroSense.
 
-## Origen HTTPS por DNS y diagnóstico
+## Actualización de WEB-05 para la consulta directa
 
-La [restricción de subsolicitudes a IP literales](https://developers.cloudflare.com/workers/platform/known-issues/#fetch-to-ip-addresses) se aplica también a Pages Functions. Un `401` directo en `https://32.193.192.115/internal/infra-status` acredita que el cliente usado alcanzó WEB-05, no que Workers admita esa URL. El certificado de la IP no sustituye al certificado del nombre DNS.
+No requiere DNS, TLS nuevo, cambios de firewall ni volver a instalar los recolectores. Reutiliza el certificado para la Elastic IP. Pages emite permisos HMAC válidos para `GET /internal/infra-status` y el origen `https://ti3062-05.pages.dev` durante 60 segundos. No emite el secreto. WEB-05 separa esta autorización de navegador del acceso operativo existente con `X-Infra-Token` sin `Origin`. Si los relojes de WEB-05 y Pages difieren demasiado o los secretos existentes no coinciden, la consulta se rechaza.
 
-La corrección más rápida es reaprovechar un nombre público y un certificado que ya controles. `resolveOverride` no convierte una IP literal en un origen válido. Si ya cuentas con [un Cloudflare Tunnel administrado](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/origin-parameters/) para WEB-05, también puedes usar un nombre publicado por ese túnel, manteniendo **HTTPS y validación del certificado hacia Nginx** y el token de la API. No es necesario instalar un túnel para el camino DNS directo.
+**Windows**, desde la raíz del repositorio actualizado:
 
-1. En un dominio que controles, crea un registro **A, Solo DNS** para el subdominio elegido (por ejemplo `infra.tudominio.cl`) hacia `32.193.192.115`, si sigue siendo la Elastic IP de WEB-05. Alternativamente, reutiliza un nombre público bajo tu control que ya resuelva a esa IP y tenga certificado válido. No apuntes `INFRA_ORIGIN` al propio `pages.dev`.
-2. En WEB-05, revisa `sudo certbot certificates`. Si no tienes un certificado válido para ese nombre, una vez propagado el registro, usa `sudo certbot certonly --nginx -d "$origin_host"` con `origin_host` igual al nombre creado, si ya están disponibles el autenticador Nginx y el reto HTTP-01 por el puerto 80. Si no, usa DNS-01 con tu proveedor DNS; no cambies el firewall para pasar el reto. Usa las rutas del certificado que reporte Certbot, no las del certificado de la IP.
-3. Crea un `server` de Nginx separado en HTTPS para ese nombre. No sustituyas el vhost de HydroSense ni marques el nuevo como `default_server`. Configura `server_name` con el nombre elegido, `ssl_certificate` y `ssl_certificate_key` con sus rutas, e incluye `include /etc/nginx/snippets/ti3062-security.conf;`. Para no servir HydroSense en ese subdominio, añade `location / { return 404; }`; la ubicación exacta de la API tiene prioridad. Usa el patrón habitual `sites-available`/`sites-enabled` y aplica solo tras `sudo nginx -t`, mediante `sudo systemctl reload nginx`.
+```powershell
+git archive --format=tar.gz -o "$env:TEMP/ti3062-cors.tgz" HEAD infraestructura/seguridad/api.mjs infraestructura/seguridad/nginx.conf
+scp "$env:TEMP/ti3062-cors.tgz" admin05@32.193.192.115:~/
+```
 
-   Por ejemplo, en `/etc/nginx/sites-available/ti3062-origen` (sustituye el nombre y confirma las rutas con Certbot):
+**WEB-05**, dentro de tu sesión SSH autorizada. Solo se reemplazan la API y su snippet Nginx; el certificado, puertos y demás vhosts no cambian:
 
-   ```nginx
-   server {
-       listen 443 ssl;
-       server_name infra.tudominio.cl;
-       ssl_certificate /etc/letsencrypt/live/infra.tudominio.cl/fullchain.pem;
-       ssl_certificate_key /etc/letsencrypt/live/infra.tudominio.cl/privkey.pem;
-       ssl_protocols TLSv1.2 TLSv1.3;
-       add_header Strict-Transport-Security "max-age=31536000" always;
-       include /etc/nginx/snippets/ti3062-security.conf;
-       location / { return 404; }
-   }
-   ```
+```bash
+deploy_dir=$(mktemp -d "$HOME/ti3062-cors.XXXXXX")
+tar -xzf "$HOME/ti3062-cors.tgz" -C "$deploy_dir"
+node --check "$deploy_dir/infraestructura/seguridad/api.mjs"
+sudo cp -an /opt/ti3062-security/api.mjs /opt/ti3062-security/api.mjs.pre-cors
+sudo cp -an /etc/nginx/snippets/ti3062-security.conf /etc/nginx/snippets/ti3062-security.conf.pre-cors
+sudo install -o root -g root -m 0644 "$deploy_dir/infraestructura/seguridad/api.mjs" /opt/ti3062-security/api.mjs
+sudo install -o root -g root -m 0644 "$deploy_dir/infraestructura/seguridad/nginx.conf" /etc/nginx/snippets/ti3062-security.conf
+sudo nginx -t && sudo systemctl restart ti3062-security-api && sudo systemctl reload nginx
+sudo systemctl is-active ti3062-security-api
+```
 
-   Habilita el archivo nuevo con `sudo ln -s /etc/nginx/sites-available/ti3062-origen /etc/nginx/sites-enabled/ti3062-origen` y ejecuta `sudo nginx -t && sudo systemctl reload nginx`. No edites el sitio original para añadir el nombre al certificado de la IP.
-4. Desde Windows, prueba `curl.exe -sS -i https://<nombre-elegido>/internal/infra-status` **sin** `-k` ni credenciales. Debe verificar TLS y devolver `401` en JSON. Cambia **solo** `INFRA_ORIGIN` en **Pages → Production** a `https://<nombre-elegido>` y vuelve a desplegar si el cambio de variable no se aplica al despliegue activo. No hace falta rotar secretos, reinstalar recolectores ni modificar IAM para corregir esta comunicación.
-5. Tras autenticar el informe, abre `/api/seguridad?diagnostico=1` en el mismo navegador. Esta prueba hace la consulta real pero devuelve solo `code`, `upstreamStatus` y tiempo si hay éxito, nunca el inventario. `ORIGIN_OK`/`200` permite continuar con **Generar PDF**. Si falla, `ORIGIN_IP_LITERAL` señala la configuración de origen; `ORIGIN_UNAUTHORIZED` el `401` del origen; `ORIGIN_REDIRECT` un salto bloqueado sin reenviar el token; `ORIGIN_TLS_HANDSHAKE`/`ORIGIN_TLS_CERTIFICATE` indican un error explícito reportado por el borde; `ORIGIN_FETCH_FAILED` significa que Workers no recibió HTTP y no ha distinguido DNS, red ni TLS. Para ese último caso, contrasta el DNS/TLS desde fuera y revisa los registros de Pages y Nginx para la hora del intento, sin registrar cabeceras sensibles.
+Si falla `nginx -t` o el servicio no inicia, no recargues Nginx con una configuración inválida: restaura ambas copias `.pre-cors` a sus rutas originales, valida con `sudo nginx -t`, reinicia solo `ti3062-security-api` y recarga Nginx. No modifiques BD-05.
+
+**Windows**, comprueba el preflight y la ausencia de acceso anónimo, sin escribir secretos:
+
+```powershell
+curl.exe -si -X OPTIONS 'https://32.193.192.115/internal/infra-status' -H 'Origin: https://ti3062-05.pages.dev' -H 'Access-Control-Request-Method: GET' -H 'Access-Control-Request-Headers: authorization'
+curl.exe -si 'https://32.193.192.115/internal/infra-status' -H 'Origin: https://ti3062-05.pages.dev'
+curl.exe -si -X OPTIONS 'https://32.193.192.115/internal/infra-status' -H 'Origin: https://example.com' -H 'Access-Control-Request-Method: GET' -H 'Access-Control-Request-Headers: authorization'
+```
+
+Espera **204**, **401** y **403**, respectivamente. Las dos primeras deben incluir `Access-Control-Allow-Origin: https://ti3062-05.pages.dev`; la tercera no debe incluir esa cabecera. Un preflight correcto no autoriza la lectura por sí solo. Una vez estén publicados tanto Pages como WEB-05, recarga Documento técnico y pulsa **Generar PDF**. Si WEB-05 devuelve `401` en el botón, compara los secretos existentes y el reloj sin mostrar los valores. Si falla el preflight, revisa qué vhost HTTPS sirve la IP y si incluye el snippet actualizado.

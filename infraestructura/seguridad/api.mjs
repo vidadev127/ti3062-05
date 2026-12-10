@@ -1,5 +1,5 @@
 import { execFile } from 'node:child_process'
-import { createHash, timingSafeEqual } from 'node:crypto'
+import { createHash, createHmac, timingSafeEqual } from 'node:crypto'
 import { readFile } from 'node:fs/promises'
 import { createServer } from 'node:http'
 import { connect, isIP } from 'node:net'
@@ -9,6 +9,7 @@ import { fileURLToPath } from 'node:url'
 import { promisify } from 'node:util'
 
 const PATH = '/internal/infra-status'
+const PAGES_ORIGIN = 'https://ti3062-05.pages.dev'
 const root = '/opt/ti3062-security'
 const now = () => new Date().toISOString()
 const digest = value => createHash('sha256').update(value).digest()
@@ -17,6 +18,16 @@ const send = (res, status, body) => res.writeHead(status, {
   'Content-Type': 'application/json; charset=utf-8', 'Cache-Control': 'no-store, private',
   'X-Content-Type-Options': 'nosniff',
 }).end(JSON.stringify(body))
+
+function authorizedBrowser(authorization, secret) {
+  const match = /^Bearer (v1\.(\d{10})\.[0-9a-f-]{36})\.([0-9a-f]{64})$/.exec(authorization ?? '')
+  if (!match) return false
+  const [, scope, expiry, signature] = match
+  const secondsLeft = Number(expiry) - Math.floor(Date.now() / 1000)
+  if (secondsLeft <= 0 || secondsLeft > 90) return false
+  const expected = createHmac('sha256', secret).update(`ti3062-inventory:GET:${PATH}\n${PAGES_ORIGIN}\n${scope}`).digest()
+  return timingSafeEqual(expected, Buffer.from(signature, 'hex'))
+}
 
 export function sourceResult(source, snapshot, requestedAt, error) {
   const sourceMatches = snapshot?.source === source && Array.isArray(snapshot.sections)
@@ -65,8 +76,25 @@ export function createInventoryServer({ token, readWeb, readBd, readAws, readDep
   let busy = false
   return createServer(async (req, res) => {
     if (req.url !== PATH) return send(res, 404, { error: 'Ruta no encontrada.' })
+    const origin = req.headers.origin
+    res.setHeader('Vary', 'Origin')
+    if (origin !== undefined && origin !== PAGES_ORIGIN) return send(res, 403, { error: 'Origen no permitido.' })
+    const browser = origin === PAGES_ORIGIN
+    if (browser) res.setHeader('Access-Control-Allow-Origin', PAGES_ORIGIN)
+    if (req.method === 'OPTIONS') {
+      if (!browser || req.headers['access-control-request-method'] !== 'GET' ||
+          req.headers['access-control-request-headers']?.trim().toLowerCase() !== 'authorization') {
+        return send(res, 403, { error: 'Preflight no autorizado.' })
+      }
+      return res.writeHead(204, {
+        'Access-Control-Allow-Methods': 'GET', 'Access-Control-Allow-Headers': 'Authorization',
+        'Vary': 'Origin, Access-Control-Request-Method, Access-Control-Request-Headers', 'Cache-Control': 'no-store',
+      }).end()
+    }
     if (req.method !== 'GET') return send(res, 405, { error: 'Método no permitido.' })
-    if (!timingSafeEqual(expected, digest(req.headers['x-infra-token'] ?? ''))) return send(res, 401, { error: 'No autorizado.' })
+    const permitted = browser ? authorizedBrowser(req.headers.authorization, token) :
+      timingSafeEqual(expected, digest(req.headers['x-infra-token'] ?? ''))
+    if (!permitted) return send(res, 401, { error: browser ? 'Permiso firmado ausente, inválido o vencido. Comprueba que Pages y WEB-05 usan el mismo secreto y que sus relojes están sincronizados.' : 'No autorizado.' })
     if (busy) return send(res, 429, { error: 'Ya hay una consulta en curso. Vuelve a generar el PDF.' })
     busy = true
     const requestedAt = now()
