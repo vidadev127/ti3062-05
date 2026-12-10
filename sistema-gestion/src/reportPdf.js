@@ -37,6 +37,7 @@ export function validReportUrl(value) {
 export function reportMetadata(project) {
   const metadata = project.project?.reportMetadata ?? {}
   return {
+    ...metadata,
     author: plain(metadata.author) || list(project.teamMembers).map((item) => plain(item.name)).filter(Boolean).join(', '),
     siteUrl: plain(metadata.siteUrl),
     repositoryUrl: plain(metadata.repositoryUrl) || 'https://github.com/vidadev127/ti3062-05',
@@ -48,7 +49,7 @@ export function reportChecklist(project, metadata = reportMetadata(project)) {
   const controls = list(project.nistControls), tests = list(project.technicalTests)
   const evidence = list(project.evidence), evidIds = new Set(evidence.map((item) => item.id))
   const checkTest = (code) => tests.some((test) =>
-    plain(test.code).toUpperCase() === code && ['aprobada', 'fallida'].includes(test.status) &&
+    plain(test.code).toUpperCase() === code && (['aprobada', 'fallida'].includes(test.status) || (code === 'P2' && test.status === 'pendiente' && test.partialEvidence)) &&
     [test.objective, test.command, test.expectedResult, test.actualResult].every(plain) &&
     refIds(test, 'evidenceIds').some((id) => evidIds.has(id)) && refIds(test, 'controlIds').length > 0)
   const cia = list(project.ciaAnalysis)
@@ -113,6 +114,7 @@ export function buildReportContent(project, { metadata = reportMetadata(project)
     pair('Número de lista', project.project?.studentList),
     pair('Generado', displayDate(generatedAt.toISOString())),
     pair('Sistema publicado (dirección declarada)', metadata.siteUrl || 'Pendiente de registrar'),
+    pair('Aplicación desplegada vigente', metadata.applicationUrl || 'Pendiente de registrar'),
     pair('Repositorio', metadata.repositoryUrl || 'Pendiente de registrar'),
   ])
   put(1, 'Avance de tareas', [pair('Completadas', metrics.taskCounts.completada + '/' + list(project.tasks).length + ' (' + metrics.progress + '%)')])
@@ -147,10 +149,11 @@ export function buildReportContent(project, { metadata = reportMetadata(project)
       pair('Supuestos', a.estimateAssumptions), pair('Beneficios', a.benefits), pair('Limitaciones', a.limitations), pair('Riesgos', a.risks),
     ],
   }))
+  if (list(project.accessControlMatrix).length) put(2, 'Matriz técnica de componentes y control de acceso', [], { table: { headers: ['Componente', 'Recurso protegido', 'Roles autorizados', 'Mecanismo', 'Riesgo', 'NIST'], rows: list(project.accessControlMatrix).map(a => [a.component, a.resource, a.authorized, a.mechanism, a.risk, a.controlCodes?.join(', ')]) } })
   const alternatives = list(c.alternatives)
   if (alternatives.length > 1) {
     const fields = [
-      ['Tipo de servicio', 'serviceType'], ['Servicios principales', 'relevantServices'],
+      ['Tipo de servicio', 'serviceType'], ['Pertinencia', 'pertinence'], ['Compatibilidad técnica', 'solutionCompatibility'], ['Servicios principales', 'relevantServices'],
       ['Seguridad', 'securityControls'], ['Disponibilidad', 'availabilityRedundancy'],
       ['Beneficios', 'benefits'], ['Limitaciones', 'limitations'], ['Riesgos', 'risks'],
     ]
@@ -164,6 +167,7 @@ export function buildReportContent(project, { metadata = reportMetadata(project)
     pair('Proveedor seleccionado', plain(alternatives.find(a => a.id === decision.selectedAlternativeId)?.providerName) || 'Pendiente de seleccionar'),
     pair('Justificación', decision.justification),
     pair('RF asociados', registeredCodes(decision.functionalRequirementIds)), pair('RNF asociados', registeredCodes(decision.nonFunctionalRequirementIds)),
+    pair('Impacto técnico y de Gobierno TI', project.cloud?.selectionImpact),
   ])
   const nist = list(project.nistControls)
   put(4, 'Estado de implementación', [pair('Controles registrados', nist.length), pair('Implementados o verificados', metrics.implementedControls)])
@@ -171,7 +175,7 @@ export function buildReportContent(project, { metadata = reportMetadata(project)
     title: join(a.code, label(a)), pairs: [
       pair('Capa tecnológica', a.technologyLayer), pair('Punto de aplicación y componentes', a.applicationPoint),
       pair('Descripción', a.description), pair('Riesgo mitigado', a.risk), pair('Justificación', a.selectionJustification),
-      pair('Medida de implementación', a.implementationMeasure),
+      pair('Medida de implementación', a.implementationMeasure), pair('Integración por capas', a.layerIntegration), pair('Impacto técnico', a.technicalImpact),
       pair('Requerimientos asociados', related([...list(a.functionalRequirementIds), ...list(a.nonFunctionalRequirementIds)])),
       pair('Estado', a.status), ...relations(a),
     ],
@@ -187,12 +191,15 @@ export function buildReportContent(project, { metadata = reportMetadata(project)
   }))
   group(5, 'Índice y anexos de evidencia', evidence, ({item, code}) => ({
     title: join(code, label(item)), pairs: [
-      pair('Descripción', item.description), pair('Archivo', item.fileName || item.filename),
+      pair('Descripción', item.description), pair('Indicadores', list(item.indicatorCodes).join(', ')), pair('Estado de captura', item.capturedState), pair('Revisión de seguridad', item.securityReview), pair('Archivo', item.fileName || item.filename),
       pair('URL o ubicación', item.url || item.reference), ...relations(item),
       pair('Registros que la citan', related([...log, ...list(project.technicalTests), ...list(project.findings), ...list(project.ciaAnalysis), ...list(project.improvementActions)]
         .filter(record => refIds(record, 'evidenceIds').includes(item.id)).map(record => record.id))),
     ], options: { evidence: item },
   }))
+  if (project.infrastructureSummary) put(5, 'Descripción técnica centralizada de infraestructura', Object.entries(project.infrastructureSummary).filter(([key]) => key !== 'title').map(([key, value]) => [key, typeof value === 'object' ? JSON.stringify(value) : value]))
+  if (list(project.architectureDecisions).length) labeledRecords(5, 'Decisiones de arquitectura y trazabilidad', project.architectureDecisions)
+  if (list(project.timelineVisual).length) put(1, 'Cronograma planificado vs. ejecución real', [], { table: { headers: ['Actividad', 'Planificado', 'Real'], rows: project.timelineVisual.map(x => [x.activity, x.planned, x.actual]) } })
   const tests = list(project.technicalTests)
   put(6, 'Resultados registrados', [
     pair('Pruebas aprobadas', metrics.passedTests), pair('Pruebas fallidas', metrics.failedTests),
@@ -201,7 +208,7 @@ export function buildReportContent(project, { metadata = reportMetadata(project)
   group(6, 'Pruebas técnicas', tests, a => ({
     title: join(a.code, label(a)), pairs: [
       pair('Fecha', displayDate(a.date)), pair('Objetivo', a.objective), pair('Comando o procedimiento ejecutado', a.command),
-      pair('Resultado esperado', a.expectedResult), pair('Resultado obtenido', a.actualResult), pair('Estado', a.status), ...relations(a),
+      pair('Resultado esperado', a.expectedResult), pair('Resultado obtenido', a.actualResult), pair('Estado', a.status), pair('Cobertura de evidencia', a.partialEvidence ? 'Parcial; pendiente de verificación externa' : ''), ...relations(a),
     ],
   }))
   group(6, 'Hallazgos y contraste con NIST', project.findings, a => ({
@@ -221,6 +228,12 @@ export function buildReportContent(project, { metadata = reportMetadata(project)
   }))
   group(7, 'Acciones de mejora', project.improvementActions, a => ({
     title: label(a), pairs: [pair('Acción', a.description), pair('Impacto esperado u observado', a.impact), ...relations(a)],
+  }))
+  group(6, 'Detalle causal y resultado posterior de hallazgos', project.findings, a => ({
+    title: join(a.classification, label(a)), pairs: [pair('Comportamiento observado', a.observedBehavior), pair('Causa comprobada', a.verifiedCause), pair('Resultado posterior', a.resultAfter)],
+  }))
+  group(7, 'Justificación de acciones de mejora', project.improvementActions, a => ({
+    title: label(a), pairs: [pair('Problema', a.problem), pair('Propuesta', a.proposal), pair('Justificación técnica', a.justification), pair('Beneficio esperado', a.expectedBenefit)],
   }))
   return blocks
 }

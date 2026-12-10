@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "exportedAt": "2026-12-05T02:28:14.552Z",
+  "exportedAt": "2026-12-10T01:00:00Z",
   "project": {
     "id": "ti3062-05",
     "code": "TI3062-05",
@@ -9,10 +9,27 @@
     "studentList": "05",
     "solutionName": "HydroSense Lite",
     "createdAt": "2026-11-30T22:15:01.567Z",
-    "updatedAt": "2026-12-05T02:26:29.793Z",
-    "description": "",
-    "scope": "",
-    "objectives": []
+    "updatedAt": "2026-12-10T01:00:00Z",
+    "description": "Sistema académico de gestión de seguridad y aplicación HydroSense Lite desplegada en AWS para registrar y consultar consumos hídricos con controles de identidad, segmentación, cifrado, auditoría y recuperación.",
+    "scope": "Sistema de gestión publicado en Cloudflare Pages, aplicación HydroSense Lite en EC2 web-05 y base de datos MySQL en bd-05 dentro de VPC-05. Incluye hardening Ubuntu, TLS, respaldos LUKS2, pruebas P1–P8 y documentación NIST. No incluye alta disponibilidad multi-AZ ni cambios posteriores en AWS.",
+    "objectives": [
+      "Documentar la implementación AWS realmente ejecutada.",
+      "Demostrar controles de acceso, segmentación, transmisión segura, auditoría y protección de respaldos.",
+      "Validar la operación de HydroSense Lite y la restauración de datos sin exponer secretos."
+    ],
+    "reportMetadata": {
+      "author": "Vida Garnica",
+      "siteUrl": "https://ti3062-05.pages.dev",
+      "repositoryUrl": "https://github.com/vidadev127/ti3062-05",
+      "pendingVerifications": [
+        "RNF-08: real metrics for five concurrent users remain pending; session preparation respects 900 seconds after HTTP 429."
+      ],
+      "evidenceReview": "Capturas físicas consolidadas hasta CIERRE_54; revisión visual sin secretos. Las IP anteriores se conservan solo como históricas.",
+      "applicationUrl": "https://32.193.192.115",
+      "currentPublicIp": "32.193.192.115",
+      "certificateValidity": "Certificado Let's Encrypt actualizado; válido hasta 2026-12-16.",
+      "elasticIp": "32.193.192.115 assigned to WEB-05 on 2026-12-09 at approximately 22:42 America/Santiago."
+    }
   },
   "milestones": [
     {
@@ -213,7 +230,7 @@
       "id": "T01",
       "code": "T01",
       "title": "Análisis de la problemática",
-      "description": "Análisis de la problemática",
+      "description": "Analizar la necesidad de gestionar consumos hídricos con separación entre administración, desarrollo y auditoría.",
       "milestoneId": "464995f8-72b2-49e4-be1c-350a7794022e",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "administración",
@@ -242,7 +259,7 @@
       "id": "T02",
       "code": "T02",
       "title": "Definición de requerimientos",
-      "description": "Definición de requerimientos",
+      "description": "Definir requisitos funcionales de autenticación, departamentos, lecturas, filtros, totales y rechazo de escritura por consulta; y requisitos de seguridad, disponibilidad y recuperación.",
       "milestoneId": "464995f8-72b2-49e4-be1c-350a7794022e",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "administración",
@@ -273,7 +290,7 @@
       "id": "T03",
       "code": "T03",
       "title": "Análisis de dependencias y limitaciones",
-      "description": "Análisis de dependencias y limitaciones",
+      "description": "Registrar dependencias AWS Academy, una zona de disponibilidad, IP pública dinámica, certificados de corta duración, LUKS con desbloqueo manual y respaldo condicionado al montaje.",
       "milestoneId": "464995f8-72b2-49e4-be1c-350a7794022e",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "administración",
@@ -304,7 +321,7 @@
       "id": "T04",
       "code": "T04",
       "title": "Evaluación y selección cloud",
-      "description": "Evaluación y selección cloud",
+      "description": "Comparar AWS y Google Cloud; seleccionar AWS por compatibilidad, créditos AWS Academy y experiencia previa, reconociendo el costo y el punto único de falla.",
       "milestoneId": "464995f8-72b2-49e4-be1c-350a7794022e",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "administración",
@@ -335,7 +352,7 @@
       "id": "T05",
       "code": "T05",
       "title": "Estructura y Dashboard",
-      "description": "Estructura y Dashboard",
+      "description": "Implementar dashboard y navegación del sistema de gestión.",
       "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "desarrollo",
@@ -364,7 +381,7 @@
       "id": "T06",
       "code": "T06",
       "title": "Persistencia y gestión JSON",
-      "description": "Persistencia y gestión JSON",
+      "description": "Implementar persistencia local IndexedDB, importación y exportación JSON con validación de esquema y referencias.",
       "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "desarrollo",
@@ -395,7 +412,7 @@
       "id": "T07",
       "code": "T07",
       "title": "Módulo de planificación",
-      "description": "Módulo de planificación",
+      "description": "Implementar módulo de planificación con 20 tareas, hitos, responsables, roles y dependencias.",
       "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "desarrollo",
@@ -426,7 +443,7 @@
       "id": "T08",
       "code": "T08",
       "title": "Módulo de controles NIST",
-      "description": "Módulo de controles NIST",
+      "description": "Implementar registro y seguimiento de controles NIST por requerimiento y capa tecnológica.",
       "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "desarrollo",
@@ -457,7 +474,7 @@
       "id": "T09",
       "code": "T09",
       "title": "Módulo de bitácora",
-      "description": "Módulo de bitácora",
+      "description": "Implementar bitácora de implementación y vínculos con tareas, controles y evidencias.",
       "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "desarrollo",
@@ -466,7 +483,7 @@
       "dependencyIds": [
         "T08"
       ],
-      "status": "pendiente",
+      "status": "completada",
       "createdAt": "2026-12-06T00:44:32.948Z",
       "relationships": {
         "milestoneIds": [],
@@ -488,7 +505,7 @@
       "id": "T10",
       "code": "T10",
       "title": "Módulo de validación y cierre",
-      "description": "Módulo de validación y cierre",
+      "description": "Implementar validación de pruebas, hallazgos, CIA, riesgos, Gobierno TI y mejoras.",
       "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "desarrollo",
@@ -497,7 +514,7 @@
       "dependencyIds": [
         "T09"
       ],
-      "status": "pendiente",
+      "status": "completada",
       "createdAt": "2026-12-06T00:44:32.948Z",
       "relationships": {
         "milestoneIds": [],
@@ -519,7 +536,7 @@
       "id": "T11",
       "code": "T11",
       "title": "Generación dinámica de PDF",
-      "description": "Generación dinámica de PDF",
+      "description": "Implementar PDF académico de ocho secciones, índice de evidencias, anexos y checklist de completitud.",
       "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "desarrollo",
@@ -528,7 +545,7 @@
       "dependencyIds": [
         "T10"
       ],
-      "status": "pendiente",
+      "status": "completada",
       "createdAt": "2026-12-06T00:44:32.948Z",
       "relationships": {
         "milestoneIds": [],
@@ -550,7 +567,7 @@
       "id": "T12",
       "code": "T12",
       "title": "Publicación en Cloudflare",
-      "description": "Publicación en Cloudflare",
+      "description": "Publicar el sistema de gestión en https://ti3062-05.pages.dev.",
       "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "desarrollo",
@@ -559,7 +576,7 @@
       "dependencyIds": [
         "T11"
       ],
-      "status": "pendiente",
+      "status": "completada",
       "createdAt": "2026-12-06T00:44:32.948Z",
       "relationships": {
         "milestoneIds": [],
@@ -568,20 +585,25 @@
         "controlIds": [],
         "testIds": [],
         "findingIds": [],
-        "evidenceIds": [],
+        "evidenceIds": [
+          "EVID-18"
+        ],
         "riskIds": [],
         "improvementActionIds": [],
         "responsibleIds": [],
         "roleIds": [],
         "dependencyIds": [],
         "linkedRecordIds": []
-      }
+      },
+      "actualDate": "2026-12-09",
+      "plannedStartDate": "2026-12-06",
+      "plannedEndDate": "2026-12-06"
     },
     {
       "id": "T13",
       "code": "T13",
       "title": "Desarrollo de HydroSense Lite",
-      "description": "Desarrollo de HydroSense Lite",
+      "description": "Desarrollar HydroSense Lite con autenticación, roles, persistencia MySQL, filtros, totales y rechazo HTTP 403 de escritura desde consulta.",
       "milestoneId": "1136df1b-0526-4765-b712-ed2c529c689a",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "desarrollo",
@@ -590,7 +612,7 @@
       "dependencyIds": [
         "T02"
       ],
-      "status": "pendiente",
+      "status": "completada",
       "createdAt": "2026-12-06T00:44:32.948Z",
       "relationships": {
         "milestoneIds": [],
@@ -599,7 +621,12 @@
         "controlIds": [],
         "testIds": [],
         "findingIds": [],
-        "evidenceIds": [],
+        "evidenceIds": [
+          "EVID-17",
+          "EVID-32",
+          "EVID-44",
+          "EVID-45"
+        ],
         "riskIds": [],
         "improvementActionIds": [],
         "responsibleIds": [],
@@ -612,7 +639,7 @@
       "id": "T14",
       "code": "T14",
       "title": "Configuración de VPC, subredes y SG",
-      "description": "Configuración de VPC, subredes y SG",
+      "description": "Configurar VPC-05 10.5.0.0/16, subred pública 10.5.1.0/24, privada 10.5.2.0/24 y Security Groups web-sg-05/bd-seg-05.",
       "milestoneId": "1b115e0a-c332-4bb6-a9d8-3e0f3d0423a5",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "administración",
@@ -621,7 +648,7 @@
       "dependencyIds": [
         "T04"
       ],
-      "status": "pendiente",
+      "status": "completada",
       "createdAt": "2026-12-06T00:44:32.948Z",
       "relationships": {
         "milestoneIds": [],
@@ -630,7 +657,14 @@
         "controlIds": [],
         "testIds": [],
         "findingIds": [],
-        "evidenceIds": [],
+        "evidenceIds": [
+          "EVID-30",
+          "EVID-47",
+          "EVID-49",
+          "EVID-50",
+          "EVID-51",
+          "EVID-52"
+        ],
         "riskIds": [],
         "improvementActionIds": [],
         "responsibleIds": [],
@@ -643,7 +677,7 @@
       "id": "T15",
       "code": "T15",
       "title": "Despliegue de aplicación y BD",
-      "description": "Despliegue de aplicación y BD",
+      "description": "Desplegar web-05 (10.5.1.146, Elastic IP pública vigente 32.193.192.115; IP anteriores conservadas como históricas) y bd-05 (10.5.2.90 sin IP pública).",
       "milestoneId": "1b115e0a-c332-4bb6-a9d8-3e0f3d0423a5",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "desarrollo",
@@ -653,7 +687,7 @@
         "T13",
         "T14"
       ],
-      "status": "pendiente",
+      "status": "completada",
       "createdAt": "2026-12-06T00:44:32.948Z",
       "relationships": {
         "milestoneIds": [],
@@ -662,7 +696,12 @@
         "controlIds": [],
         "testIds": [],
         "findingIds": [],
-        "evidenceIds": [],
+        "evidenceIds": [
+          "EVID-16",
+          "EVID-32",
+          "EVID-52",
+          "EVID-53"
+        ],
         "riskIds": [],
         "improvementActionIds": [],
         "responsibleIds": [],
@@ -675,7 +714,7 @@
       "id": "T16",
       "code": "T16",
       "title": "Endurecimiento de Ubuntu",
-      "description": "Endurecimiento de Ubuntu",
+      "description": "Aplicar hardening: grupos y usuarios admin05/dev05/audit05, permisos 750, sudoers por responsabilidad, ED25519, TOTP, SSH sin root/contraseña, límites de intentos/sesiones, AllowGroups, UFW y auditd.",
       "milestoneId": "1b115e0a-c332-4bb6-a9d8-3e0f3d0423a5",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "administración",
@@ -684,29 +723,59 @@
       "dependencyIds": [
         "T15"
       ],
-      "status": "pendiente",
+      "status": "completada",
       "createdAt": "2026-12-06T00:44:32.948Z",
       "relationships": {
         "milestoneIds": [],
         "taskIds": [],
         "requirementIds": [],
-        "controlIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08"
+        ],
         "testIds": [],
         "findingIds": [],
-        "evidenceIds": [],
+        "evidenceIds": [
+          "EVID-19",
+          "EVID-20",
+          "EVID-21",
+          "EVID-22",
+          "EVID-23",
+          "EVID-24",
+          "EVID-34",
+          "EVID-35",
+          "EVID-36",
+          "EVID-37",
+          "EVID-38",
+          "EVID-39",
+          "EVID-40",
+          "EVID-41",
+          "EVID-42",
+          "EVID-43",
+          "EVID-46"
+        ],
         "riskIds": [],
         "improvementActionIds": [],
         "responsibleIds": [],
         "roleIds": [],
         "dependencyIds": [],
         "linkedRecordIds": []
-      }
+      },
+      "actualDate": "2026-12-09",
+      "plannedStartDate": "2026-12-07",
+      "plannedEndDate": "2026-12-08"
     },
     {
       "id": "T17",
       "code": "T17",
       "title": "Respaldos cifrados y snapshots",
-      "description": "Respaldos cifrados y snapshots",
+      "description": "Configurar LUKS2/ext4, cron, respaldos, restauración y snapshots EBS. En la recuperación del 2026-12-09 se recuperó el volumen original, se generó un respaldo nuevo de 1,6 KB y los tres snapshots completaron 100 %.",
       "milestoneId": "1b115e0a-c332-4bb6-a9d8-3e0f3d0423a5",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "administración",
@@ -715,29 +784,47 @@
       "dependencyIds": [
         "T16"
       ],
-      "status": "pendiente",
+      "status": "completada",
       "createdAt": "2026-12-06T00:44:32.948Z",
       "relationships": {
         "milestoneIds": [],
         "taskIds": [],
-        "requirementIds": [],
-        "controlIds": [],
+        "requirementIds": [
+          "baaaaece-2d27-49a1-beab-9d842fb5c7fa",
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08"
+        ],
         "testIds": [],
         "findingIds": [],
-        "evidenceIds": [],
+        "evidenceIds": [
+          "EVID-25",
+          "EVID-26",
+          "EVID-27",
+          "EVID-28",
+          "EVID-29",
+          "EVID-30",
+          "EVID-48"
+        ],
         "riskIds": [],
         "improvementActionIds": [],
         "responsibleIds": [],
         "roleIds": [],
         "dependencyIds": [],
         "linkedRecordIds": []
-      }
+      },
+      "actualDate": "2026-12-09",
+      "plannedStartDate": "2026-12-08",
+      "plannedEndDate": "2026-12-08"
     },
     {
       "id": "T18",
       "code": "T18",
       "title": "Pruebas técnicas y de seguridad",
-      "description": "Pruebas técnicas y de seguridad",
+      "description": "Ejecutar P1–P8 con resultados reales; P2 quedó aprobada tras Nmap externo sobre WEB-05 complementado con evidencia de BD-05. RNF-08 permanece no verificado por falta de métricas reales.",
       "milestoneId": "1b054761-7699-4d42-a8cc-e89384b6c1f4",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "auditoría",
@@ -746,16 +833,60 @@
       "dependencyIds": [
         "T17"
       ],
-      "status": "pendiente",
+      "status": "completada",
       "createdAt": "2026-12-06T00:44:32.948Z",
       "relationships": {
         "milestoneIds": [],
         "taskIds": [],
         "requirementIds": [],
-        "controlIds": [],
-        "testIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "testIds": [
+          "TEST-P1",
+          "TEST-P2",
+          "TEST-P3",
+          "TEST-P4",
+          "TEST-P5",
+          "TEST-P6",
+          "TEST-P7",
+          "TEST-P8"
+        ],
         "findingIds": [],
-        "evidenceIds": [],
+        "evidenceIds": [
+          "EVID-16",
+          "EVID-17",
+          "EVID-19",
+          "EVID-20",
+          "EVID-21",
+          "EVID-22",
+          "EVID-23",
+          "EVID-24",
+          "EVID-25",
+          "EVID-27",
+          "EVID-28",
+          "EVID-29",
+          "EVID-30",
+          "EVID-31",
+          "EVID-32",
+          "EVID-33",
+          "EVID-34",
+          "EVID-35",
+          "EVID-36",
+          "EVID-37",
+          "EVID-38",
+          "EVID-39",
+          "EVID-40",
+          "EVID-41",
+          "EVID-42",
+          "EVID-43",
+          "EVID-44",
+          "EVID-45",
+          "EVID-46",
+          "EVID-47",
+          "EVID-50",
+          "EVID-53"
+        ],
         "riskIds": [],
         "improvementActionIds": [],
         "responsibleIds": [],
@@ -768,7 +899,7 @@
       "id": "T19",
       "code": "T19",
       "title": "Riesgos residuales y Gobierno TI",
-      "description": "Riesgos residuales y Gobierno TI",
+      "description": "Analizar riesgos residuales y Gobierno TI, relacionando identidad, acceso, monitoreo, continuidad y respaldos con controles NIST y acciones de mejora.",
       "milestoneId": "1b054761-7699-4d42-a8cc-e89384b6c1f4",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
       "role": "auditoría",
@@ -777,7 +908,7 @@
       "dependencyIds": [
         "T18"
       ],
-      "status": "pendiente",
+      "status": "completada",
       "createdAt": "2026-12-06T00:44:32.948Z",
       "relationships": {
         "milestoneIds": [],
@@ -799,17 +930,17 @@
       "id": "T20",
       "code": "T20",
       "title": "Consolidación de evidencias y entrega",
-      "description": "Consolidación de evidencias y entrega",
+      "description": "Consolidar documentación, referencias, hallazgos, CIA, riesgos residuales, Gobierno TI, mejoras, README e importación JSON.",
       "milestoneId": "1b054761-7699-4d42-a8cc-e89384b6c1f4",
       "responsibleId": "25860666-0a37-481c-8dda-f7fa43f25b36",
-      "role": "administración",
+      "role": "auditoría",
       "startDate": "2026-12-09",
       "endDate": "2026-12-10",
       "dependencyIds": [
         "T12",
         "T19"
       ],
-      "status": "pendiente",
+      "status": "completada",
       "createdAt": "2026-12-06T00:44:32.948Z",
       "relationships": {
         "milestoneIds": [],
@@ -818,7 +949,17 @@
         "controlIds": [],
         "testIds": [],
         "findingIds": [],
-        "evidenceIds": [],
+        "evidenceIds": [
+          "EVID-18",
+          "EVID-46",
+          "EVID-47",
+          "EVID-48",
+          "EVID-49",
+          "EVID-50",
+          "EVID-51",
+          "EVID-52",
+          "EVID-53"
+        ],
         "riskIds": [],
         "improvementActionIds": [],
         "responsibleIds": [],
@@ -1269,8 +1410,15 @@
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
-          "testIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03"
+          ],
+          "testIds": [
+            "TEST-P1",
+            "TEST-P5",
+            "TEST-P6"
+          ],
           "findingIds": [],
           "evidenceIds": [],
           "riskIds": [],
@@ -1291,8 +1439,13 @@
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
-          "testIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01"
+          ],
+          "testIds": [
+            "TEST-P1",
+            "TEST-P7"
+          ],
           "findingIds": [],
           "evidenceIds": [],
           "riskIds": [],
@@ -1313,8 +1466,13 @@
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
-          "testIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+          ],
+          "testIds": [
+            "TEST-P1"
+          ],
           "findingIds": [],
           "evidenceIds": [],
           "riskIds": [],
@@ -1335,8 +1493,13 @@
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
-          "testIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+          ],
+          "testIds": [
+            "TEST-P1"
+          ],
           "findingIds": [],
           "evidenceIds": [],
           "riskIds": [],
@@ -1357,8 +1520,13 @@
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
-          "testIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05",
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+          ],
+          "testIds": [
+            "TEST-P1"
+          ],
           "findingIds": [],
           "evidenceIds": [],
           "riskIds": [],
@@ -1379,8 +1547,13 @@
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
-          "testIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05",
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+          ],
+          "testIds": [
+            "TEST-P1"
+          ],
           "findingIds": [],
           "evidenceIds": [],
           "riskIds": [],
@@ -1404,8 +1577,12 @@
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
-          "testIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01"
+          ],
+          "testIds": [
+            "TEST-P7"
+          ],
           "findingIds": [],
           "evidenceIds": [],
           "riskIds": [],
@@ -1420,15 +1597,20 @@
         "id": "48400154-a1d4-42b0-b6dc-df1053571c04",
         "createdAt": "2026-12-01T12:00:30.663Z",
         "title": "Cifrado de las comunicaciones",
-        "detail": "El servidor de base de datos deberá permanecer en una subred privada, sin dirección IP pública ni ruta hacia Internet. Las conexiones al puerto MySQL deberán estar autorizadas únicamente desde el servidor web.",
+        "detail": "Toda comunicación web deberá utilizar HTTPS con un certificado TLS válido; la comunicación Node.js/MySQL deberá utilizar TLS, una CA confiable y verificación activa de identidad del servidor.",
         "code": "RNF-02",
         "category": "seguridad",
         "relationships": {
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
-          "testIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+          ],
+          "testIds": [
+            "TEST-P1",
+            "TEST-P3"
+          ],
           "findingIds": [],
           "evidenceIds": [],
           "riskIds": [],
@@ -1450,8 +1632,13 @@
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
-          "testIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+          ],
+          "testIds": [
+            "TEST-P2",
+            "TEST-P4"
+          ],
           "findingIds": [],
           "evidenceIds": [],
           "riskIds": [],
@@ -1473,8 +1660,14 @@
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
-          "testIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03"
+          ],
+          "testIds": [
+            "TEST-P5",
+            "TEST-P6"
+          ],
           "findingIds": [],
           "evidenceIds": [],
           "riskIds": [],
@@ -1496,8 +1689,12 @@
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
-          "testIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06"
+          ],
+          "testIds": [
+            "TEST-P8"
+          ],
           "findingIds": [],
           "evidenceIds": [],
           "riskIds": [],
@@ -1519,8 +1716,12 @@
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
-          "testIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07"
+          ],
+          "testIds": [
+            "TEST-P7"
+          ],
           "findingIds": [],
           "evidenceIds": [],
           "riskIds": [],
@@ -1542,8 +1743,13 @@
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
-          "testIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08",
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+          ],
+          "testIds": [
+            "TEST-P8"
+          ],
           "findingIds": [],
           "evidenceIds": [],
           "riskIds": [],
@@ -1565,7 +1771,9 @@
           "milestoneIds": [],
           "taskIds": [],
           "requirementIds": [],
-          "controlIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+          ],
           "testIds": [],
           "findingIds": [],
           "evidenceIds": [],
@@ -1575,7 +1783,9 @@
           "roleIds": [],
           "dependencyIds": [],
           "linkedRecordIds": []
-        }
+        },
+        "verificationStatus": "no verificado",
+        "verificationNote": "HTTP 429 bloqueó inicialmente la autenticación. El script fue adaptado para sesiones secuenciales y espera real de 900 segundos sin modificar controles; no hay métricas p95 reales."
       }
     ],
     "dependencies": [
@@ -1910,7 +2120,8 @@
           "roleIds": [],
           "dependencyIds": [],
           "linkedRecordIds": []
-        }
+        },
+        "pertinence": "Muy alta para el alcance: AWS Academy, EC2/VPC y experiencia previa permiten implementar la arquitectura exigida sin inversión inicial directa."
       },
       {
         "id": "7cfb4710-6201-45dc-a3f9-3b088e981252",
@@ -1943,7 +2154,8 @@
           "roleIds": [],
           "dependencyIds": [],
           "linkedRecordIds": []
-        }
+        },
+        "pertinence": "Alta técnicamente y menor costo estimado, pero con menor experiencia previa y sin los créditos académicos AWS considerados en la decisión."
       }
     ],
     "comparisons": [],
@@ -1968,7 +2180,8 @@
         "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9",
         "623fee94-e3b8-4c18-b448-aff3e050bcd9"
       ]
-    }
+    },
+    "selectionImpact": "Seleccionar AWS habilita EC2 separado para web/BD, VPC, SG, EBS y snapshots; exige gestionar identidad, MFA, auditoría, LUKS y UFW en el SO por las restricciones de AWS Academy. Gobierno TI conserva responsabilidades de administración, desarrollo y auditoría, pero acepta AZ única, IP dinámica y límites académicos."
   },
   "nistControls": [
     {
@@ -1981,11 +2194,49 @@
       "selectionJustification": "Reduce la posibilidad de modificaciones indebidas y limita el impacto de cuentas comprometidas.",
       "applicationPoint": "Usuarios Ubuntu, sudoers, roles de HydroSense Lite y usuario MySQL.",
       "technologyLayer": "sistema operativo",
-      "functionalRequirementIds": ["7da0da5a-650e-406b-b3a7-4388171d8686"],
-      "nonFunctionalRequirementIds": ["c2f2d1ee-77b7-42db-b7f3-a703e5d581ce"],
-      "implementationMeasure": "Configurar grupos y permisos diferenciados, reglas sudoers específicas, autorización por rol y un usuario MySQL con privilegios limitados sobre la base de datos.",
-      "status": "pendiente",
-      "relationships": {"milestoneIds": [], "taskIds": [], "requirementIds": [], "controlIds": [], "testIds": [], "findingIds": [], "evidenceIds": [], "riskIds": [], "improvementActionIds": [], "responsibleIds": [], "roleIds": [], "dependencyIds": [], "linkedRecordIds": []}
+      "functionalRequirementIds": [
+        "7da0da5a-650e-406b-b3a7-4388171d8686"
+      ],
+      "nonFunctionalRequirementIds": [
+        "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce"
+      ],
+      "implementationMeasure": "Configurar grupos, sudoers, autorización por rol y hydrosense_app restringido a 10.5.1.146. SHOW GRANTS confirmó SELECT sobre app_users y SELECT/INSERT sobre departments y readings, sin UPDATE(password_hash).",
+      "status": "verificado",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16"
+        ],
+        "requirementIds": [
+          "7da0da5a-650e-406b-b3a7-4388171d8686",
+          "ffce046f-969b-4e4d-858b-06fa36ca5fcc",
+          "1538c377-ea83-4570-b22f-8e0eca9bef37",
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce"
+        ],
+        "controlIds": [],
+        "testIds": [
+          "TEST-P7"
+        ],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-12",
+          "EVID-13",
+          "EVID-39",
+          "EVID-40",
+          "EVID-41",
+          "EVID-44",
+          "EVID-45",
+          "EVID-46"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "layerIntegration": "Identidad/aplicación: cuentas Ubuntu, roles admin/consulta, sudoers, hydrosense_app mínimo y SQL parametrizado.",
+      "technicalImpact": "AC-6 reduce el riesgo registrado mediante su medida implementada y se contrasta con requisitos y pruebas relacionados."
     },
     {
       "id": "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
@@ -1997,11 +2248,46 @@
       "selectionJustification": "Permite restringir el acceso y asociar las acciones a usuarios identificados.",
       "applicationPoint": "HydroSense Lite y servidores web-05 y bd-05.",
       "technologyLayer": "sistema operativo",
-      "functionalRequirementIds": ["07599428-2af0-4c71-afeb-98c11ab11972"],
-      "nonFunctionalRequirementIds": ["4c081228-234a-409a-9637-9f87f4c6fb8c"],
-      "implementationMeasure": "Implementar autenticación en la aplicación, cuentas individuales en Ubuntu y claves SSH ED25519; deshabilitar acceso directo de root y autenticación SSH por contraseña.",
-      "status": "pendiente",
-      "relationships": {"milestoneIds": [], "taskIds": [], "requirementIds": [], "controlIds": [], "testIds": [], "findingIds": [], "evidenceIds": [], "riskIds": [], "improvementActionIds": [], "responsibleIds": [], "roleIds": [], "dependencyIds": [], "linkedRecordIds": []}
+      "functionalRequirementIds": [
+        "07599428-2af0-4c71-afeb-98c11ab11972"
+      ],
+      "nonFunctionalRequirementIds": [
+        "4c081228-234a-409a-9637-9f87f4c6fb8c"
+      ],
+      "implementationMeasure": "Usar cuentas individuales, claves ED25519 y recuperación administrativa tras el reinicio; el cambio de identidad de BD-05 fue comprobado sin deshabilitar StrictHostKeyChecking.",
+      "status": "verificado",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16"
+        ],
+        "requirementIds": [
+          "07599428-2af0-4c71-afeb-98c11ab11972",
+          "4c081228-234a-409a-9637-9f87f4c6fb8c"
+        ],
+        "controlIds": [],
+        "testIds": [
+          "TEST-P5"
+        ],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-09",
+          "EVID-12",
+          "EVID-34",
+          "EVID-35",
+          "EVID-38",
+          "EVID-42",
+          "EVID-43"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "layerIntegration": "Identidad: cuentas individuales ED25519, autenticación HydroSense y sesiones rotadas/revocadas.",
+      "technicalImpact": "IA-2 reduce el riesgo registrado mediante su medida implementada y se contrasta con requisitos y pruebas relacionados."
     },
     {
       "id": "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03",
@@ -2014,10 +2300,43 @@
       "applicationPoint": "Cuentas administrativas de los servidores Ubuntu.",
       "technologyLayer": "sistema operativo",
       "functionalRequirementIds": [],
-      "nonFunctionalRequirementIds": ["4c081228-234a-409a-9637-9f87f4c6fb8c"],
+      "nonFunctionalRequirementIds": [
+        "4c081228-234a-409a-9637-9f87f4c6fb8c"
+      ],
       "implementationMeasure": "Configurar autenticación SSH mediante clave pública y segundo factor TOTP para las cuentas administrativas.",
-      "status": "pendiente",
-      "relationships": {"milestoneIds": [], "taskIds": [], "requirementIds": [], "controlIds": [], "testIds": [], "findingIds": [], "evidenceIds": [], "riskIds": [], "improvementActionIds": [], "responsibleIds": [], "roleIds": [], "dependencyIds": [], "linkedRecordIds": []}
+      "status": "verificado",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16"
+        ],
+        "requirementIds": [
+          "07599428-2af0-4c71-afeb-98c11ab11972",
+          "4c081228-234a-409a-9637-9f87f4c6fb8c"
+        ],
+        "controlIds": [],
+        "testIds": [
+          "TEST-P6"
+        ],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-06",
+          "EVID-34",
+          "EVID-35",
+          "EVID-36",
+          "EVID-37",
+          "EVID-42",
+          "EVID-43"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "layerIntegration": "Identidad: MFA TOTP; P6 rechazó clave sola.",
+      "technicalImpact": "IA-2(1) reduce el riesgo registrado mediante su medida implementada y se contrasta con requisitos y pruebas relacionados."
     },
     {
       "id": "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
@@ -2030,10 +2349,52 @@
       "applicationPoint": "VPC-05, subredes, tablas de rutas, Security Groups y firewall de ambas instancias.",
       "technologyLayer": "red",
       "functionalRequirementIds": [],
-      "nonFunctionalRequirementIds": ["35942149-cd7f-4dbe-a9f9-704e75cf85b4"],
-      "implementationMeasure": "Configurar VPC 10.5.0.0/16, subred pública 10.5.1.0/24 y privada 10.5.2.0/24. Mantener bd-05 sin IP pública ni salida directa a Internet en la configuración final. Autorizar conexiones MySQL únicamente desde el servidor web y aplicar reglas de firewall restrictivas.",
-      "status": "pendiente",
-      "relationships": {"milestoneIds": [], "taskIds": [], "requirementIds": [], "controlIds": [], "testIds": [], "findingIds": [], "evidenceIds": [], "riskIds": [], "improvementActionIds": [], "responsibleIds": [], "roleIds": [], "dependencyIds": [], "linkedRecordIds": []}
+      "nonFunctionalRequirementIds": [
+        "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+      ],
+      "implementationMeasure": "Mantener BD-05 privada, SG restrictivo, ruta privada única 10.5.0.0/16 y ausencia de NAT Gateway. P2 se complementó con Nmap sobre WEB-05: 22/80/443 abiertos y 3306 filtrado.",
+      "status": "verificado",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16"
+        ],
+        "requirementIds": [
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [],
+        "testIds": [
+          "TEST-P2",
+          "TEST-P4"
+        ],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-03",
+          "EVID-04",
+          "EVID-05",
+          "EVID-19",
+          "EVID-20",
+          "EVID-21",
+          "EVID-22",
+          "EVID-30",
+          "EVID-31",
+          "EVID-32",
+          "EVID-33",
+          "EVID-47",
+          "EVID-49",
+          "EVID-50",
+          "EVID-51",
+          "EVID-52"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "layerIntegration": "VPC, subredes, SG, UFW y rutas finales; evidencias EVID-47 a EVID-51.",
+      "technicalImpact": "SC-7 reduce el riesgo registrado mediante su medida implementada y se contrasta con requisitos y pruebas relacionados."
     },
     {
       "id": "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05",
@@ -2046,10 +2407,48 @@
       "applicationPoint": "Acceso web a HydroSense Lite y conexiones administrativas.",
       "technologyLayer": "red",
       "functionalRequirementIds": [],
-      "nonFunctionalRequirementIds": ["48400154-a1d4-42b0-b6dc-df1053571c04", "4c081228-234a-409a-9637-9f87f4c6fb8c"],
-      "implementationMeasure": "Implementar HTTPS con certificado TLS válido y conexiones administrativas mediante SSH.",
-      "status": "pendiente",
-      "relationships": {"milestoneIds": [], "taskIds": [], "requirementIds": [], "controlIds": [], "testIds": [], "findingIds": [], "evidenceIds": [], "riskIds": [], "improvementActionIds": [], "responsibleIds": [], "roleIds": [], "dependencyIds": [], "linkedRecordIds": []}
+      "nonFunctionalRequirementIds": [
+        "48400154-a1d4-42b0-b6dc-df1053571c04",
+        "4c081228-234a-409a-9637-9f87f4c6fb8c"
+      ],
+      "implementationMeasure": "HTTPS con Nginx y certificado Let’s Encrypt válido hasta 2026-12-16; HTTP 200 comprobado desde Windows en https://32.193.192.115.",
+      "status": "verificado",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16"
+        ],
+        "requirementIds": [
+          "ffce046f-969b-4e4d-858b-06fa36ca5fcc",
+          "1538c377-ea83-4570-b22f-8e0eca9bef37",
+          "71599fa6-3635-4f3a-8f36-35a466d7cd0f",
+          "2cddd02d-874d-477e-9c87-80185a4474e7",
+          "48400154-a1d4-42b0-b6dc-df1053571c04",
+          "623fee94-e3b8-4c18-b448-aff3e050bcd9"
+        ],
+        "controlIds": [],
+        "testIds": [
+          "TEST-P1",
+          "TEST-P3"
+        ],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-08",
+          "EVID-16",
+          "EVID-17",
+          "EVID-32",
+          "EVID-52",
+          "EVID-53"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "layerIntegration": "Red/aplicación: Nginx/HTTPS válido y TLS Node.js/MySQL con CA/verificación.",
+      "technicalImpact": "SC-8 reduce el riesgo registrado mediante su medida implementada y se contrasta con requisitos y pruebas relacionados."
     },
     {
       "id": "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06",
@@ -2062,10 +2461,38 @@
       "applicationPoint": "Volumen de respaldos de bd-05.",
       "technologyLayer": "infraestructura",
       "functionalRequirementIds": [],
-      "nonFunctionalRequirementIds": ["baaaaece-2d27-49a1-beab-9d842fb5c7fa"],
+      "nonFunctionalRequirementIds": [
+        "baaaaece-2d27-49a1-beab-9d842fb5c7fa"
+      ],
       "implementationMeasure": "Configurar un volumen cifrado mediante LUKS montado en /respaldos y comprobar que su contenido no pueda leerse cuando el volumen esté cerrado.",
-      "status": "pendiente",
-      "relationships": {"milestoneIds": [], "taskIds": [], "requirementIds": [], "controlIds": [], "testIds": [], "findingIds": [], "evidenceIds": [], "riskIds": [], "improvementActionIds": [], "responsibleIds": [], "roleIds": [], "dependencyIds": [], "linkedRecordIds": []}
+      "status": "implementado",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16"
+        ],
+        "requirementIds": [
+          "baaaaece-2d27-49a1-beab-9d842fb5c7fa"
+        ],
+        "controlIds": [],
+        "testIds": [
+          "TEST-P8"
+        ],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-25",
+          "EVID-28",
+          "EVID-29"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "layerIntegration": "SO/almacenamiento: LUKS2/ext4 en /respaldos y P8 comprobó cierre.",
+      "technicalImpact": "SC-28 reduce el riesgo registrado mediante su medida implementada y se contrasta con requisitos y pruebas relacionados."
     },
     {
       "id": "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07",
@@ -2078,10 +2505,39 @@
       "applicationPoint": "Servidores web-05 y bd-05.",
       "technologyLayer": "sistema operativo",
       "functionalRequirementIds": [],
-      "nonFunctionalRequirementIds": ["e0312434-3c59-429a-a9d5-8ae46f65f933"],
-      "implementationMeasure": "Configurar auditd para registrar eventos relacionados con sudo, passwd, sudoers y sshd_config, además de conservar registros de autenticación SSH.",
-      "status": "pendiente",
-      "relationships": {"milestoneIds": [], "taskIds": [], "requirementIds": [], "controlIds": [], "testIds": [], "findingIds": [], "evidenceIds": [], "riskIds": [], "improvementActionIds": [], "responsibleIds": [], "roleIds": [], "dependencyIds": [], "linkedRecordIds": []}
+      "nonFunctionalRequirementIds": [
+        "e0312434-3c59-429a-a9d5-8ae46f65f933"
+      ],
+      "implementationMeasure": "auditd activo tras la recuperación y registros de eventos administrativos conservados en WEB-05 y BD-05.",
+      "status": "implementado",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16"
+        ],
+        "requirementIds": [
+          "e0312434-3c59-429a-a9d5-8ae46f65f933"
+        ],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-19",
+          "EVID-20",
+          "EVID-23",
+          "EVID-24",
+          "EVID-39",
+          "EVID-40"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "layerIntegration": "SO: auditd con seis reglas y journalctl.",
+      "technicalImpact": "AU-12 reduce el riesgo registrado mediante su medida implementada y se contrasta con requisitos y pruebas relacionados."
     },
     {
       "id": "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08",
@@ -2094,10 +2550,36 @@
       "applicationPoint": "Base de datos MySQL y volúmenes de las instancias EC2.",
       "technologyLayer": "infraestructura",
       "functionalRequirementIds": [],
-      "nonFunctionalRequirementIds": ["beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"],
-      "implementationMeasure": "Automatizar respaldos diarios mediante cron, almacenarlos en el volumen cifrado y generar snapshots de ambas instancias mediante sus volúmenes EBS.",
-      "status": "pendiente",
-      "relationships": {"milestoneIds": [], "taskIds": [], "requirementIds": [], "controlIds": [], "testIds": [], "findingIds": [], "evidenceIds": [], "riskIds": [], "improvementActionIds": [], "responsibleIds": [], "roleIds": [], "dependencyIds": [], "linkedRecordIds": []}
+      "nonFunctionalRequirementIds": [
+        "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+      ],
+      "implementationMeasure": "Cron activo, volumen LUKS recuperado y respaldo ti3062_05_20261210_005855.sql.gz generado; tres snapshots EBS completados al 100 %. La fecha del servidor es UTC.",
+      "status": "implementado",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16"
+        ],
+        "requirementIds": [
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-26",
+          "EVID-30",
+          "EVID-48"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "layerIntegration": "EBS/snapshots completos, dump comprimido y volumen LUKS montado; referencia EVID-48.",
+      "technicalImpact": "CP-9 reduce el riesgo registrado mediante su medida implementada y se contrasta con requisitos y pruebas relacionados."
     },
     {
       "id": "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09",
@@ -2110,21 +2592,3962 @@
       "applicationPoint": "HydroSense Lite, MySQL e infraestructura AWS.",
       "technologyLayer": "infraestructura",
       "functionalRequirementIds": [],
-      "nonFunctionalRequirementIds": ["beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"],
-      "implementationMeasure": "Ejecutar una prueba controlada de restauración de la base de datos y comprobar la integridad de los registros y la funcionalidad de la aplicación.",
-      "status": "pendiente",
-      "relationships": {"milestoneIds": [], "taskIds": [], "requirementIds": [], "controlIds": [], "testIds": [], "findingIds": [], "evidenceIds": [], "riskIds": [], "improvementActionIds": [], "responsibleIds": [], "roleIds": [], "dependencyIds": [], "linkedRecordIds": []}
+      "nonFunctionalRequirementIds": [
+        "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+      ],
+      "implementationMeasure": "LUKS original recuperado y montado después del reinicio; restauración y conteos previos conservados como evidencia de recuperación.",
+      "status": "implementado",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T17",
+          "T18"
+        ],
+        "requirementIds": [
+          "71599fa6-3635-4f3a-8f36-35a466d7cd0f",
+          "2cddd02d-874d-477e-9c87-80185a4474e7",
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-07",
+          "EVID-27",
+          "EVID-28",
+          "EVID-48"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "layerIntegration": "Proveedor/aplicación: restauración en ti3062_05_restore con 2 usuarios, 2 departamentos y 3 lecturas.",
+      "technicalImpact": "CP-10 reduce el riesgo registrado mediante su medida implementada y se contrasta con requisitos y pruebas relacionados."
     }
   ],
-  "implementationLog": [],
-  "evidence": [],
-  "technicalTests": [],
-  "findings": [],
-  "ciaAnalysis": [],
-  "residualRisks": [],
+  "implementationLog": [
+    {
+      "id": "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b10",
+      "createdAt": "2026-12-06T21:43:17-03:00",
+      "date": "2026-12-06",
+      "time": "21:43",
+      "role": "desarrollo",
+      "title": "Integración de bitácora, validación, evidencias y PDF",
+      "description": "Se integraron los módulos de bitácora, validación y cierre, biblioteca de evidencias y generación dinámica de PDF en sistema-gestion.",
+      "component": "sistema-gestion",
+      "procedure": "Integración del código del paquete unificado y ejecución de la suite automatizada del sistema de gestión.",
+      "result": "32 pruebas aprobadas y compilación de sistema-gestion exitosa. npm audit reportó cero vulnerabilidades.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T09",
+          "T10",
+          "T11",
+          "T19"
+        ],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [
+          "25860666-0a37-481c-8dda-f7fa43f25b36"
+        ],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b11",
+      "createdAt": "2026-12-06T21:43:26-03:00",
+      "date": "2026-12-06",
+      "time": "21:43",
+      "role": "desarrollo",
+      "title": "Integración de HydroSense Lite",
+      "description": "Se integró HydroSense Lite con autenticación, roles, persistencia SQL y pruebas automatizadas.",
+      "component": "hydrosense-lite",
+      "procedure": "Integración del módulo y ejecución de las pruebas automatizadas y npm audit del proyecto.",
+      "result": "9 pruebas aprobadas, npm audit sin vulnerabilidades e integración HTTP/MySQL real aprobada posteriormente al despliegue.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T13",
+          "T19"
+        ],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [
+          "25860666-0a37-481c-8dda-f7fa43f25b36"
+        ],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "LOG-AWS",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "date": "2026-12-09",
+      "time": "",
+      "role": "administración",
+      "title": "Implementación AWS y segmentación",
+      "description": "WEB-05 conservó la IP privada 10.5.1.146 y recibió la Elastic IP 32.193.192.115 aproximadamente a las 22:42 del 2026-12-09 (hora chilena); Nginx/HTTPS se validaron externamente desde Windows con HTTP 200.",
+      "component": "AWS",
+      "procedure": "Configuración declarada de VPC, subredes, rutas, EC2 y Security Groups; revisión de la evidencia disponible.",
+      "result": "La Elastic IP mitiga la rotación del endpoint público mientras se conserve asignada. 100.48.223.207 permanece solo como registro histórico. Evidencias: EVID-52 y EVID-53.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-03",
+          "EVID-04",
+          "EVID-05",
+          "EVID-07",
+          "EVID-16",
+          "EVID-30",
+          "EVID-31",
+          "EVID-32",
+          "EVID-33",
+          "EVID-17",
+          "EVID-47",
+          "EVID-49",
+          "EVID-50",
+          "EVID-51",
+          "EVID-52",
+          "EVID-53"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "LOG-HARDENING",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "date": "2026-12-09",
+      "time": "",
+      "role": "administración",
+      "title": "Hardening y auditoría",
+      "description": "Tras el reinicio se recuperó SSH con clave ED25519 y TOTP en ambos servidores. El cambio de identidad de BD-05 fue comprobado sin deshabilitar StrictHostKeyChecking. MySQL y auditd quedaron activos.",
+      "component": "Ubuntu 24.04.5 LTS",
+      "procedure": "Configuración declarada y comprobaciones P5–P7; no se adjuntan capturas específicas de todas las directivas.",
+      "result": "SHOW GRANTS comprobó revocación de UPDATE(password_hash) y privilegios mínimos de hydrosense_app@10.5.1.146. Referencia: EVID-46.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-06",
+          "EVID-12",
+          "EVID-13",
+          "EVID-19",
+          "EVID-20",
+          "EVID-21",
+          "EVID-22",
+          "EVID-23",
+          "EVID-24",
+          "EVID-34",
+          "EVID-35",
+          "EVID-36",
+          "EVID-37",
+          "EVID-38",
+          "EVID-39",
+          "EVID-40",
+          "EVID-41",
+          "EVID-42",
+          "EVID-43",
+          "EVID-07",
+          "EVID-08",
+          "EVID-09",
+          "EVID-25",
+          "EVID-26",
+          "EVID-27",
+          "EVID-28",
+          "EVID-46"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "LOG-BACKUP",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "date": "2026-12-09",
+      "time": "",
+      "role": "administración",
+      "title": "Respaldos cifrados y restauración",
+      "description": "Se recuperó y montó el LUKS original; MySQL, auditd y cron quedaron activos. Se conservó el respaldo anterior y se generó ti3062_05_20261210_005855.sql.gz de 1,6 KB; fecha del servidor UTC.",
+      "component": "bd-05 / MySQL",
+      "procedure": "Ejecución declarada de respaldo manual, restauración y prueba P8.",
+      "result": "Tres snapshots EBS completados al 100 %. La recuperación posterior al reinicio evidencia continuidad; RNF-08 permanece fuera de esta verificación.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-10",
+          "EVID-11",
+          "EVID-12",
+          "EVID-13",
+          "EVID-14",
+          "EVID-15",
+          "EVID-48"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "LOG-TOPOLOGY",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "date": "2026-12-09",
+      "time": "",
+      "role": "administración",
+      "title": "Cierre técnico de infraestructura y documentación",
+      "description": "Cierre actualizado con recuperación posterior al reinicio, endpoint vigente, P2 complementada, rutas/NAT, privilegios SQL mínimos, snapshots completos y pendiente de rendimiento.",
+      "component": "AWS / documentación",
+      "procedure": "Revisión cruzada de implementación, código, modelo y evidencias existentes.",
+      "result": "RNF-08 sigue no verificado; el script respeta rate limiting y espera 900 segundos cuando no hay Retry-After.",
+      "relationships": {
+        "taskIds": [
+          "T15",
+          "T16",
+          "T17",
+          "T20"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "evidenceIds": [
+          "EVID-03",
+          "EVID-04",
+          "EVID-05",
+          "EVID-07",
+          "EVID-08",
+          "EVID-17",
+          "EVID-18",
+          "EVID-30",
+          "EVID-44",
+          "EVID-45",
+          "EVID-46",
+          "EVID-47",
+          "EVID-48",
+          "EVID-49",
+          "EVID-50",
+          "EVID-51",
+          "EVID-52",
+          "EVID-53"
+        ]
+      }
+    }
+  ],
+  "evidence": [
+    {
+      "id": "EVID-01",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_01_Estimacion_EC2.png",
+      "description": "Estimación AWS de instancias EC2.",
+      "fileName": "AWS_01_Estimacion_EC2.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_01_Estimacion_EC2.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T04"
+        ],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-02",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_02_Estimacion_Final.png",
+      "description": "Estimación final AWS disponible en la carpeta de evidencias.",
+      "fileName": "AWS_02_Estimacion_Final.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_02_Estimacion_Final.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T04"
+        ],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-03",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_03_VPC.png",
+      "description": "Topología VPC-05 y segmentación de subredes.",
+      "fileName": "AWS_03_VPC.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_03_VPC.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T14"
+        ],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [
+          "TEST-P2",
+          "TEST-P4"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-04",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_08_SG_Web.png",
+      "description": "Reglas del Security Group web-sg-05.",
+      "fileName": "AWS_08_SG_Web.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_08_SG_Web.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T14",
+          "T15"
+        ],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-05",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_09_SG_BD.png",
+      "description": "Reglas del Security Group bd-seg-05.",
+      "fileName": "AWS_09_SG_BD.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_09_SG_BD.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T14",
+          "T15"
+        ],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [
+          "TEST-P2"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-06",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_15_Conexion_SSH_BD_Bastion.png",
+      "description": "Conexión administrativa hacia bd-05 mediante el canal disponible.",
+      "fileName": "AWS_15_Conexion_SSH_BD_Bastion.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_15_Conexion_SSH_BD_Bastion.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T15",
+          "T16"
+        ],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03"
+        ],
+        "testIds": [
+          "TEST-P5",
+          "TEST-P6"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-07",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_20_Conectividad_MySQL.png",
+      "description": "Conectividad MySQL entre web-05 y bd-05.",
+      "fileName": "AWS_20_Conectividad_MySQL.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_20_Conectividad_MySQL.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T15",
+          "T18"
+        ],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "testIds": [
+          "TEST-P3",
+          "TEST-P4"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-08",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_21_Conexion_MySQL_TLS.png",
+      "description": "Conexión MySQL mediante TLS.",
+      "fileName": "AWS_21_Conexion_MySQL_TLS.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_21_Conexion_MySQL_TLS.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T15",
+          "T18"
+        ],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "testIds": [
+          "TEST-P3"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-09",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_25_Login.png",
+      "description": "Acceso a HydroSense Lite.",
+      "fileName": "AWS_25_Login.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_25_Login.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T13",
+          "T18"
+        ],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02"
+        ],
+        "testIds": [
+          "TEST-P1"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-10",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_26_Registro_Consumo.png",
+      "description": "Registro de consumo en HydroSense Lite.",
+      "fileName": "AWS_26_Registro_Consumo.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_26_Registro_Consumo.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T13",
+          "T18"
+        ],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [
+          "TEST-P1"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-11",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_27_Rol_Consulta.png",
+      "description": "Consulta con rol de solo lectura.",
+      "fileName": "AWS_27_Rol_Consulta.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_27_Rol_Consulta.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T13",
+          "T18"
+        ],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [
+          "TEST-P1"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-12",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_29_Usuarios_Grupos_Web.png",
+      "description": "Usuarios y grupos configurados en web-05.",
+      "fileName": "AWS_29_Usuarios_Grupos_Web.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_29_Usuarios_Grupos_Web.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16"
+        ],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01"
+        ],
+        "testIds": [
+          "TEST-P7"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-13",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_30_Usuarios_Grupos_BD.png",
+      "description": "Usuarios y grupos configurados en bd-05.",
+      "fileName": "AWS_30_Usuarios_Grupos_BD.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_30_Usuarios_Grupos_BD.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16"
+        ],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01"
+        ],
+        "testIds": [
+          "TEST-P7"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-14",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "AWS_Estimacion_Final.pdf",
+      "description": "Documento de estimación AWS disponible.",
+      "fileName": "AWS_Estimacion_Final.pdf",
+      "mediaType": "application/pdf",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/AWS_Estimacion_Final.pdf",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T04"
+        ],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-15",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "GOOGLECLOUD_01_Estimacion_Final.png",
+      "description": "Estimación alternativa de Google Cloud.",
+      "fileName": "GOOGLECLOUD_01_Estimacion_Final.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/GOOGLECLOUD_01_Estimacion_Final.png",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T04"
+        ],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-16",
+      "title": "Estado operativo de MySQL en bd-05",
+      "description": "Captura de verificación del servicio MySQL activo y del hostname de la instancia de base de datos. Sustenta la disponibilidad del componente y la trazabilidad de la prueba P3.",
+      "fileName": "CIERRE_01_BD_MySQL_activo.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_01_BD_MySQL_activo.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G13"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T15",
+          "T18"
+        ],
+        "requirementIds": [
+          "48400154-a1d4-42b0-b6dc-df1053571c04",
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "testIds": [
+          "TEST-P3"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-17",
+      "title": "Respuesta HTTPS 200 y cabeceras de seguridad",
+      "description": "Captura de acceso HTTPS exitoso desde WEB, con respuesta HTTP 200 y cabeceras observables. La dirección pública se conserva únicamente como referencia histórica.",
+      "fileName": "CIERRE_02_WEB_HTTPS_200_cabeceras.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_02_WEB_HTTPS_200_cabeceras.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G13",
+        "G14"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T13",
+          "T18"
+        ],
+        "requirementIds": [
+          "07599428-2af0-4c71-afeb-98c11ab11972",
+          "71599fa6-3635-4f3a-8f36-35a466d7cd0f",
+          "2cddd02d-874d-477e-9c87-80185a4474e7",
+          "48400154-a1d4-42b0-b6dc-df1053571c04"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "testIds": [
+          "TEST-P1"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-18",
+      "title": "Publicación del sistema de gestión en Cloudflare Pages",
+      "description": "Registro visual de la publicación exitosa del sistema de gestión, utilizado para documentar disponibilidad del portal de trazabilidad y cierre documental.",
+      "fileName": "CIERRE_03_Cloudflare_publicacion_exitosa.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_03_Cloudflare_publicacion_exitosa.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G13",
+        "G16"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T12",
+          "T20"
+        ],
+        "requirementIds": [],
+        "controlIds": [],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-19",
+      "title": "Hallazgo histórico: UFW inactivo en bd-05",
+      "description": "Captura histórica del estado previo a la corrección, donde UFW aparece inactivo y sin reglas. Se conserva para evidenciar la desviación y la acción correctiva; no representa la configuración definitiva.",
+      "fileName": "CIERRE_04_Hallazgo_BD_UFW_inactivo_sin_reglas.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_04_Hallazgo_BD_UFW_inactivo_sin_reglas.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G19"
+      ],
+      "capturedState": "histórica - configuración incompleta previa a corrección",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce",
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4",
+          "e0312434-3c59-429a-a9d5-8ae46f65f933"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07"
+        ],
+        "testIds": [
+          "TEST-P7"
+        ],
+        "findingIds": [
+          "F-11"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-20",
+      "title": "Hallazgo histórico: UFW inactivo en web-05",
+      "description": "Captura histórica del estado previo a la corrección, donde UFW aparece inactivo y sin reglas. Documenta el hallazgo de endurecimiento antes de aplicar la configuración final.",
+      "fileName": "CIERRE_05_Hallazgo_WEB_UFW_inactivo_sin_reglas.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_05_Hallazgo_WEB_UFW_inactivo_sin_reglas.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G19"
+      ],
+      "capturedState": "histórica - configuración incompleta previa a corrección",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce",
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4",
+          "e0312434-3c59-429a-a9d5-8ae46f65f933"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07"
+        ],
+        "testIds": [
+          "TEST-P7"
+        ],
+        "findingIds": [
+          "F-11"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-21",
+      "title": "Firewall UFW activo y restringido en web-05",
+      "description": "Captura de la configuración efectiva del firewall del servidor web, con política restrictiva y servicios públicos limitados a HTTP/HTTPS; el acceso SSH queda acotado al origen administrativo.",
+      "fileName": "CIERRE_06_WEB_UFW_activo.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_06_WEB_UFW_activo.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G14",
+        "G16"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce",
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [
+          "TEST-P4"
+        ],
+        "findingIds": [
+          "F-11"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-22",
+      "title": "Firewall UFW activo y segmentado en bd-05",
+      "description": "Captura de la configuración efectiva del firewall de base de datos, con denegación por defecto y autorización de SSH/MySQL únicamente desde WEB.",
+      "fileName": "CIERRE_07_BD_UFW_activo.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_07_BD_UFW_activo.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G14",
+        "G16"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce",
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [
+          "TEST-P4"
+        ],
+        "findingIds": [
+          "F-11"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-23",
+      "title": "Reglas auditd activas en web-05",
+      "description": "Listado visual de seis reglas auditd activas sobre eventos de identidad, privilegios y configuración crítica del servidor web.",
+      "fileName": "CIERRE_08_WEB_auditd_seis_reglas.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_08_WEB_auditd_seis_reglas.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G14",
+        "G16"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "e0312434-3c59-429a-a9d5-8ae46f65f933"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07"
+        ],
+        "testIds": [
+          "TEST-P7"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-24",
+      "title": "Reglas auditd activas en bd-05",
+      "description": "Listado visual de seis reglas auditd activas en la base de datos, reforzando la trazabilidad de operaciones administrativas y modificaciones sensibles.",
+      "fileName": "CIERRE_09_BD_auditd_seis_reglas.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_09_BD_auditd_seis_reglas.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G14",
+        "G16"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "e0312434-3c59-429a-a9d5-8ae46f65f933"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07"
+        ],
+        "testIds": [
+          "TEST-P7"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-25",
+      "title": "Volumen LUKS2 montado en /respaldos",
+      "description": "Captura técnica de la configuración del volumen cifrado y su montaje en /respaldos. La advertencia visual de memoria se mantiene como observación del entorno y no como secreto.",
+      "fileName": "CIERRE_10_BD_LUKS_configuracion_montaje.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_10_BD_LUKS_configuracion_montaje.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G14",
+        "G15",
+        "G16"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T17",
+          "T18"
+        ],
+        "requirementIds": [
+          "baaaaece-2d27-49a1-beab-9d842fb5c7fa",
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06"
+        ],
+        "testIds": [
+          "TEST-P8"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-26",
+      "title": "Cron de respaldo y archivo generado",
+      "description": "Evidencia de la existencia del cron y de un archivo de respaldo en el volumen cifrado. No demuestra por sí sola la ejecución programada ni la completitud de snapshots.",
+      "fileName": "CIERRE_11_BD_cron_y_respaldo.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_11_BD_cron_y_respaldo.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G15",
+        "G16"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T17"
+        ],
+        "requirementIds": [
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08"
+        ],
+        "testIds": [],
+        "findingIds": [
+          "F-01",
+          "F-02"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-27",
+      "title": "Restauración de base de datos y comparación de conteos",
+      "description": "Comparación académica entre la base original y la restaurada: dos usuarios, dos departamentos y tres lecturas, sin afirmar más allá de los conteos observados.",
+      "fileName": "CIERRE_12_BD_restauracion_conteos.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_12_BD_restauracion_conteos.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G15",
+        "G16"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T17",
+          "T18"
+        ],
+        "requirementIds": [
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "testIds": [
+          "TEST-P8"
+        ],
+        "findingIds": [
+          "F-02"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-28",
+      "title": "Reapertura controlada del volumen LUKS2",
+      "description": "Captura de desbloqueo, reapertura y acceso controlado al respaldo después de la prueba de cierre, vinculada con la recuperación operativa.",
+      "fileName": "CIERRE_13_BD_LUKS_reapertura.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_13_BD_LUKS_reapertura.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G15",
+        "G16"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T17",
+          "T18"
+        ],
+        "requirementIds": [
+          "baaaaece-2d27-49a1-beab-9d842fb5c7fa",
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "testIds": [
+          "TEST-P8"
+        ],
+        "findingIds": [
+          "F-02"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-29",
+      "title": "P8: volumen LUKS2 cerrado e ilegible",
+      "description": "Captura de la condición de seguridad en reposo: mapper inactivo y montaje directo fallido con el volumen cerrado. Constituye respaldo visual de P8.",
+      "fileName": "CIERRE_14_P8_LUKS_cerrado.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_14_P8_LUKS_cerrado.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G17",
+        "G18"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T17",
+          "T18"
+        ],
+        "requirementIds": [
+          "baaaaece-2d27-49a1-beab-9d842fb5c7fa",
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06"
+        ],
+        "testIds": [
+          "TEST-P8"
+        ],
+        "findingIds": [
+          "F-02",
+          "F-10"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-30",
+      "title": "Ruta privada observada en edición documental",
+      "description": "Pantalla de edición que muestra la ruta privada utilizada para documentar el cierre. No demuestra por sí sola que NAT haya sido eliminado definitivamente ni que el cambio se haya guardado.",
+      "fileName": "CIERRE_15_Ruta_privada_solo_local_edicion.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_15_Ruta_privada_solo_local_edicion.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G14",
+        "G16"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T14",
+          "T17",
+          "T18"
+        ],
+        "requirementIds": [
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4",
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08"
+        ],
+        "testIds": [
+          "TEST-P2",
+          "TEST-P4"
+        ],
+        "findingIds": [
+          "F-01",
+          "F-03",
+          "F-12"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-31",
+      "title": "P4: resolución DNS sin salida desde bd-05",
+      "description": "Captura del agotamiento de tiempo al intentar resolver o alcanzar un destino externo desde la base de datos, como evidencia parcial de aislamiento.",
+      "fileName": "CIERRE_16_P4_BD_timeout_DNS.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_16_P4_BD_timeout_DNS.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G17",
+        "G18"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T18"
+        ],
+        "requirementIds": [
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [
+          "TEST-P4"
+        ],
+        "findingIds": [
+          "F-03"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-32",
+      "title": "P3/P4: MySQL autorizado y HTTPS operativo",
+      "description": "Captura conjunta de conectividad MySQL autorizada entre WEB y BD y respuesta HTTPS 200. La IP visible se conserva como dato histórico.",
+      "fileName": "CIERRE_17_P4_WEB_MySQL_HTTPS_operativos.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_17_P4_WEB_MySQL_HTTPS_operativos.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G17",
+        "G18"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T13",
+          "T15",
+          "T18"
+        ],
+        "requirementIds": [
+          "07599428-2af0-4c71-afeb-98c11ab11972",
+          "71599fa6-3635-4f3a-8f36-35a466d7cd0f",
+          "2cddd02d-874d-477e-9c87-80185a4474e7",
+          "48400154-a1d4-42b0-b6dc-df1053571c04",
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "testIds": [
+          "TEST-P3",
+          "TEST-P4"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-33",
+      "title": "P4: conexión externa directa agotada",
+      "description": "Captura del timeout TCP hacia un destino externo desde bd-05, utilizada como respaldo visual parcial de la ausencia de salida directa.",
+      "fileName": "CIERRE_18_P4_BD_timeout_IP_directa.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_18_P4_BD_timeout_IP_directa.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G17",
+        "G18"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T18"
+        ],
+        "requirementIds": [
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [
+          "TEST-P4"
+        ],
+        "findingIds": [
+          "F-03"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-34",
+      "title": "Hallazgo histórico: SSH web sin endurecimiento final",
+      "description": "Captura histórica de la configuración SSH previa a la corrección. Se utiliza para documentar la desviación y no como prueba del estado final.",
+      "fileName": "CIERRE_19_Hallazgo_WEB_SSH_previo.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_19_Hallazgo_WEB_SSH_previo.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G19"
+      ],
+      "capturedState": "histórica - configuración incompleta previa a corrección",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "4c081228-234a-409a-9637-9f87f4c6fb8c"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03"
+        ],
+        "testIds": [
+          "TEST-P5",
+          "TEST-P6"
+        ],
+        "findingIds": [
+          "F-11"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-35",
+      "title": "Hallazgo histórico: SSH BD con TOTP pendiente",
+      "description": "Captura histórica del estado previo de SSH en bd-05, donde el endurecimiento y TOTP aún estaban pendientes. No representa la configuración definitiva.",
+      "fileName": "CIERRE_20_Hallazgo_BD_SSH_previo.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_20_Hallazgo_BD_SSH_previo.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G19"
+      ],
+      "capturedState": "histórica - configuración incompleta previa a corrección",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "4c081228-234a-409a-9637-9f87f4c6fb8c"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03"
+        ],
+        "testIds": [
+          "TEST-P5",
+          "TEST-P6"
+        ],
+        "findingIds": [
+          "F-11"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-36",
+      "title": "P6: clave SSH sola rechazada en web-05",
+      "description": "Evidencia de rechazo del acceso administrativo cuando se presenta únicamente la clave, demostrando la exigencia del segundo factor TOTP.",
+      "fileName": "CIERRE_21_P6_WEB_clave_sin_TOTP_rechazada.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_21_P6_WEB_clave_sin_TOTP_rechazada.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G17",
+        "G18"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "4c081228-234a-409a-9637-9f87f4c6fb8c"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03"
+        ],
+        "testIds": [
+          "TEST-P6"
+        ],
+        "findingIds": [
+          "F-09"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-37",
+      "title": "P6: clave SSH sola rechazada en bd-05",
+      "description": "Evidencia de rechazo de la clave sin TOTP al acceder mediante el bastión histórico hacia bd-05.",
+      "fileName": "CIERRE_22_P6_BD_clave_sin_TOTP_rechazada.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_22_P6_BD_clave_sin_TOTP_rechazada.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G17",
+        "G18"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "4c081228-234a-409a-9637-9f87f4c6fb8c"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03"
+        ],
+        "testIds": [
+          "TEST-P6"
+        ],
+        "findingIds": [
+          "F-09"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-38",
+      "title": "P5: root y contraseña rechazados en web-05",
+      "description": "Captura de los rechazos de SSH como root y mediante contraseña, conforme al endurecimiento administrativo aplicado.",
+      "fileName": "CIERRE_23_P5_WEB_root_password_rechazados.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_23_P5_WEB_root_password_rechazados.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G17",
+        "G18"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "4c081228-234a-409a-9637-9f87f4c6fb8c"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02"
+        ],
+        "testIds": [
+          "TEST-P5"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-39",
+      "title": "P7: sudo denegado y journal registrado en web-05",
+      "description": "Evidencia de rechazo de una elevación no autorizada y de su registro en journal, vinculando mínimo privilegio con trazabilidad.",
+      "fileName": "CIERRE_24_P7_WEB_sudo_denegado_journal.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_24_P7_WEB_sudo_denegado_journal.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G17",
+        "G18"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce",
+          "e0312434-3c59-429a-a9d5-8ae46f65f933"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07"
+        ],
+        "testIds": [
+          "TEST-P7"
+        ],
+        "findingIds": [
+          "F-08"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-40",
+      "title": "P7: sudo denegado y auditd registrado en bd-05",
+      "description": "Evidencia de rechazo de sudo para dev05 y de los registros journal/auditd generados en la base de datos.",
+      "fileName": "CIERRE_25_P7_BD_sudo_denegado_audit.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_25_P7_BD_sudo_denegado_audit.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G17",
+        "G18"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce",
+          "e0312434-3c59-429a-a9d5-8ae46f65f933"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07"
+        ],
+        "testIds": [
+          "TEST-P7"
+        ],
+        "findingIds": [
+          "F-08"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-41",
+      "title": "Sudo autorizado para admin05 en bd-05",
+      "description": "Captura que demuestra la separación de funciones: admin05 obtiene privilegio mediante sudo conforme a su rol, mientras dev05 permanece restringido.",
+      "fileName": "CIERRE_26_BD_admin_sudo_autorizado.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_26_BD_admin_sudo_autorizado.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G18"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01"
+        ],
+        "testIds": [
+          "TEST-P7"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-42",
+      "title": "Configuración SSH efectiva final en web-05",
+      "description": "Captura de las directivas SSH efectivas después de la corrección: acceso administrativo endurecido, sin root directo ni contraseña y con MFA.",
+      "fileName": "CIERRE_27_WEB_SSH_configuracion_efectiva.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_27_WEB_SSH_configuracion_efectiva.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G14",
+        "G18"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "4c081228-234a-409a-9637-9f87f4c6fb8c"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03"
+        ],
+        "testIds": [
+          "TEST-P5",
+          "TEST-P6"
+        ],
+        "findingIds": [
+          "F-09",
+          "F-11"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-43",
+      "title": "Configuración SSH efectiva final en bd-05",
+      "description": "Captura de las directivas SSH efectivas finales en bd-05, diferenciada de la configuración histórica y vinculada con P5/P6.",
+      "fileName": "CIERRE_28_BD_SSH_configuracion_efectiva.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_28_BD_SSH_configuracion_efectiva.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G14",
+        "G18"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "4c081228-234a-409a-9637-9f87f4c6fb8c"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03"
+        ],
+        "testIds": [
+          "TEST-P5",
+          "TEST-P6"
+        ],
+        "findingIds": [
+          "F-09",
+          "F-11"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-44",
+      "title": "P1: registros de consumo persistidos",
+      "description": "Captura de la tabla de consumos visible después de la operación, usada para demostrar persistencia y consulta de información hídrica.",
+      "fileName": "CIERRE_29_P1_registros_consumo.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_29_P1_registros_consumo.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G17"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T13",
+          "T18"
+        ],
+        "requirementIds": [
+          "1538c377-ea83-4570-b22f-8e0eca9bef37",
+          "71599fa6-3635-4f3a-8f36-35a466d7cd0f",
+          "2cddd02d-874d-477e-9c87-80185a4474e7"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01"
+        ],
+        "testIds": [
+          "TEST-P1"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-45",
+      "title": "P1: smoke test de integración exitoso",
+      "description": "Captura del smoke test que confirma persistencia, filtros, totales y consulta sin escritura para el rol de solo lectura.",
+      "fileName": "CIERRE_30_P1_smoke_integracion_exitoso.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_30_P1_smoke_integracion_exitoso.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G17",
+        "G18"
+      ],
+      "capturedState": "definitiva o comprobación de cierre según el alcance descrito",
+      "securityReview": "Revisión documental de la captura: no se incorporan secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T13",
+          "T18"
+        ],
+        "requirementIds": [
+          "07599428-2af0-4c71-afeb-98c11ab11972",
+          "7da0da5a-650e-406b-b3a7-4388171d8686",
+          "1538c377-ea83-4570-b22f-8e0eca9bef37",
+          "71599fa6-3635-4f3a-8f36-35a466d7cd0f",
+          "2cddd02d-874d-477e-9c87-80185a4474e7",
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01"
+        ],
+        "testIds": [
+          "TEST-P1"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-46",
+      "title": "Privilegios definitivos de hydrosense_app en MySQL",
+      "description": "SHOW GRANTS confirma hydrosense_app@10.5.1.146: SELECT sobre app_users y SELECT/INSERT sobre departments y readings; documenta la revocación de UPDATE(password_hash).",
+      "fileName": "CIERRE_31_MySQL_Privilegios_Definitivos.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_31_MySQL_Privilegios_Definitivos.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G14",
+        "G16",
+        "G18",
+        "G20"
+      ],
+      "capturedState": "definitiva - recuperación operativa del laboratorio 2026-12-09",
+      "securityReview": "Revisión visual sin secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18",
+          "T20"
+        ],
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01"
+        ],
+        "testIds": [
+          "TEST-P1"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-47",
+      "title": "P2: Nmap externo sobre WEB-05",
+      "description": "Nmap 7.80 contra 100.48.223.207: 22, 80 y 443 abiertos; 3306 filtrado. Corresponde a WEB-05 y complementa, sin sustituir, la evidencia de aislamiento de BD-05.",
+      "fileName": "CIERRE_35_P2_Escaneo_Nmap_Externo.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/CIERRE_35_P2_Escaneo_Nmap_Externo.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G14",
+        "G17",
+        "G18",
+        "G20"
+      ],
+      "capturedState": "definitiva - recuperación operativa del laboratorio 2026-12-09",
+      "securityReview": "Revisión visual sin secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T14",
+          "T18",
+          "T20"
+        ],
+        "requirementIds": [
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [
+          "TEST-P2"
+        ],
+        "findingIds": [
+          "F-03"
+        ],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-48",
+      "title": "Snapshots EBS completados al 100 %",
+      "description": "La consola AWS muestra snapshots de web-05, respaldos-05 y bd-05 completados al 100 %.",
+      "fileName": "Captura de pantalla 2026-12-09 220148.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/Captura%20de%20pantalla%202026-12-09%20220148.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G15",
+        "G16",
+        "G20"
+      ],
+      "capturedState": "definitiva - recuperación operativa del laboratorio 2026-12-09",
+      "securityReview": "Revisión visual sin secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T17",
+          "T20"
+        ],
+        "requirementIds": [
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-49",
+      "title": "Inventario de tablas de rutas VPC-05",
+      "description": "La consola AWS muestra la tabla privada VPC-05-rtb-private-1-us-east-1a.",
+      "fileName": "Captura de pantalla 2026-12-09 220235.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/Captura%20de%20pantalla%202026-12-09%20220235.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G14",
+        "G16",
+        "G20"
+      ],
+      "capturedState": "definitiva - recuperación operativa del laboratorio 2026-12-09",
+      "securityReview": "Revisión visual sin secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T14",
+          "T20"
+        ],
+        "requirementIds": [
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-50",
+      "title": "Ruta privada local única 10.5.0.0/16",
+      "description": "La tabla privada contiene únicamente la ruta local 10.5.0.0/16 activa y no muestra salida externa.",
+      "fileName": "Captura de pantalla 2026-12-09 220300.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/Captura%20de%20pantalla%202026-12-09%20220300.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G14",
+        "G17",
+        "G18",
+        "G20"
+      ],
+      "capturedState": "definitiva - recuperación operativa del laboratorio 2026-12-09",
+      "securityReview": "Revisión visual sin secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T14",
+          "T18",
+          "T20"
+        ],
+        "requirementIds": [
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [
+          "TEST-P4"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-51",
+      "title": "Ausencia de NAT Gateway",
+      "description": "La consola AWS no encuentra gateways NAT en la región revisada; se registra como comprobación del estudiante.",
+      "fileName": "Captura de pantalla 2026-12-09 220342.png",
+      "mediaType": "image/png",
+      "url": "https://github.com/vidadev127/ti3062-05/blob/main/evidencias/Captura%20de%20pantalla%202026-12-09%20220342.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G14",
+        "G16",
+        "G20"
+      ],
+      "capturedState": "definitiva - recuperación operativa del laboratorio 2026-12-09",
+      "securityReview": "Revisión visual sin secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T14",
+          "T20"
+        ],
+        "requirementIds": [
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-52",
+      "title": "Elastic IP y certificado HTTPS actualizados",
+      "description": "Certbot actualiza el certificado para 32.193.192.115 y Nginx valida su configuracion; 100.48.223.207 queda como IP historica.",
+      "fileName": "CIERRE_52_Elastic_IP_Asociada.png",
+      "mediaType": "image/png",
+      "url": "evidencias/CIERRE_52_Elastic_IP_Asociada.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G15",
+        "G21",
+        "G23",
+        "G24"
+      ],
+      "capturedState": "definitiva - Elastic IP implementada el 2026-12-09 a las 22:42 America/Santiago",
+      "securityReview": "Revisión visual sin secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T14",
+          "T15",
+          "T20"
+        ],
+        "requirementIds": [
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "improvementActionIds": [],
+        "riskIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "EVID-53",
+      "title": "HTTPS 200 en la Elastic IP vigente",
+      "description": "Validacion externa desde Windows contra https://32.193.192.115/login: HTTP 200 OK con TLS activo.",
+      "fileName": "CIERRE_54_HTTPS_IP_Elastica.png",
+      "mediaType": "image/png",
+      "url": "evidencias/CIERRE_54_HTTPS_IP_Elastica.png",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "indicatorCodes": [
+        "G15",
+        "G21",
+        "G23",
+        "G24"
+      ],
+      "capturedState": "definitiva - Elastic IP implementada el 2026-12-09 a las 22:42 America/Santiago",
+      "securityReview": "Revisión visual sin secretos, credenciales, claves privadas, cookies, hashes ni códigos TOTP.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T15",
+          "T18",
+          "T20"
+        ],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "testIds": [
+          "TEST-P1"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "improvementActionIds": [],
+        "riskIds": [],
+        "linkedRecordIds": []
+      }
+    }
+  ],
+  "technicalTests": [
+    {
+      "id": "TEST-P1",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "code": "P1",
+      "title": "Acceso exterior a HydroSense Lite",
+      "date": "",
+      "status": "aprobada",
+      "objective": "Comprobar smoke test HTTP + MySQL real: administrador registra departamento y lecturas; usuario consulta recupera datos y no puede escribir.",
+      "command": "HTTPS a https://32.193.192.115; flujo de login, registro, consulta/filtros/totales y solicitud de escritura desde consulta.",
+      "expectedResult": "Datos persistidos, filtros y totales correctos; intento de escritura devuelve HTTP 403.",
+      "actualResult": "P1 exitosa: flujo administrativo y consulta recuperaron datos persistidos; filtros y totales funcionaron y la escritura desde consulta devolvió HTTP 403.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T18"
+        ],
+        "requirementIds": [
+          "07599428-2af0-4c71-afeb-98c11ab11972",
+          "7da0da5a-650e-406b-b3a7-4388171d8686",
+          "ffce046f-969b-4e4d-858b-06fa36ca5fcc",
+          "1538c377-ea83-4570-b22f-8e0eca9bef37",
+          "71599fa6-3635-4f3a-8f36-35a466d7cd0f",
+          "2cddd02d-874d-477e-9c87-80185a4474e7",
+          "48400154-a1d4-42b0-b6dc-df1053571c04"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-09",
+          "EVID-10",
+          "EVID-11",
+          "EVID-17",
+          "EVID-44",
+          "EVID-45",
+          "EVID-46",
+          "EVID-53"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "TEST-P2",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "code": "P2",
+      "title": "Aislamiento de la base de datos desde el exterior",
+      "date": "",
+      "status": "aprobada",
+      "objective": "Comprobar que bd-05 no esté expuesta directamente a Internet.",
+      "command": "Desde Windows: Nmap 7.80 -Pn -sT -p 22,80,443,3306 --reason 100.48.223.207; correlacionar con BD-05 privada, SG y tabla de rutas.",
+      "expectedResult": "Sin IPv4 pública ni DNS público; subred privada y SG restringido.",
+      "actualResult": "P2 complementada: Nmap sobre WEB-05 observó 22/80/443 abiertos y 3306 filtrado. No prueba por sí solo BD-05; se complementa con BD-05 sin IP pública, SG restrictivo y ruta privada única 10.5.0.0/16.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T18"
+        ],
+        "requirementIds": [
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-03",
+          "EVID-05",
+          "EVID-30",
+          "EVID-31",
+          "EVID-33",
+          "EVID-47",
+          "EVID-49",
+          "EVID-50",
+          "EVID-51"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "partialEvidence": false
+    },
+    {
+      "id": "TEST-P3",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "code": "P3",
+      "title": "Acceso a BD desde web-05 con cuenta de aplicación",
+      "date": "",
+      "status": "aprobada",
+      "objective": "Verificar conexión TCP/SQL autorizada desde web-05 hacia bd-05.",
+      "command": "Desde web-05: conexión a 10.5.2.90:3306 y consulta SQL con hydrosense_app sobre TLS.",
+      "expectedResult": "TCP autorizado y consulta SQL exitosa mediante TLS.",
+      "actualResult": "P3 exitosa: conexión autorizada a 10.5.2.90:3306 y consulta SQL real exitosa mediante TLS.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T18"
+        ],
+        "requirementIds": [
+          "48400154-a1d4-42b0-b6dc-df1053571c04",
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-07",
+          "EVID-08",
+          "EVID-16",
+          "EVID-32"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "TEST-P4",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "code": "P4",
+      "title": "Ausencia de salida a Internet desde bd-05",
+      "date": "",
+      "status": "aprobada",
+      "objective": "Comprobar que bd-05 no conserve salida externa y que web-05 siga operativo.",
+      "command": "Desde bd-05: conexión a 1.1.1.1:443; desde web-05: acceso MySQL; HTTPS público.",
+      "expectedResult": "bd-05 falla por timeout; MySQL web→BD y HTTPS responden 200.",
+      "actualResult": "P4 respaldada por timeout desde BD-05, operación WEB/HTTPS y ruta privada con única ruta local 10.5.0.0/16; no se afirma salida externa. Referencia: EVID-50.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T18"
+        ],
+        "requirementIds": [
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-03",
+          "EVID-07",
+          "EVID-21",
+          "EVID-22",
+          "EVID-30",
+          "EVID-31",
+          "EVID-32",
+          "EVID-33",
+          "EVID-50",
+          "EVID-49"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "TEST-P5",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "code": "P5",
+      "title": "Rechazo de SSH con contraseña o como root",
+      "date": "",
+      "status": "aprobada",
+      "objective": "Verificar configuración SSH efectiva y rechazo de root/contraseña.",
+      "command": "Intentos SSH externos como root y con PasswordAuthentication hacia web-05; revisión efectiva en ambos servidores.",
+      "expectedResult": "Permiso denegado en ambos casos.",
+      "actualResult": "P5 exitosa: configuración efectiva verificada en ambos; intentos externos como root y con contraseña fueron rechazados en WEB.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T18"
+        ],
+        "requirementIds": [
+          "4c081228-234a-409a-9637-9f87f4c6fb8c"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-06",
+          "EVID-34",
+          "EVID-35",
+          "EVID-38",
+          "EVID-42",
+          "EVID-43"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "TEST-P6",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "code": "P6",
+      "title": "Rechazo de SSH administrativo sin TOTP",
+      "date": "",
+      "status": "aprobada",
+      "objective": "Comprobar que una clave pública sola no baste para administración.",
+      "command": "Intento de acceso administrativo usando solo clave pública.",
+      "expectedResult": "Permission denied (keyboard-interactive) en ambos servidores; MFA configurado.",
+      "actualResult": "P6 exitosa: acceso solo con clave pública rechazado en ambos servidores con Permission denied (keyboard-interactive); MFA configurado.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T18"
+        ],
+        "requirementIds": [
+          "4c081228-234a-409a-9637-9f87f4c6fb8c"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-06",
+          "EVID-34",
+          "EVID-35",
+          "EVID-36",
+          "EVID-37",
+          "EVID-42",
+          "EVID-43"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "TEST-P7",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "code": "P7",
+      "title": "Permisos sudo limitados y evento registrado en auditoría",
+      "date": "",
+      "status": "aprobada",
+      "objective": "Verificar mínimo privilegio y trazabilidad.",
+      "command": "Como dev05: sudo /usr/bin/id; revisar journalctl y auditd.",
+      "expectedResult": "Rechazo de sudo y evento registrado.",
+      "actualResult": "P7 exitosa: dev05 fue rechazado en ambos servidores; los eventos quedaron registrados en journalctl y auditd según las evidencias disponibles, sin captura específica anexada.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T18"
+        ],
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce",
+          "e0312434-3c59-429a-a9d5-8ae46f65f933"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-12",
+          "EVID-13",
+          "EVID-19",
+          "EVID-20",
+          "EVID-23",
+          "EVID-24",
+          "EVID-39",
+          "EVID-40",
+          "EVID-41"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "TEST-P8",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "code": "P8",
+      "title": "Protección de los datos con volumen LUKS cerrado",
+      "date": "",
+      "status": "aprobada",
+      "objective": "Verificar que el volumen cifrado no sea montable ni legible cerrado.",
+      "command": "Cerrar LUKS; comprobar /dev/mapper/respaldos05, dispositivo descifrado e intento de montaje directo.",
+      "expectedResult": "Mapper inactivo, dispositivo descifrado inexistente y montaje directo fallido.",
+      "actualResult": "P8 exitosa: se observaron exactamente esas tres condiciones; luego el volumen fue desbloqueado y montado nuevamente.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T18"
+        ],
+        "requirementIds": [
+          "baaaaece-2d27-49a1-beab-9d842fb5c7fa",
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-25",
+          "EVID-27",
+          "EVID-28",
+          "EVID-29"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    }
+  ],
+  "findings": [
+    {
+      "id": "F-01",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Evidencia incompleta de controles operativos",
+      "classification": "desviación",
+      "description": "La evidencia operativa fue completada para UFW, auditd, LUKS, restauración, SSH/TOTP, snapshots, rutas/NAT, Nmap y privilegios SQL. Se conserva como antecedente de la brecha documental original; RNF-08 permanece pendiente.",
+      "impact": "Reduce la auditabilidad documental, aunque los resultados operativos fueron declarados como ejecutados.",
+      "correction": "Se incorporaron únicamente archivos físicamente presentes y se actualizaron relaciones. La medición RNF-08 queda pendiente.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08"
+        ],
+        "testIds": [
+          "TEST-P2",
+          "TEST-P4",
+          "TEST-P7",
+          "TEST-P8"
+        ],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-26",
+          "EVID-30",
+          "EVID-25",
+          "EVID-27",
+          "EVID-28",
+          "EVID-29",
+          "EVID-31",
+          "EVID-32",
+          "EVID-33",
+          "EVID-34",
+          "EVID-35",
+          "EVID-36",
+          "EVID-37",
+          "EVID-38",
+          "EVID-39",
+          "EVID-40",
+          "EVID-41",
+          "EVID-42",
+          "EVID-43",
+          "EVID-44",
+          "EVID-45",
+          "EVID-47",
+          "EVID-46",
+          "EVID-48",
+          "EVID-49",
+          "EVID-50",
+          "EVID-51"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "F-02",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Dependencias operativas de recuperación",
+      "classification": "riesgo",
+      "description": "El respaldo depende del montaje de /respaldos y el volumen LUKS requiere desbloqueo manual después de reinicios.",
+      "impact": "Puede retrasar el respaldo o la recuperación y aumentar el RTO.",
+      "correction": "Se validó cierre/apertura y restauración; queda como riesgo residual implementar un procedimiento operativo controlado y alertas de montaje.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "testIds": [
+          "TEST-P8"
+        ],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-26",
+          "EVID-27",
+          "EVID-28",
+          "EVID-29",
+          "EVID-25"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "F-03",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "P2 complementada con Nmap externo",
+      "classification": "desviación",
+      "description": "Nmap 7.80 sobre WEB-05 muestra 3306 filtrado y complementa la evidencia específica de BD-05; no se interpreta como prueba directa de la instancia privada.",
+      "impact": "La afirmación de exposición externa tiene cobertura parcial.",
+      "correction": "P2 quedó aprobada con alcance separado para WEB-05 y BD-05.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [
+          "07599428-2af0-4c71-afeb-98c11ab11972",
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "testIds": [
+          "TEST-P2"
+        ],
+        "findingIds": [],
+        "evidenceIds": [
+          "EVID-03",
+          "EVID-05",
+          "EVID-30",
+          "EVID-31",
+          "EVID-33",
+          "EVID-47",
+          "EVID-49",
+          "EVID-50",
+          "EVID-51"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "F-04",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "PUBLIC_KEY_RETRIEVAL_NOT_ALLOWED en MySQL",
+      "classification": "falla",
+      "description": "La conexión MySQL no permitía recuperar la clave pública durante el primer intento.",
+      "observedBehavior": "La conexión MySQL no permitía recuperar la clave pública durante el primer intento.",
+      "verifiedCause": "Configuración inicial TLS/driver no habilitada para el intercambio requerido.",
+      "impact": "Impedía conectar la aplicación con BD.",
+      "correction": "Se abordó mediante configuración TLS explícita.",
+      "resultAfter": "La conexión SQL posterior funcionó mediante TLS.",
+      "relationships": {
+        "requirementIds": [
+          "48400154-a1d4-42b0-b6dc-df1053571c04"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "testIds": [
+          "TEST-P3"
+        ],
+        "evidenceIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "F-05",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "HANDSHAKE_SSL_ERROR por identidad del certificado",
+      "classification": "falla",
+      "description": "El handshake TLS fallaba al validar la identidad del certificado MySQL.",
+      "observedBehavior": "El handshake TLS fallaba al validar la identidad del certificado MySQL.",
+      "verifiedCause": "La identidad esperada no estaba correctamente configurada/verificada.",
+      "impact": "Impedía un canal confiable.",
+      "correction": "Se corrigieron identidad y CA, manteniendo verificación activa.",
+      "resultAfter": "P3 verificó SQL y TLS_AES_256_GCM_SHA384.",
+      "relationships": {
+        "requirementIds": [
+          "48400154-a1d4-42b0-b6dc-df1053571c04"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "testIds": [
+          "TEST-P3"
+        ],
+        "evidenceIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "F-06",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Cambio de IP pública EC2",
+      "classification": "desviación",
+      "description": "Al detener/iniciar el laboratorio cambió la IP pública de web-05.",
+      "observedBehavior": "Al detener/iniciar el laboratorio cambió la IP pública de web-05.",
+      "verifiedCause": "El entorno académico usa IP dinámica.",
+      "impact": "El certificado y URL anterior dejaron de corresponder.",
+      "correction": "Se emitió nuevo Lets Encrypt para 3.231.214.214.",
+      "resultAfter": "HTTPS respondió HTTP 200.",
+      "relationships": {
+        "requirementIds": [
+          "48400154-a1d4-42b0-b6dc-df1053571c04",
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "testIds": [
+          "TEST-P1",
+          "TEST-P4"
+        ],
+        "evidenceIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "F-07",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "HTTP 401 durante autenticación",
+      "classification": "falla",
+      "description": "El login devolvía HTTP 401 durante la validación.",
+      "observedBehavior": "El login devolvía HTTP 401 durante la validación.",
+      "verifiedCause": "Credenciales de prueba no sincronizadas con el hash.",
+      "impact": "Impedía smoke test.",
+      "correction": "Se restablecieron contraseñas mediante scrypt sin registrar secretos.",
+      "resultAfter": "P1 pasó con persistencia y autorización.",
+      "relationships": {
+        "requirementIds": [
+          "07599428-2af0-4c71-afeb-98c11ab11972"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02"
+        ],
+        "testIds": [
+          "TEST-P1"
+        ],
+        "evidenceIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "F-08",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Sudo no autorizado para dev05",
+      "classification": "comportamiento esperado",
+      "description": "dev05 ejecutó sudo /usr/bin/id y fue rechazado en ambos servidores.",
+      "observedBehavior": "dev05 ejecutó sudo /usr/bin/id y fue rechazado en ambos servidores.",
+      "verifiedCause": "Sudoers no concede ese permiso.",
+      "impact": "Evita elevación indebida.",
+      "correction": "Se mantuvieron sudoers y revisión journalctl/auditd.",
+      "resultAfter": "P7 confirmó rechazo y registro.",
+      "relationships": {
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce",
+          "e0312434-3c59-429a-a9d5-8ae46f65f933"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07"
+        ],
+        "testIds": [
+          "TEST-P7"
+        ],
+        "evidenceIds": [
+          "EVID-39",
+          "EVID-40",
+          "EVID-41"
+        ],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "F-09",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "SSH administrativo sin segundo factor",
+      "classification": "comportamiento esperado",
+      "description": "Clave pública sin TOTP fue rechazada con Permission denied (keyboard-interactive).",
+      "observedBehavior": "Clave pública sin TOTP fue rechazada con Permission denied (keyboard-interactive).",
+      "verifiedCause": "AuthenticationMethods exige segundo factor.",
+      "impact": "Una clave robada no basta.",
+      "correction": "Se mantuvo MFA TOTP y configuración efectiva.",
+      "resultAfter": "P6 confirmó rechazo.",
+      "relationships": {
+        "requirementIds": [
+          "4c081228-234a-409a-9637-9f87f4c6fb8c"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03"
+        ],
+        "testIds": [
+          "TEST-P6"
+        ],
+        "evidenceIds": [
+          "EVID-36",
+          "EVID-37",
+          "EVID-42",
+          "EVID-43"
+        ],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "F-10",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Volumen LUKS inaccesible cerrado",
+      "classification": "comportamiento esperado",
+      "description": "Mapper inactivo, dispositivo descifrado inexistente y montaje directo fallido.",
+      "observedBehavior": "Mapper inactivo, dispositivo descifrado inexistente y montaje directo fallido.",
+      "verifiedCause": "El volumen requiere desbloqueo LUKS2.",
+      "impact": "Protege respaldos, pero agrega dependencia operativa.",
+      "correction": "Se verificó cierre y posterior desbloqueo/montaje.",
+      "resultAfter": "P8 confirmó las tres condiciones.",
+      "relationships": {
+        "requirementIds": [
+          "baaaaece-2d27-49a1-beab-9d842fb5c7fa",
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08"
+        ],
+        "testIds": [
+          "TEST-P8"
+        ],
+        "evidenceIds": [
+          "EVID-29",
+          "EVID-28",
+          "EVID-25"
+        ],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "F-11",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Estados históricos de configuración incompleta",
+      "classification": "desviación",
+      "description": "Las capturas CIERRE_04, CIERRE_05, CIERRE_19 y CIERRE_20 muestran estados previos a la corrección de UFW y SSH/TOTP. Se conservan como evidencia causal y no deben interpretarse como configuración definitiva.",
+      "impact": "Permite explicar la corrección y evita confundir evidencia histórica con cumplimiento final.",
+      "correction": "Las capturas CIERRE_06, CIERRE_07, CIERRE_27 y CIERRE_28 documentan la configuración efectiva posterior; P5, P6 y P7 se mantienen vinculadas a los resultados observados.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T16",
+          "T18"
+        ],
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce",
+          "4c081228-234a-409a-9637-9f87f4c6fb8c",
+          "e0312434-3c59-429a-a9d5-8ae46f65f933"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07"
+        ],
+        "testIds": [
+          "TEST-P5",
+          "TEST-P6",
+          "TEST-P7"
+        ],
+        "evidenceIds": [
+          "EVID-19",
+          "EVID-20",
+          "EVID-21",
+          "EVID-22",
+          "EVID-23",
+          "EVID-24",
+          "EVID-36",
+          "EVID-37",
+          "EVID-38",
+          "EVID-39",
+          "EVID-40",
+          "EVID-41",
+          "EVID-42",
+          "EVID-43"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "F-12",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "RNF-08 pendiente tras bloqueo del limitador",
+      "classification": "desviación",
+      "description": "La primera ejecución recibió HTTP 429 durante autenticación. El script respeta 900 segundos y excluye preparación de sesiones; aún no existen métricas p95 <= 3000 ms.",
+      "impact": "La trazabilidad visual mejoró, pero esas afirmaciones no deben elevarse a cumplimiento verificado sin sus pruebas específicas.",
+      "correction": "Ejecutar cinco sesiones y 100 operaciones medidas; conservar 429 como hallazgo sin modificar límites.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T14",
+          "T17",
+          "T18",
+          "T20"
+        ],
+        "requirementIds": [
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4",
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08"
+        ],
+        "testIds": [
+          "TEST-P2"
+        ],
+        "evidenceIds": [
+          "EVID-30",
+          "EVID-31",
+          "EVID-33",
+          "EVID-25",
+          "EVID-26"
+        ],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    }
+  ],
+  "ciaAnalysis": [
+    {
+      "id": "CIA-C",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Confidencialidad",
+      "dimension": "Confidencialidad",
+      "description": "bd-05 no tiene IP pública; el SG de BD permite MySQL y SSH solo desde web-sg-05; SQL usa hydrosense_app con privilegios mínimos y TLS; respaldos usan LUKS2. Evidencias relacionadas: EVID-07, EVID-08, EVID-14, EVID-17, EVID-21, EVID-22, EVID-23, EVID-27, EVID-28. Privilegios SQL e aislamiento de BD-05 fueron comprobados tras la recuperación. Evidencias: EVID-46, EVID-47, EVID-50 y EVID-51.",
+      "impact": "Reduce exposición de datos y credenciales en tránsito y reposo.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "evidenceRefs": [
+        "EVID-07",
+        "EVID-08",
+        "EVID-14",
+        "EVID-17",
+        "EVID-21",
+        "EVID-22",
+        "EVID-23",
+        "EVID-27",
+        "EVID-28",
+        "EVID-46",
+        "EVID-47",
+        "EVID-49",
+        "EVID-50",
+        "EVID-51"
+      ]
+    },
+    {
+      "id": "CIA-I",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Integridad",
+      "dimension": "Integridad",
+      "description": "HydroSense Lite valida roles y devuelve HTTP 403 al intentar escribir desde consulta; TLS verifica identidad; auditd registra eventos administrativos; restauración conservó 2 usuarios, 2 departamentos y 3 lecturas. Evidencias relacionadas: EVID-12, EVID-13, EVID-24, EVID-25, EVID-26, EVID-44, EVID-45.",
+      "impact": "Protege modificaciones no autorizadas y permite comprobar consistencia tras restauración.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "evidenceRefs": [
+        "EVID-12",
+        "EVID-13",
+        "EVID-24",
+        "EVID-25",
+        "EVID-26",
+        "EVID-44",
+        "EVID-45"
+      ]
+    },
+    {
+      "id": "CIA-A",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Disponibilidad",
+      "dimension": "Disponibilidad",
+      "description": "La recuperación restauró LUKS, MySQL, auditd, cron y respaldos; tres snapshots EBS llegaron al 100 %. HTTPS respondió HTTP 200 en el endpoint vigente. RNF-08 sigue pendiente y la arquitectura continúa en una AZ. Evidencias: EVID-48 y EVID-50. La Elastic IP mejora la continuidad del endpoint; persisten la detención de AWS Academy, el certificado de ciclo corto y la AZ única. Evidencias: EVID-52 y EVID-53.",
+      "impact": "La recuperación es viable, pero una falla zonal o un reinicio sin desbloqueo puede interrumpir el servicio/respaldo.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "evidenceRefs": [
+        "EVID-48",
+        "EVID-50",
+        "EVID-52",
+        "EVID-53"
+      ]
+    }
+  ],
+  "residualRisks": [
+    {
+      "id": "R-01",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Dependencia de una zona de disponibilidad",
+      "description": "web-05 y bd-05 dependen de us-east-1a sin redundancia multi-AZ.",
+      "impact": "Una falla zonal puede interrumpir aplicación y BD.",
+      "mitigation": "Mantener respaldos y documentar una futura estrategia multi-AZ cuando el entorno académico lo permita.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      }
+    },
+    {
+      "id": "R-02",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Elastic IP y expiración del certificado",
+      "description": "La Elastic IP 32.193.192.115 mitiga la rotación de IP mientras se conserve asignada. Persisten la expiración del certificado Let’s Encrypt el 2026-12-16 y la renovación operativa.",
+      "impact": "La URL puede cambiar y el certificado requiere renovación operativa.",
+      "mitigation": "Conservar la Elastic IP y monitorear/renovar el certificado antes de su vencimiento.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "evidenceRefs": [
+        "EVID-17",
+        "EVID-32",
+        "EVID-52",
+        "EVID-53"
+      ]
+    },
+    {
+      "id": "R-03",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Desbloqueo manual y respaldo condicionado al montaje",
+      "description": "LUKS fue recuperado y montado tras el reinicio y se generó un respaldo nuevo; permanece la dependencia de desbloqueo/montaje manual.",
+      "impact": "Puede producir una ventana sin respaldo y retrasar recuperación.",
+      "mitigation": "Procedimiento operativo, comprobación de montaje y alertas de fallo; automatización adicional queda pendiente.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [
+          "baaaaece-2d27-49a1-beab-9d842fb5c7fa",
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "evidenceRefs": [
+        "EVID-25",
+        "EVID-26",
+        "EVID-27",
+        "EVID-28",
+        "EVID-29"
+      ]
+    },
+    {
+      "id": "R-04",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Limitaciones de AWS Academy y evidencia documental",
+      "description": "La Elastic IP reduce la rotación del endpoint, pero persisten la detención del laboratorio AWS Academy, el certificado de ciclo corto y la ausencia de redundancia multi-AZ.",
+      "impact": "La solución académica no equivale a una arquitectura productiva y ciertas verificaciones requieren repetición.",
+      "mitigation": "Keep academic scope explicit, renew the certificate, preserve backups, and plan multi-AZ outside the academic environment.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "evidenceRefs": [
+        "EVID-03",
+        "EVID-15",
+        "EVID-30",
+        "EVID-33",
+        "EVID-52",
+        "EVID-53"
+      ]
+    },
+    {
+      "id": "R-05",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "RNF-08 no verificado",
+      "description": "La medición p95 con cinco usuarios aún no está disponible. HTTP 429 bloqueó inicialmente la autenticación; el script ahora respeta 900 segundos.",
+      "impact": "No se asegura capacidad ni latencia bajo la carga definida.",
+      "mitigation": "Ejecutar prueba de carga controlada y medir p95 antes de declarar cumplimiento.",
+      "relationships": {
+        "requirementIds": [
+          "623fee94-e3b8-4c18-b448-aff3e050bcd9"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ]
+      }
+    }
+  ],
   "itGovernance": {
-    "assessments": [],
-    "notes": ""
+    "notes": "Gobierno TI se basa en responsabilidades diferenciadas de administración, desarrollo y auditoría; trazabilidad mediante bitácora, evidencias y relaciones; mínimo privilegio; revisión de controles NIST; y gestión explícita de riesgos residuales y limitaciones AWS Academy. La recuperación del 2026-12-09 se incorporó como evidencia de continuidad: endpoint vigente, SSH/TOTP recuperado, LUKS montado, servicios activos, respaldo nuevo, snapshots al 100 %, P2 complementada y RNF-08 aún pendiente.",
+    "assessments": [
+      {
+        "id": "G-IDENTIDAD",
+        "createdAt": "2026-12-09T00:00:00.000Z",
+        "title": "Identidad",
+        "domain": "Identidad",
+        "detail": "Cuentas individuales ED25519, MFA TOTP para administradores y rechazo de root/contraseña. Impacto: se conserva trazabilidad, mínimo privilegio y continuidad con las limitaciones reales documentadas. Evidencias relacionadas: EVID-21, EVID-22, EVID-27, EVID-28.",
+        "impact": "Mejora atribución y reduce suplantación.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03"
+          ],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        },
+        "evidenceRefs": [
+          "EVID-21",
+          "EVID-22",
+          "EVID-27",
+          "EVID-28"
+        ]
+      },
+      {
+        "id": "G-ACCESO",
+        "createdAt": "2026-12-09T00:00:00.000Z",
+        "title": "Acceso",
+        "domain": "Acceso",
+        "detail": "Roles de aplicación, grupos AllowGroups, sudoers por responsabilidad y usuario SQL restringido al servidor web. Impacto: se conserva trazabilidad, mínimo privilegio y continuidad con las limitaciones reales documentadas. Evidencias relacionadas: EVID-06, EVID-23, EVID-24, EVID-25, EVID-26, EVID-44, EVID-45.",
+        "impact": "Aplica mínimo privilegio.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+          ],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        },
+        "evidenceRefs": [
+          "EVID-06",
+          "EVID-23",
+          "EVID-24",
+          "EVID-25",
+          "EVID-26",
+          "EVID-44",
+          "EVID-45"
+        ]
+      },
+      {
+        "id": "G-MONITOREO",
+        "createdAt": "2026-12-09T00:00:00.000Z",
+        "title": "Monitoreo",
+        "domain": "Monitoreo",
+        "detail": "Auditd con seis reglas sobre sudo, passwd, sudoers y SSH; revisión declarada de journalctl/auditd en P7. Impacto: se conserva trazabilidad, mínimo privilegio y continuidad con las limitaciones reales documentadas. Evidencias relacionadas: EVID-08, EVID-09, EVID-24, EVID-25.",
+        "impact": "Aumenta trazabilidad de cambios privilegiados.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07"
+          ],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        },
+        "evidenceRefs": [
+          "EVID-08",
+          "EVID-09",
+          "EVID-24",
+          "EVID-25"
+        ]
+      },
+      {
+        "id": "G-CONTINUIDAD",
+        "createdAt": "2026-12-09T00:00:00.000Z",
+        "title": "Continuidad",
+        "domain": "Continuidad",
+        "detail": "Restauración comprobada y riesgos documentados por AZ única, IP dinámica y LUKS manual. Impacto: se conserva trazabilidad, mínimo privilegio y continuidad con las limitaciones reales documentadas. Evidencias relacionadas: EVID-12, EVID-13, EVID-14, EVID-16, EVID-17. Recuperación posterior al reinicio, tres snapshots al 100 % y respaldo nuevo aportan evidencia de continuidad. Evidencias: EVID-48 y EVID-50. La Elastic IP es una mejora ejecutada vinculada a G15/G21/G23/G24; persisten la detención de AWS Academy y la ausencia de multi-AZ.",
+        "impact": "Permite priorizar recuperación realista.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+          ],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        },
+        "evidenceRefs": [
+          "EVID-12",
+          "EVID-13",
+          "EVID-14",
+          "EVID-16",
+          "EVID-17",
+          "EVID-48",
+          "EVID-49",
+          "EVID-50",
+          "EVID-52",
+          "EVID-53"
+        ]
+      },
+      {
+        "id": "G-RESPALDO",
+        "createdAt": "2026-12-09T00:00:00.000Z",
+        "title": "Respaldo",
+        "domain": "Respaldo",
+        "detail": "mysqldump+gzip diario a volumen LUKS2; montaje validado y restauración en base separada. Impacto: se conserva trazabilidad, mínimo privilegio y continuidad con las limitaciones reales documentadas. Evidencias relacionadas: EVID-10, EVID-11, EVID-12, EVID-13, EVID-14.",
+        "impact": "Protege recuperación de datos, condicionado al montaje.",
+        "relationships": {
+          "milestoneIds": [],
+          "taskIds": [],
+          "requirementIds": [],
+          "controlIds": [
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06",
+            "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08"
+          ],
+          "testIds": [],
+          "findingIds": [],
+          "evidenceIds": [],
+          "riskIds": [],
+          "improvementActionIds": [],
+          "responsibleIds": [],
+          "roleIds": [],
+          "dependencyIds": [],
+          "linkedRecordIds": []
+        },
+        "evidenceRefs": [
+          "EVID-10",
+          "EVID-11",
+          "EVID-12",
+          "EVID-13",
+          "EVID-14"
+        ]
+      }
+    ]
   },
-  "improvementActions": []
+  "improvementActions": [
+    {
+      "id": "IMP-01",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Completar paquete de evidencias operativas",
+      "description": "Agregar salidas sanitizadas de rutas/NAT final, revocación SQL temporal, UFW, auditd, Certbot, cron/LUKS y snapshots.",
+      "impact": "Eleva auditabilidad y cobertura del informe.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "problem": "Agregar salidas sanitizadas de rutas/NAT final, revocación SQL temporal, UFW, auditd, Certbot, cron/LUKS y snapshots.",
+      "proposal": "Agregar salidas sanitizadas de rutas/NAT final, revocación SQL temporal, UFW, auditd, Certbot, cron/LUKS y snapshots.",
+      "justification": "Alineada con NIST SP 800-53 Rev. 5, buenas prácticas cloud y Gobierno TI.",
+      "expectedBenefit": "Eleva auditabilidad y cobertura del informe."
+    },
+    {
+      "id": "IMP-02",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Automatizar verificación de respaldos",
+      "description": "Incorporar alerta por volumen /respaldos no montado y prueba periódica de restauración.",
+      "impact": "Reduce riesgo de respaldos omitidos y mejora CP-9/CP-10.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "problem": "Incorporar alerta por volumen /respaldos no montado y prueba periódica de restauración.",
+      "proposal": "Incorporar alerta por volumen /respaldos no montado y prueba periódica de restauración.",
+      "justification": "Alineada con NIST SP 800-53 Rev. 5, buenas prácticas cloud y Gobierno TI.",
+      "expectedBenefit": "Reduce riesgo de respaldos omitidos y mejora CP-9/CP-10."
+    },
+    {
+      "id": "IMP-03",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Reducir dependencia de IP y AZ única",
+      "description": "En un entorno no académico, adoptar DNS, dirección estable, renovación automatizada y redundancia multi-AZ.",
+      "impact": "Mejora continuidad y disponibilidad.",
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [],
+        "requirementIds": [],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "testIds": [],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [],
+        "improvementActionIds": [],
+        "responsibleIds": [],
+        "roleIds": [],
+        "dependencyIds": [],
+        "linkedRecordIds": []
+      },
+      "problem": "En un entorno no académico, adoptar DNS, dirección estable, renovación automatizada y redundancia multi-AZ.",
+      "proposal": "En un entorno no académico, adoptar DNS, dirección estable, renovación automatizada y redundancia multi-AZ.",
+      "justification": "Alineada con NIST SP 800-53 Rev. 5, buenas prácticas cloud y Gobierno TI.",
+      "expectedBenefit": "Mejora continuidad y disponibilidad."
+    },
+    {
+      "id": "IMP-04",
+      "createdAt": "2026-12-09T22:42:00-03:00",
+      "title": "Asignar Elastic IP a WEB-05",
+      "description": "Asignar y conservar una Elastic IP para WEB-05, actualizar HTTPS y validar el acceso externo.",
+      "problem": "La IP pública dinámica rotaba el endpoint y obligaba a actualizar referencias y certificado.",
+      "proposal": "Asignar la Elastic IP 32.193.192.115 y actualizar HTTPS.",
+      "justification": "Mejora la continuidad y la trazabilidad del endpoint sin debilitar TLS ni los controles de seguridad.",
+      "expectedBenefit": "Reduce la rotación de IP mientras se conserve asignada; persisten la detención de AWS Academy, la expiración del certificado y la ausencia de multi-AZ.",
+      "impact": "Mitiga el riesgo de cambio del endpoint público.",
+      "indicatorCodes": [
+        "G15",
+        "G21",
+        "G23",
+        "G24"
+      ],
+      "status": "executed",
+      "evidenceRefs": [
+        "EVID-52",
+        "EVID-53"
+      ],
+      "relationships": {
+        "milestoneIds": [],
+        "taskIds": [
+          "T14",
+          "T15",
+          "T20"
+        ],
+        "requirementIds": [
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ],
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "testIds": [
+          "TEST-P1"
+        ],
+        "findingIds": [],
+        "evidenceIds": [],
+        "riskIds": [
+          "R-02",
+          "R-04"
+        ],
+        "improvementActionIds": [],
+        "linkedRecordIds": []
+      }
+    }
+  ],
+  "accessControlMatrix": [
+    {
+      "id": "ACM-01",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Cuentas Ubuntu",
+      "component": "admin05, dev05 y audit05",
+      "resource": "SO, directorios y grupos",
+      "authorized": "Según responsabilidad",
+      "mechanism": "ED25519, TOTP, AllowGroups y sudoers",
+      "risk": "Suplantación o exceso de privilegios",
+      "controlCodes": [
+        "IA-2",
+        "IA-2(1)",
+        "AC-6"
+      ],
+      "endpoint": "",
+      "evidenceRefs": ["EVID-52", "EVID-53"],
+      "relationships": {
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01"
+        ],
+        "requirementIds": []
+      }
+    },
+    {
+      "id": "ACM-02",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Roles HydroSense Lite",
+      "component": "admin y consulta",
+      "resource": "Formularios de departamentos, lecturas e historial",
+      "authorized": "admin escribe; consulta lee",
+      "mechanism": "Sesiones, roles, CSRF y denyAdmin",
+      "risk": "Escritura no autorizada",
+      "controlCodes": [
+        "IA-2",
+        "AC-6",
+        "SC-8"
+      ],
+      "endpoint": "/departamentos /lecturas /",
+      "relationships": {
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "requirementIds": []
+      }
+    },
+    {
+      "id": "ACM-03",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Servicio systemd",
+      "component": "hydrosense",
+      "resource": "Proceso y archivos de aplicación",
+      "authorized": "Usuario no privilegiado",
+      "mechanism": "systemd y permisos diferenciados",
+      "risk": "Ejecución como root",
+      "controlCodes": [
+        "AC-6"
+      ],
+      "endpoint": "",
+      "relationships": {
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01"
+        ],
+        "requirementIds": []
+      }
+    },
+    {
+      "id": "ACM-04",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Nginx y HTTPS",
+      "component": "usuarios externos",
+      "resource": "Proxy y certificado TLS",
+      "authorized": "HTTPS público; SSH restringido",
+      "mechanism": "Nginx, certificado Lets Encrypt/Certbot y TLS",
+      "risk": "Interceptación",
+      "controlCodes": [
+        "SC-7",
+        "SC-8"
+      ],
+      "endpoint": "",
+      "relationships": {
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "requirementIds": []
+      }
+    },
+    {
+      "id": "ACM-05",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "SSH/bastión",
+      "component": "administradores",
+      "resource": "Acceso a web-05 y bd-05",
+      "authorized": "admin05/dev05/audit05",
+      "mechanism": "ED25519 + TOTP; sin root/contraseña",
+      "risk": "Acceso remoto no autorizado",
+      "controlCodes": [
+        "IA-2",
+        "IA-2(1)",
+        "AC-6"
+      ],
+      "endpoint": "/login",
+      "relationships": {
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b02",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b03",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01"
+        ],
+        "requirementIds": []
+      }
+    },
+    {
+      "id": "ACM-06",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "MySQL",
+      "component": "hydrosense_app",
+      "resource": "3306 y ti3062_05",
+      "authorized": "Solo web-05 por web-sg-05",
+      "mechanism": "SG, TLS/CA/verificación y mínimo privilegio",
+      "risk": "Acceso desde origen indebido",
+      "controlCodes": [
+        "SC-7",
+        "SC-8",
+        "AC-6"
+      ],
+      "endpoint": "",
+      "relationships": {
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01"
+        ],
+        "requirementIds": []
+      }
+    },
+    {
+      "id": "ACM-07",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Tablas SQL",
+      "component": "admin/consulta",
+      "resource": "app_users, departments y readings",
+      "authorized": "Según rol",
+      "mechanism": "Autorización y SQL parametrizado",
+      "risk": "Alteración/divulgación",
+      "controlCodes": [
+        "AC-6",
+        "SC-8"
+      ],
+      "endpoint": "",
+      "relationships": {
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "requirementIds": []
+      }
+    },
+    {
+      "id": "ACM-08",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Configuración",
+      "component": "hydrosense/administradores",
+      "resource": ".env, systemd, Nginx y SSH",
+      "authorized": "Administradores; servicio solo lo necesario",
+      "mechanism": "Permisos 750 y sudoers",
+      "risk": "Secretos o cambios no auditados",
+      "controlCodes": [
+        "AC-6",
+        "AU-12"
+      ],
+      "endpoint": "",
+      "relationships": {
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07"
+        ],
+        "requirementIds": []
+      }
+    },
+    {
+      "id": "ACM-09",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Respaldos",
+      "component": "administradores",
+      "resource": "/respaldos y dumps gzip",
+      "authorized": "Continuidad autorizada",
+      "mechanism": "LUKS2, ext4 y montaje controlado",
+      "risk": "Lectura o ausencia de copia",
+      "controlCodes": [
+        "SC-28",
+        "CP-9"
+      ],
+      "endpoint": "",
+      "relationships": {
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08"
+        ],
+        "requirementIds": []
+      }
+    },
+    {
+      "id": "ACM-10",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Auditoría",
+      "component": "audit05/administradores",
+      "resource": "journalctl y auditd",
+      "authorized": "Auditoría autorizada",
+      "mechanism": "Seis reglas auditd y revisión de eventos",
+      "risk": "Pérdida de trazabilidad",
+      "controlCodes": [
+        "AU-12"
+      ],
+      "endpoint": "",
+      "relationships": {
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b07"
+        ],
+        "requirementIds": []
+      }
+    }
+  ],
+  "infrastructureSummary": {
+    "title": "Arquitectura AWS implementada",
+    "vpc": "VPC-05 10.5.0.0/16",
+    "region": "us-east-1",
+    "availabilityZone": "us-east-1a",
+    "publicSubnet": "10.5.1.0/24",
+    "privateSubnet": "10.5.2.0/24",
+    "publicRouteTable": "Ruta pública hacia Internet Gateway; web-05 expuesto por HTTP/HTTPS y SSH administrativo restringido.",
+    "privateRouteTable": "Tabla privada VPC-05-rtb-private-1-us-east-1a con única ruta 10.5.0.0/16 local; no existe NAT Gateway según comprobación del estudiante.",
+    "web": "WEB-05: IP privada 10.5.1.146 con Elastic IP vigente 32.193.192.115; las IP públicas anteriores son solo históricas.",
+    "database": "bd-05: t3.small, Ubuntu 24.04.5 LTS, privada 10.5.2.90, sin IP pública, raíz gp3 20 GB, volumen adicional 10 GB LUKS2/ext4 en /respaldos, MySQL 8.0.46 y ti3062_05.",
+    "securityGroups": "web-sg-05: SSH desde IP administrativa, HTTP/HTTPS públicos. bd-seg-05: SSH y MySQL exclusivamente desde web-sg-05.",
+    "tls": "Nginx validado; certificado Let’s Encrypt actualizado para 32.193.192.115, válido hasta 2026-12-16; HTTP 200 externo desde Windows con validación TLS activa.",
+    "availability": "La Elastic IP reduce la rotación del endpoint mientras se conserve asignada. Persisten como riesgos residuales la expiración del certificado, la detención del laboratorio AWS Academy y la ausencia de redundancia multi-AZ."
+  },
+  "architectureDecisions": [
+    {
+      "id": "AD-01",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Segmentación y mínimo privilegio",
+      "detail": "Separación web/BD, SG, UFW, sudoers, permisos 750 y cuenta SQL mínima.",
+      "relationships": {
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b01",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b04"
+        ],
+        "requirementIds": [
+          "c2f2d1ee-77b7-42db-b7f3-a703e5d581ce",
+          "35942149-cd7f-4dbe-a9f9-704e75cf85b4"
+        ]
+      }
+    },
+    {
+      "id": "AD-02",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Cifrado en tránsito",
+      "detail": "HTTPS válido y TLS MySQL con CA/verificación; la aplicación usa rutas HTTP con formularios, no una API REST.",
+      "relationships": {
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b05"
+        ],
+        "requirementIds": [
+          "48400154-a1d4-42b0-b6dc-df1053571c04"
+        ]
+      }
+    },
+    {
+      "id": "AD-03",
+      "createdAt": "2026-12-09T00:00:00.000Z",
+      "title": "Recuperación condicionada",
+      "detail": "LUKS, dumps, cron, restauración y snapshots apoyan recuperación, condicionados al montaje y desbloqueo manual.",
+      "relationships": {
+        "controlIds": [
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b06",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b08",
+          "2c6a4f3d-7d2e-4db5-8a95-1e4e0f7a6b09"
+        ],
+        "requirementIds": [
+          "baaaaece-2d27-49a1-beab-9d842fb5c7fa",
+          "beb0fc18-b525-4ca3-8800-23d9b6b9e7e9"
+        ]
+      }
+    }
+  ],
+  "timelineVisual": [
+    {
+      "activity": "Análisis, requerimientos y alternativa cloud",
+      "planned": "30-11 a 02-12-2026",
+      "actual": "Completado según planificación"
+    },
+    {
+      "activity": "Desarrollo sistema de gestión y HydroSense Lite",
+      "planned": "30-11 a 06-12-2026",
+      "actual": "Completado; integración real posterior al despliegue"
+    },
+    {
+      "activity": "VPC, despliegue y hardening",
+      "planned": "06-12 a 08-12-2026",
+      "actual": "Configuración documentada; hardening final 09-12-2026"
+    },
+    {
+      "activity": "Cloudflare, LUKS, restauración y snapshots",
+      "planned": "06-12 a 08-12-2026",
+      "actual": "Ejecutado 09-12-2026; sin hora exacta registrada"
+    },
+    {
+      "activity": "P1–P8 y cierre documental",
+      "planned": "08-12 a 10-12-2026",
+      "actual": "Validación y consolidación 09-12-2026"
+    }
+  ]
 }

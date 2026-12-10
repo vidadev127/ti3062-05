@@ -246,6 +246,10 @@ export async function saveReportMetadata(draft) {
     }
   }
   return updateCurrentProject(current => ({
-    ...current, project: { ...current.project, reportMetadata: { author, siteUrl, repositoryUrl } },
+    ...current,
+    project: {
+      ...current.project,
+      reportMetadata: { ...(current.project?.reportMetadata ?? {}), ...(draft ?? {}), author, siteUrl, repositoryUrl },
+    },
   }))
 }
