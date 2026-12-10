@@ -78,6 +78,8 @@ test('Pages bloquea sin autenticación y separa las credenciales del navegador y
     assert.equal(String(url), 'https://origin.example/internal/infra-status')
     assert.equal(options.headers['X-Infra-Token'], token)
     assert.equal(options.headers.Authorization, undefined)
+    assert.equal(options.redirect, 'manual')
+    assert.equal(options.cf.cacheTtl, 0)
     return Response.json(upstream)
   }
   try {
@@ -89,6 +91,46 @@ test('Pages bloquea sin autenticación y separa las credenciales del navegador y
       env: { ...env, INFRA_ORIGIN_TOKEN: secret } })).status, 503)
     const result = await onRequest({ request: new Request(url, { headers: { Authorization: auth, 'Sec-Fetch-Site': 'same-origin' } }), env })
     assert.deepEqual(await result.json(), upstream)
+    const diagUrl = url + '?diagnostico=1'
+    assert.equal((await onRequest({ request: new Request(diagUrl), env })).status, 401)
+    const diag = await (await onRequest({ request: new Request(diagUrl, { headers: { Authorization: auth } }), env })).json()
+    assert.equal(diag.code, 'ORIGIN_OK')
+    assert.equal(diag.upstreamStatus, 200)
+    assert.equal(diag.sources, undefined)
     assert.equal((await onRequest({ request: new Request(url, { headers: { Authorization: auth, 'Sec-Fetch-Site': 'cross-site' } }), env })).status, 403)
   } finally { globalThis.fetch = originalFetch }
+})
+
+test('Pages detecta los orígenes IP y diferencia redirección, rechazo, TLS y error de transporte', async t => {
+  const env = { INFRA_VIEW_SECRET: secret, INFRA_ORIGIN_TOKEN: token, INFRA_ORIGIN: 'https://origin.example' }
+  const invoke = (bindings = env) => onRequest({ request: new Request('https://test.pages.dev/api/seguridad?diagnostico=1', {
+    headers: { Authorization: 'Basic ' + btoa('informe:' + secret) },
+  }), env: bindings })
+  const marker = 'dato interno que no debe publicarse'
+  let requestCount = 0
+  let reply
+  t.mock.method(globalThis, 'fetch', async () => {
+    requestCount++
+    if (reply instanceof Error) throw reply
+    return reply
+  })
+  for (const INFRA_ORIGIN of ['https://192.0.2.42', 'https://0xc000022a', 'https://[2001:db8::7]']) {
+    const response = await invoke({ ...env, INFRA_ORIGIN })
+    assert.equal(response.status, 503)
+    assert.equal((await response.json()).code, 'ORIGIN_IP_LITERAL')
+  }
+  assert.equal(requestCount, 0)
+  for (const [status, code] of [[302, 'ORIGIN_REDIRECT'], [401, 'ORIGIN_UNAUTHORIZED'], [404, 'ORIGIN_ROUTE_MISSING'],
+    [525, 'ORIGIN_TLS_HANDSHAKE'], [526, 'ORIGIN_TLS_CERTIFICATE'], [200, 'ORIGIN_NOT_JSON']]) {
+    reply = new Response(marker, { status, headers: { Location: 'https://redirect.example/' + marker } })
+    const result = await invoke()
+    const body = await result.text()
+    assert.deepEqual([result.status, JSON.parse(body).code, JSON.parse(body).upstreamStatus], [502, code, status])
+    assert.ok(!body.includes(marker) && !body.includes('redirect.example'))
+  }
+  assert.equal(requestCount, 6)
+  reply = new TypeError(marker)
+  const body = await (await invoke()).text()
+  assert.equal(JSON.parse(body).code, 'ORIGIN_FETCH_FAILED')
+  assert.ok(!body.includes(marker))
 })

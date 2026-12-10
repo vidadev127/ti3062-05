@@ -13,7 +13,11 @@ export async function loadSecurityInventory() {
       credentials: 'same-origin', cache: 'no-store', headers: { Accept: 'application/json' }, signal: AbortSignal.timeout(28000),
     })
     const data = await response.json().catch(() => null)
-    if (!response.ok) throw new Error(data?.error || `La consulta falló (HTTP ${response.status}).`)
+    if (!response.ok) {
+      const upstream = Number.isInteger(data?.upstreamStatus) ? `; origen HTTP ${data.upstreamStatus}` : ''
+      const detail = data?.code ? ` [${data.code}${upstream}]` : ''
+      throw new Error((data?.error || `La consulta falló (HTTP ${response.status}).`) + detail)
+    }
     if (!timestamp(data?.requestedAt) || data.sources?.length !== sources.length ||
         !sources.every(name => data.sources.some(source => source.source === name && Array.isArray(source.sections)))) {
       throw new Error('La API no devolvió un inventario válido. Verifica que las Pages Functions estén desplegadas.')

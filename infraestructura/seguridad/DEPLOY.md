@@ -168,7 +168,7 @@ En WEB-05, comprueba la ruta con `aws --version`; instala [AWS CLI v2](https://d
 
    | Nombre | Tipo | Valor |
    | --- | --- | --- |
-   | `INFRA_ORIGIN` | Variable | Origen HTTPS de WEB-05, sin ruta. Por ejemplo `https://32.193.192.115` únicamente si sigue siendo el origen y presenta certificado válido para esa IP. Si el servicio de borde no admite esa IP como origen, usa un DNS público de WEB-05 con su propio certificado válido. |
+   | `INFRA_ORIGIN` | Variable | Origen HTTPS de WEB-05 **por nombre DNS**, sin ruta. Workers no admite direcciones IP literales en `fetch()`, aunque el certificado de la IP sea válido. Véase [configurar el origen DNS](#origen-https-por-dns-y-diagnóstico). |
    | `INFRA_ORIGIN_TOKEN` | Secreto cifrado | `$originSecret`, idéntico al configurado en WEB-05. |
    | `INFRA_VIEW_SECRET` | Secreto cifrado | `$viewerSecret`, distinto del secreto de origen. |
 
@@ -218,3 +218,32 @@ sudo systemctl disable --now ti3062-security-api.service ti3062-security-collect
 ```
 
 En BD-05, `sudo systemctl disable --now ti3062-security-collect.timer` detiene nuevas capturas. No reinicies MySQL ni HydroSense. Deja la tabla y la cuenta dedicadas intactas hasta decidir su retirada; no borres la base `ti3062_05` ni modifiques `hydrosense_app`. En Pages puedes revertir al despliegue anterior desde su historial. Verifica de nuevo el `200` de `/login` y la operación normal de HydroSense.
+
+## Origen HTTPS por DNS y diagnóstico
+
+La [restricción de subsolicitudes a IP literales](https://developers.cloudflare.com/workers/platform/known-issues/#fetch-to-ip-addresses) se aplica también a Pages Functions. Un `401` directo en `https://32.193.192.115/internal/infra-status` acredita que el cliente usado alcanzó WEB-05, no que Workers admita esa URL. El certificado de la IP no sustituye al certificado del nombre DNS.
+
+La corrección más rápida es reaprovechar un nombre público y un certificado que ya controles. `resolveOverride` no convierte una IP literal en un origen válido. Si ya cuentas con [un Cloudflare Tunnel administrado](https://developers.cloudflare.com/cloudflare-one/networks/connectors/cloudflare-tunnel/configure-tunnels/cloudflared-parameters/origin-parameters/) para WEB-05, también puedes usar un nombre publicado por ese túnel, manteniendo **HTTPS y validación del certificado hacia Nginx** y el token de la API. No es necesario instalar un túnel para el camino DNS directo.
+
+1. En un dominio que controles, crea un registro **A, Solo DNS** para el subdominio elegido (por ejemplo `infra.tudominio.cl`) hacia `32.193.192.115`, si sigue siendo la Elastic IP de WEB-05. Alternativamente, reutiliza un nombre público bajo tu control que ya resuelva a esa IP y tenga certificado válido. No apuntes `INFRA_ORIGIN` al propio `pages.dev`.
+2. En WEB-05, revisa `sudo certbot certificates`. Si no tienes un certificado válido para ese nombre, una vez propagado el registro, usa `sudo certbot certonly --nginx -d "$origin_host"` con `origin_host` igual al nombre creado, si ya están disponibles el autenticador Nginx y el reto HTTP-01 por el puerto 80. Si no, usa DNS-01 con tu proveedor DNS; no cambies el firewall para pasar el reto. Usa las rutas del certificado que reporte Certbot, no las del certificado de la IP.
+3. Crea un `server` de Nginx separado en HTTPS para ese nombre. No sustituyas el vhost de HydroSense ni marques el nuevo como `default_server`. Configura `server_name` con el nombre elegido, `ssl_certificate` y `ssl_certificate_key` con sus rutas, e incluye `include /etc/nginx/snippets/ti3062-security.conf;`. Para no servir HydroSense en ese subdominio, añade `location / { return 404; }`; la ubicación exacta de la API tiene prioridad. Usa el patrón habitual `sites-available`/`sites-enabled` y aplica solo tras `sudo nginx -t`, mediante `sudo systemctl reload nginx`.
+
+   Por ejemplo, en `/etc/nginx/sites-available/ti3062-origen` (sustituye el nombre y confirma las rutas con Certbot):
+
+   ```nginx
+   server {
+       listen 443 ssl;
+       server_name infra.tudominio.cl;
+       ssl_certificate /etc/letsencrypt/live/infra.tudominio.cl/fullchain.pem;
+       ssl_certificate_key /etc/letsencrypt/live/infra.tudominio.cl/privkey.pem;
+       ssl_protocols TLSv1.2 TLSv1.3;
+       add_header Strict-Transport-Security "max-age=31536000" always;
+       include /etc/nginx/snippets/ti3062-security.conf;
+       location / { return 404; }
+   }
+   ```
+
+   Habilita el archivo nuevo con `sudo ln -s /etc/nginx/sites-available/ti3062-origen /etc/nginx/sites-enabled/ti3062-origen` y ejecuta `sudo nginx -t && sudo systemctl reload nginx`. No edites el sitio original para añadir el nombre al certificado de la IP.
+4. Desde Windows, prueba `curl.exe -sS -i https://<nombre-elegido>/internal/infra-status` **sin** `-k` ni credenciales. Debe verificar TLS y devolver `401` en JSON. Cambia **solo** `INFRA_ORIGIN` en **Pages → Production** a `https://<nombre-elegido>` y vuelve a desplegar si el cambio de variable no se aplica al despliegue activo. No hace falta rotar secretos, reinstalar recolectores ni modificar IAM para corregir esta comunicación.
+5. Tras autenticar el informe, abre `/api/seguridad?diagnostico=1` en el mismo navegador. Esta prueba hace la consulta real pero devuelve solo `code`, `upstreamStatus` y tiempo si hay éxito, nunca el inventario. `ORIGIN_OK`/`200` permite continuar con **Generar PDF**. Si falla, `ORIGIN_IP_LITERAL` señala la configuración de origen; `ORIGIN_UNAUTHORIZED` el `401` del origen; `ORIGIN_REDIRECT` un salto bloqueado sin reenviar el token; `ORIGIN_TLS_HANDSHAKE`/`ORIGIN_TLS_CERTIFICATE` indican un error explícito reportado por el borde; `ORIGIN_FETCH_FAILED` significa que Workers no recibió HTTP y no ha distinguido DNS, red ni TLS. Para ese último caso, contrasta el DNS/TLS desde fuera y revisa los registros de Pages y Nginx para la hora del intento, sin registrar cabeceras sensibles.
